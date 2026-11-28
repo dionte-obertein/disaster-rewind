@@ -1,0 +1,69 @@
+{
+  "slug": "2026-12-01-our-lady-of-the-angels",
+  "event": "Our Lady of the Angels School fire",
+  "event_date": "1958-12-01",
+  "hook_label": "CHICAGO, 1958",
+  "date_label": "DECEMBER 1, 1958",
+  "world": { "time": "day", "ground": "cobble", "water": "none" },
+  "hero": { "type": "building", "w": 18, "d": 10, "h": 7, "color": "#7a3b2e", "sign": "OUR LADY OF THE ANGELS" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 3.5, "origin": "left" }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.4,
+  "scenes": {
+    "hook": [
+      { "say": "Ninety-two children and three nuns.", "cap": "*92* CHILDREN, *3* NUNS" },
+      { "say": "Killed in a school that was perfectly legal.", "cap": "IN A SCHOOL THAT WAS / PERFECTLY *LEGAL*" }
+    ],
+    "rewind": [
+      { "say": "How does a school become a trap?", "cap": "HOW DOES A SCHOOL / BECOME A *TRAP?*" }
+    ],
+    "setup": {
+      "title": "OUR LADY OF THE *ANGELS*",
+      "lines": [
+        { "say": "Chicago. December first, 1958." },
+        { "say": "No sprinklers. One fire escape.", "cap": "NO SPRINKLERS. / *ONE* FIRE ESCAPE" }
+      ]
+    },
+    "detail": [
+      { "say": "Old schools were exempt from the new fire codes.", "cap": "OLD SCHOOLS WERE / *EXEMPT* FROM NEW CODES" },
+      { "say": "And the fire alarm didn't call the fire department.", "cap": "THE ALARM DIDN'T CALL / THE *FIRE DEPARTMENT*" }
+    ],
+    "buildup": {
+      "big": { "text": "2:42 PM", "top": "FIRST CALL FOR HELP" },
+      "lines": [
+        { "say": "A trash barrel caught fire in the basement.", "cap": "A *TRASH BARREL* BURNED / IN THE BASEMENT" },
+        { "say": "The fire department wasn't called until two forty-two.", "cap": "NO CALL FOR HELP / UNTIL *2:42 PM*" }
+      ]
+    },
+    "impact": [
+      { "say": "Smoke and fire raced up the stairwell.", "cap": "FIRE RACED UP / THE *STAIRWELL*" },
+      { "say": "Children jumped from windows twenty-five feet up.", "cap": "CHILDREN JUMPED FROM / WINDOWS *25 FEET* UP" }
+    ],
+    "toll": {
+      "number": 95, "label": "LIVES LOST", "sub": "92 CHILDREN AND 3 NUNS",
+      "lines": [
+        { "say": "Within a year, thousands of schools were brought up to code.", "cap": "THOUSANDS OF SCHOOLS / *UPGRADED* WITHIN A YEAR" },
+        { "say": "It's why school fire codes are so strict today.", "cap": "IT'S WHY SCHOOL FIRE CODES / ARE SO *STRICT* TODAY" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 1, 1958. A fire broke out in a trash barrel in the basement of Our Lady of the Angels School in Chicago. The older building had no sprinklers and one fire escape, and its alarm was not connected to the fire department, which was not called until 2:42 PM. As fire and smoke filled the second floor, children jumped from windows about 25 feet up. 92 children and 3 nuns died. Within a year, thousands of schools across the country were brought up to code.",
+    "hashtags": "#history #onthisday #disaster #chicago #firesafety"
+  },
+  "fact_check": [
+    { "claim": "Date Dec 1 1958, Chicago", "sources": ["en.wikipedia.org/wiki/Our_Lady_of_the_Angels_School_fire", "encyclopedia.chicagohistory.org/pages/939.html", "firehouse.com", "library.massasoit.edu/americanfires/angels"] },
+    { "claim": "92 children and 3 nuns died (95)", "sources": ["en.wikipedia.org", "encyclopedia.chicagohistory.org", "firehouse.com", "library.massasoit.edu"] },
+    { "claim": "Building legal under grandfather clause (old schools exempt from new codes)", "sources": ["en.wikipedia.org", "firehouse.com", "library.massasoit.edu"] },
+    { "claim": "No sprinklers", "sources": ["history.com", "library.massasoit.edu"] },
+    { "claim": "One fire escape", "sources": ["en.wikipedia.org", "firehouse.com"] },
+    { "claim": "Fire alarm not connected to fire department", "sources": ["en.wikipedia.org", "library.massasoit.edu"] },
+    { "claim": "Started in a trash barrel in the basement (cause never officially determined, so no cause stated)", "sources": ["en.wikipedia.org", "library.massasoit.edu", "history.com (trash in basement)"] },
+    { "claim": "Fire department first called 2:42 PM", "sources": ["en.wikipedia.org", "library.massasoit.edu", "history.com", "firehouse.com"] },
+    { "claim": "Fire spread up the stairwell", "sources": ["encyclopedia.chicagohistory.org", "firehouse.com", "library.massasoit.edu"] },
+    { "claim": "Children jumped from second-floor windows ~25 ft up", "sources": ["en.wikipedia.org", "library.massasoit.edu", "all five sources for jumping"] },
+    { "claim": "Thousands of schools brought up to code within a year (softened from Wikipedia's 16,500)", "sources": ["en.wikipedia.org", "library.massasoit.edu"] },
+    { "claim": "Led to nationwide overhaul of school fire codes", "sources": ["encyclopedia.chicagohistory.org", "en.wikipedia.org", "firehouse.com"] }
+  ]
+}
