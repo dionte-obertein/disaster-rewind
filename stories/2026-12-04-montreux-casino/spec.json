@@ -1,0 +1,66 @@
+{
+  "slug": "2026-12-04-montreux-casino",
+  "event": "Montreux Casino fire",
+  "event_date": "1971-12-04",
+  "hook_label": "SWITZERLAND, 1971",
+  "date_label": "DECEMBER 4, 1971",
+  "world": { "time": "night", "ground": "cobble", "water": "back" },
+  "hero": { "type": "building", "w": 18, "d": 12, "h": 7, "color": "#8a7a62", "sign": "CASINO" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 3, "origin": "center" }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.4,
+  "scenes": {
+    "hook": [
+      { "say": "One flare gun. One burning casino.", "cap": "ONE *FLARE GUN* / ONE BURNING CASINO" },
+      { "say": "And one of rock's most famous songs.", "cap": "ONE OF ROCK'S / MOST *FAMOUS SONGS*" }
+    ],
+    "rewind": [
+      { "say": "How does a fire become a rock anthem?", "cap": "HOW DOES A FIRE / BECOME A *ROCK ANTHEM?*" }
+    ],
+    "setup": {
+      "title": "THE *MONTREUX CASINO*",
+      "lines": [
+        { "say": "Montreux, Switzerland. December fourth, 1971." },
+        { "say": "Frank Zappa and the Mothers of Invention are on stage.", "cap": "FRANK ZAPPA / *ON STAGE*" }
+      ]
+    },
+    "detail": [
+      { "say": "Deep Purple was in town to record an album there.", "cap": "DEEP PURPLE CAME / TO *RECORD THERE*" }
+    ],
+    "buildup": {
+      "big": { "text": "1 HOUR+", "top": "INTO THE SHOW" },
+      "lines": [
+        { "say": "Over an hour in, someone fired a flare gun at the ceiling.", "cap": "SOMEONE FIRED A / *FLARE GUN* AT THE CEILING" }
+      ]
+    },
+    "impact": [
+      { "say": "The roof went up in flames.", "cap": "THE ROOF *CAUGHT FIRE*" },
+      { "say": "Zappa calmly sent everyone to the exits.", "cap": "ZAPPA: *GO CALMLY* / TO THE EXITS" },
+      { "say": "The whole casino burned to the ground.", "cap": "THE CASINO / *BURNED DOWN*" }
+    ],
+    "toll": {
+      "number": 0, "label": "PEOPLE KILLED", "sub": "THE ENTIRE CASINO WAS DESTROYED",
+      "lines": [
+        { "say": "No one died. Deep Purple watched the smoke over Lake Geneva.", "cap": "SMOKE OVER / *LAKE GENEVA*" },
+        { "say": "It's why Smoke on the Water exists.", "cap": "IT'S WHY *SMOKE ON / THE WATER* EXISTS" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 4, 1971. Frank Zappa and the Mothers of Invention were playing the Montreux Casino in Switzerland when someone in the crowd fired a flare gun at the ceiling. The fire spread fast, Zappa calmly sent the audience to the exits, and the whole casino burned down. Amazingly, no one was killed. Deep Purple, in town to record an album there, watched the smoke drift over Lake Geneva and turned it into Smoke on the Water.",
+    "hashtags": "#history #onthisday #disaster #deeppurple #frankzappa"
+  },
+  "fact_check": [
+    { "claim": "Date Dec 4 1971, Montreux, Switzerland", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "npr.org (2015)", "ultimateclassicrock.com", "americansongwriter.com"] },
+    { "claim": "Frank Zappa and the Mothers of Invention performing", "sources": ["npr.org", "ultimateclassicrock.com", "en.wikipedia.org/wiki/Montreux_Casino"] },
+    { "claim": "Someone in the audience fired a flare gun at the ceiling/roof (cause softened to 'someone'; one account disputes)", "sources": ["npr.org", "americansongwriter.com", "en.wikipedia.org/wiki/Smoke_on_the_Water", "ultimateclassicrock.com"] },
+    { "claim": "Over an hour into the show (sources say ~80 to ~90 min)", "sources": ["npr.org", "ultimateclassicrock.com", "en.wikipedia.org/wiki/Smoke_on_the_Water"] },
+    { "claim": "Zappa told the crowd to calmly go to the exits", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "ultimateclassicrock.com"] },
+    { "claim": "Casino burned down / destroyed", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "npr.org", "americansongwriter.com", "en.wikipedia.org/wiki/Smoke_on_the_Water"] },
+    { "claim": "No one killed", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "ultimateclassicrock.com", "americansongwriter.com"] },
+    { "claim": "Deep Purple was there to record an album at the venue", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "npr.org", "en.wikipedia.org/wiki/Smoke_on_the_Water"] },
+    { "claim": "Deep Purple watched from hotel; smoke over Lake Geneva gave the song title", "sources": ["americansongwriter.com", "en.wikipedia.org/wiki/Smoke_on_the_Water", "npr.org"] },
+    { "claim": "Smoke on the Water written about the fire", "sources": ["en.wikipedia.org/wiki/Montreux_Casino", "npr.org", "en.wikipedia.org/wiki/Smoke_on_the_Water", "ultimateclassicrock.com"] }
+  ]
+}

@@ -1,5 +1,6 @@
 [
   {"event": "Boston Molasses Flood", "event_date": "1919-01-15", "slug": "molasses-flood-test", "status": "test"},
   {"event": "Cocoanut Grove nightclub fire", "event_date": "1942-11-28", "slug": "2026-11-28-cocoanut-grove", "status": "test"},
-  {"event": "Worcester Cold Storage and Warehouse fire", "event_date": "1999-12-03", "slug": "2026-12-03-worcester-cold-storage", "status": "scheduled"}
+  {"event": "Worcester Cold Storage and Warehouse fire", "event_date": "1999-12-03", "slug": "2026-12-03-worcester-cold-storage", "status": "scheduled"},
+  {"event": "Montreux Casino fire", "event_date": "1971-12-04", "slug": "2026-12-04-montreux-casino", "status": "scheduled"}
 ]
