@@ -9,8 +9,10 @@ cd ~/disaster-rewind && bash pipeline/setup.sh
 ```
 
 ## 1. Pick the disaster
-- Target the date the video will POST (the run's own date, US Central time).
-- Find disasters that happened ON THAT MONTH + DAY in any year (web search: "disasters on <Month Day> in history", "on this day <Month Day> disaster", Wikipedia "<Month Day>" page Events section).
+- TARGET DATE: the date the video will POST. The account stays 7 days ahead: a normal daily run makes the video for (today + 7 days, US Central time). A catch-up run is told its target date explicitly.
+- Gap fill: in a normal daily run, first call list_posts for the channel (status scheduled). If any date between tomorrow and today+6 has no scheduled post, make that date's video too (max 2 videos per run; earliest gap first).
+- Find disasters that happened ON THE TARGET DATE'S month + day in any year.
+- Search (web search: "disasters on <Month Day> in history", "on this day <Month Day> disaster", Wikipedia "<Month Day>" page Events section).
 - Check `history.json`: never repeat an event already listed.
 - Prefer: a strange or ironic cause, a clear villain or mistake, a big number, a "this is why X exists today" ending. American/European stories with a striking visual (fire, explosion, flood, collapse, sinking) do best.
 - Skip: events under ~25 years old, terrorism and mass shootings, anything where the victims' families are still in the news. Keep it respectful: no jokes about victims.
@@ -22,7 +24,7 @@ cd ~/disaster-rewind && bash pipeline/setup.sh
 - If a cause is disputed, say so softly ("witnesses said", "it's believed").
 - Record every claim and its sources in `fact_check` in spec.json. If a key claim can't be confirmed by 2 sources, cut it.
 
-## 3. Write `stories/<YYYY-MM-DD>-<short-name>/spec.json`
+## 3. Write `stories/<TARGET-DATE YYYY-MM-DD>-<short-name>/spec.json`
 Copy the shape of `stories/2026-11-28-cocoanut-grove/spec.json`. For the `world`/`hero`/`effects` part of other disaster types, see `examples/` (ship.json, explode.json, flood.json, tank.json). Rules:
 - 7 scenes, fixed order: hook, rewind, setup, detail, buildup, impact, toll.
 - Each line: `say` (what Fenrir reads, numbers written as words, e.g. "four hundred ninety-two") and optional `cap` (on-screen caption, ALL CAPS, `*word*` = amber highlight, ` / ` splits into 2 rows).
@@ -48,13 +50,13 @@ Output: `videos/<slug>.mp4` and `videos/<slug>.jpg`. Check a few frames of the m
 ## 5. Publish the file
 - Add the event to `history.json`.
 - Delete video files in `videos/` older than 21 days (keeps the repo small; Buffer already has its copy).
-- `git add videos/<slug>.* stories/<slug>/spec.json stories/<slug>/timing.json history.json && git commit && git push`.
+- `git add videos/<slug>.* stories/<slug>/spec.json stories/<slug>/timing.json history.json && git commit`, then `git pull --rebase` and `git push` (other runs may push at the same time; if history.json conflicts, keep BOTH sides' entries, then continue the rebase). Retry the pull+push up to 3 times.
 - Video link: `https://raw.githubusercontent.com/dionte-obertein/disaster-rewind/main/videos/<slug>.mp4`. Confirm it returns HTTP 200 before posting.
 
 ## 6. Send to Buffer
 - Organization: Dionte's Buffer. Channel: the @disaster.rewind Instagram channel (look up its ID with list_channels; never guess).
 - `create_post` with: video asset = the raw link (thumbnailOffset 1600), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags (max 5 hashtags, count them before posting).
-- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = today 12:00 PM America/Chicago. Before scheduling, use list_posts to check for a post already scheduled at or near that time today; if there is one, use 7:00 PM America/Chicago instead. If the run finishes after noon, use the next free slot of 7:00 PM today or 12:00 PM tomorrow.
+- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = TARGET DATE at 12:00 PM America/Chicago. Before scheduling, use list_posts to check that no post is already scheduled for that date; if one is, do not create a duplicate (stop and report). If the target date is today and noon has already passed, use 7:00 PM today.
 
 ## 7. Report
 End with a short summary: the event, the video link, the Buffer post status, and any fact you softened or cut.
