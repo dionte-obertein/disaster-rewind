@@ -1,5 +1,4 @@
 [
-<<<<<<< HEAD
   {
     "event": "Boston Molasses Flood",
     "event_date": "1919-01-15",
@@ -36,13 +35,12 @@
     "slug": "2026-11-29-glass-works-roof",
     "post_date": "2026-11-29",
     "status": "scheduled"
+  },
+  {
+    "event": "Our Lady of the Angels School fire",
+    "event_date": "1958-12-01",
+    "slug": "2026-12-01-our-lady-of-the-angels",
+    "post_date": "2026-12-01",
+    "status": "scheduled"
   }
-=======
-  {"event": "Boston Molasses Flood", "event_date": "1919-01-15", "slug": "molasses-flood-test", "status": "test"},
-  {"event": "Cocoanut Grove nightclub fire", "event_date": "1942-11-28", "slug": "2026-11-28-cocoanut-grove", "status": "test"},
-  {"event": "Worcester Cold Storage and Warehouse fire", "event_date": "1999-12-03", "slug": "2026-12-03-worcester-cold-storage", "status": "scheduled"},
-  {"event": "Montreux Casino fire", "event_date": "1971-12-04", "slug": "2026-12-04-montreux-casino", "status": "scheduled"},
-  {"event": "Malpasset Dam failure", "event_date": "1959-12-02", "slug": "2026-12-02-malpasset-dam", "status": "scheduled"},
-  {"event": "Our Lady of the Angels School fire", "event_date": "1958-12-01", "slug": "2026-12-01-our-lady-of-the-angels", "status": "scheduled"}
->>>>>>> 403772a (Add 2026-12-01-our-lady-of-the-angels (Our Lady of the Angels School fire, 1958))
 ]
