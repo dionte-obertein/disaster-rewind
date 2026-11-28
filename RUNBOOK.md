@@ -1,6 +1,6 @@
 # Disaster Rewind: daily video runbook
 
-This is the instruction sheet the weekday scheduled task follows. One run = one finished, fact-checked video added to the Buffer queue for @disaster.rewind.
+This is the instruction sheet the daily scheduled task follows (7 days a week). One run = one finished, fact-checked video added to the Buffer queue for @disaster.rewind.
 
 ## 0. Setup (every run, fresh machine)
 ```
@@ -54,7 +54,7 @@ Output: `videos/<slug>.mp4` and `videos/<slug>.jpg`. Check a few frames of the m
 ## 6. Send to Buffer
 - Organization: Dionte's Buffer. Channel: the @disaster.rewind Instagram channel (look up its ID with list_channels; never guess).
 - `create_post` with: video asset = the raw link (thumbnailOffset 1600), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags.
-- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "addToQueue"` (posts automatically at the next queue slot).
+- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = today 12:00 PM America/Chicago.
 
 ## 7. Report
 End with a short summary: the event, the video link, the Buffer post status, and any fact you softened or cut.

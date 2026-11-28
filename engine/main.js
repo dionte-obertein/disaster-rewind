@@ -610,7 +610,7 @@ function frame(si, t, fno) {
       drawLines('toll', t, 1290, 72, 100, { noPop: true, until: ctaT });
     } else {
       caption('FOLLOW FOR A NEW', 820, 100, t, ctaT);
-      caption('*DISASTER* EVERY WEEKDAY', 960, 104, t, ctaT + 0.2, { rot: -0.04 });
+      caption('*DISASTER* EVERY DAY', 960, 104, t, ctaT + 0.2, { rot: -0.04 });
       label('@disaster.rewind', W / 2, 1120, 46, smooth(ctaT + 0.4, ctaT + 0.6, t), '#cfc6b8');
     }
     post(fno, 0.09, 0.5);

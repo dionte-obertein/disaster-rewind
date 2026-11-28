@@ -1,6 +1,6 @@
 # Disaster Rewind
 
-Automated pipeline for @disaster.rewind: one 3D-animated "on this day" disaster video every weekday.
+Automated pipeline for @disaster.rewind: one 3D-animated "on this day" disaster video every day.
 
 - `RUNBOOK.md`: the step-by-step the daily scheduled task follows (research, fact-check, build, post).
 - `engine/`: the 3D video template (three.js). Each story is just a `spec.json`.
