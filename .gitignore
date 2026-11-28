@@ -2,3 +2,4 @@ node_modules/
 models/
 stories/*/build/
 __pycache__/
+package-lock.json
