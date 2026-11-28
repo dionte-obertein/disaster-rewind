@@ -1,0 +1,66 @@
+{
+  "slug": "2026-11-29-glass-works-roof",
+  "event": "Thanksgiving Day Disaster (Pacific Glass Works roof collapse)",
+  "event_date": "1900-11-29",
+  "hook_label": "SAN FRANCISCO, 1900",
+  "date_label": "NOVEMBER 29, 1900",
+  "world": { "time": "day", "ground": "dirt", "water": "none" },
+  "hero": { "type": "building", "w": 16, "d": 12, "h": 8, "color": "#7a6450", "sign": "PACIFIC GLASS WORKS" },
+  "effects": [{ "type": "collapse", "at": 0 }, { "type": "fire", "at": 0.3, "spread": 2 }],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "scenes": {
+    "hook": [
+      { "say": "They climbed a roof to save one dollar.", "cap": "THEY CLIMBED A ROOF / TO SAVE *$1*" },
+      { "say": "Twenty-three of them would die.", "cap": "*23* WOULD DIE" }
+    ],
+    "rewind": [
+      { "say": "How does a football game end in a furnace?", "cap": "HOW DOES A FOOTBALL GAME / END IN A *FURNACE?*" }
+    ],
+    "setup": {
+      "title": "SAN FRANCISCO'S *BIG GAME*",
+      "lines": [
+        { "say": "San Francisco. Thanksgiving Day, 1900." },
+        { "say": "Stanford versus Cal. Nineteen thousand fans.", "cap": "STANFORD VS CAL: *19,000* FANS" }
+      ]
+    },
+    "detail": [
+      { "say": "A ticket cost one dollar.", "cap": "A TICKET: *$1*" },
+      { "say": "So hundreds climbed the glass factory roof across the street.", "cap": "HUNDREDS CLIMBED / A *FACTORY ROOF*" }
+    ],
+    "buildup": {
+      "big": { "text": "3,000°F", "top": "INSIDE THE FURNACE" },
+      "lines": [
+        { "say": "Below them, a furnace held fifteen tons of molten glass.", "cap": "BELOW: *15 TONS* / OF MOLTEN GLASS" }
+      ]
+    },
+    "impact": [
+      { "say": "Twenty minutes into the game, the roof collapsed.", "cap": "THE ROOF *COLLAPSED*" },
+      { "say": "Dozens fell straight onto the furnace.", "cap": "DOZENS FELL / ONTO THE *FURNACE*" }
+    ],
+    "toll": {
+      "number": 23, "label": "PEOPLE KILLED", "sub": "MOST OF THEM BOYS",
+      "lines": [
+        { "say": "Twenty-three dead. Most of them were boys." },
+        { "say": "And the game? It never stopped.", "cap": "THE GAME? / IT *NEVER STOPPED*" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "November 29, 1900. About 19,000 fans packed a San Francisco field for the Stanford vs Cal Big Game on Thanksgiving Day. Hundreds who didn't want to pay the $1 ticket climbed onto the roof of the San Francisco and Pacific Glass Works across the street. About 20 minutes after kickoff, the roof gave way, and dozens fell onto a glass furnace burning at around 3,000°F inside. 23 people died, most of them boys, and over 100 were hurt. The game played on, and Stanford won.",
+    "hashtags": "#history #onthisday #disaster #sanfrancisco #historyfacts"
+  },
+  "fact_check": [
+    { "claim": "Date Nov 29 1900 (Thanksgiving), San Francisco, Stanford vs Cal Big Game", "sources": ["en.wikipedia.org/wiki/Thanksgiving_Day_Disaster", "stanfordmag.org/contents/the-big-game-disaster-of-1900", "grunge.com"] },
+    { "claim": "About 19,000 spectators", "sources": ["en.wikipedia.org", "stanfordmag.org"] },
+    { "claim": "Tickets $1; roof crowd avoided paying", "sources": ["en.wikipedia.org", "stanfordmag.org", "grunge.com"] },
+    { "claim": "Hundreds on roof (400 to 1,000 depending on source; softened to 'hundreds')", "sources": ["en.wikipedia.org", "stanfordmag.org", "grunge.com"] },
+    { "claim": "Factory across the street (15th St) from the field", "sources": ["en.wikipedia.org", "grunge.com"] },
+    { "claim": "Furnace ~3,000F inside, 15 tons of molten glass", "sources": ["en.wikipedia.org", "stanfordmag.org"] },
+    { "claim": "Collapse about 20 minutes after kickoff", "sources": ["en.wikipedia.org", "stanfordmag.org", "grunge.com"] },
+    { "claim": "Dozens (60 to 100) fell onto furnace; over 100 fell; over 100 injured", "sources": ["en.wikipedia.org", "grunge.com"] },
+    { "claim": "23 dead total (13 that day, last in 1903); most were boys", "sources": ["en.wikipedia.org", "stanfordmag.org", "grunge.com"] },
+    { "claim": "Game continued; Stanford won", "sources": ["en.wikipedia.org", "stanfordmag.org", "grunge.com"] }
+  ]
+}
