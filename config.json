@@ -1,0 +1,9 @@
+{
+  "review_mode": true,
+  "voice": "am_fenrir",
+  "voice_speed": 1.1,
+  "post_time_note": "Buffer queue slots decide the posting time",
+  "buffer_org_id": "6b0a638043223ca0e29946cc",
+  "buffer_channel_id": "6b0a63ed8541f09ecbce2049",
+  "buffer_org_name": "My organization"
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "2026-11-28-cocoanut-grove",
+  "event": "Cocoanut Grove nightclub fire",
+  "event_date": "1942-11-28",
+  "hook_label": "BOSTON, 1942",
+  "date_label": "NOVEMBER 28, 1942",
+  "world": { "time": "night", "ground": "cobble", "water": "none" },
+  "hero": { "type": "building", "w": 16, "d": 12, "h": 6, "color": "#6b4a3a", "sign": "COCOANUT GROVE" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 3 }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.5,
+  "scenes": {
+    "hook": [
+      { "say": "Four hundred ninety-two people.", "cap": "*492* PEOPLE" },
+      { "say": "Dead in under fifteen minutes.", "cap": "DEAD IN *15 MINUTES*" }
+    ],
+    "rewind": [
+      { "say": "How does a nightclub become a death trap?", "cap": "HOW DOES A NIGHTCLUB / BECOME A *DEATH TRAP?*" }
+    ],
+    "setup": {
+      "title": "BOSTON'S *COCOANUT GROVE*",
+      "lines": [
+        { "say": "Boston's Cocoanut Grove. November twenty-eighth, 1942." },
+        { "say": "Legal capacity: four hundred sixty.", "cap": "LEGAL CAPACITY: *460*" }
+      ]
+    },
+    "detail": [
+      { "say": "That night, about a thousand people packed inside.", "cap": "ABOUT *1,000* PEOPLE INSIDE" },
+      { "say": "The emergency exits? Locked.", "cap": "EMERGENCY EXITS? *LOCKED*" }
+    ],
+    "buildup": {
+      "big": { "text": "10:15 PM", "top": "SATURDAY NIGHT" },
+      "lines": [
+        { "say": "At ten fifteen, a busboy lit a match to find a light bulb.", "cap": "A BUSBOY LIT *A MATCH* / TO FIND A *LIGHT BULB*" }
+      ]
+    },
+    "impact": [
+      { "say": "A fake palm tree caught fire.", "cap": "A FAKE *PALM TREE* CAUGHT FIRE" },
+      { "say": "And the main way out was a revolving door.", "cap": "THE MAIN WAY OUT? / A *REVOLVING DOOR*" }
+    ],
+    "toll": {
+      "number": 492, "label": "PEOPLE KILLED", "sub": "DEADLIEST NIGHTCLUB FIRE IN U.S. HISTORY",
+      "lines": [
+        { "say": "Four hundred ninety-two dead." },
+        { "say": "It's why revolving doors have regular doors beside them today.", "cap": "IT'S WHY REVOLVING DOORS / HAVE *SIDE DOORS* TODAY" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "November 28, 1942. Boston's Cocoanut Grove was packed with about 1,000 people, more than double its legal capacity. A fire that started near a fake palm tree spread across the cloth ceiling in minutes. The main exit was a single revolving door, and the emergency exits were locked. 492 people died. It is still the deadliest nightclub fire in American history, and it is the reason revolving doors have regular doors beside them today.",
+    "hashtags": "#history #onthisday #boston #cocoanutgrove #disaster #historyfacts #truestory #1940s"
+  },
+  "fact_check": [
+    { "claim": "Date Nov 28 1942, Boston", "sources": ["britannica.com", "en.wikipedia.org/wiki/Cocoanut_Grove_fire", "ebsco.com research starter"] },
+    { "claim": "492 dead", "sources": ["en.wikipedia.org", "smithsonianmag.com", "cbsnews.com", "ebsco.com"] },
+    { "claim": "Under 15 minutes", "sources": ["ebsco.com", "dps.arkansas.gov"] },
+    { "claim": "Legal capacity 460", "sources": ["britannica.com", "taylorfrancis.com"] },
+    { "claim": "About 1,000 inside", "sources": ["cbsnews.com", "jlconline.com", "smithsonianmag.com"] },
+    { "claim": "Emergency exits locked", "sources": ["smithsonianmag.com", "boston.com"] },
+    { "claim": "~10:15 PM, busboy lit match to find light bulb, fake palm tree caught fire", "sources": ["britannica.com", "time.com", "bostonfirehistory.org"] },
+    { "claim": "Main exit was a revolving door that jammed", "sources": ["en.wikipedia.org", "britannica.com"] },
+    { "claim": "Deadliest nightclub fire in US history", "sources": ["smithsonianmag.com", "dps.arkansas.gov"] },
+    { "claim": "Led to revolving doors being flanked by hinged doors", "sources": ["dps.arkansas.gov", "en.wikipedia.org"] }
+  ]
+}
