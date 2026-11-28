@@ -1,5 +1,5 @@
 {
-  "review_mode": true,
+  "review_mode": false,
   "voice": "am_fenrir",
   "voice_speed": 1.1,
   "post_time_note": "Buffer queue slots decide the posting time",

@@ -54,7 +54,7 @@ Output: `videos/<slug>.mp4` and `videos/<slug>.jpg`. Check a few frames of the m
 ## 6. Send to Buffer
 - Organization: Dionte's Buffer. Channel: the @disaster.rewind Instagram channel (look up its ID with list_channels; never guess).
 - `create_post` with: video asset = the raw link (thumbnailOffset 1600), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags (max 5 hashtags, count them before posting).
-- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = today 12:00 PM America/Chicago.
+- MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = today 12:00 PM America/Chicago. Before scheduling, use list_posts to check for a post already scheduled at or near that time today; if there is one, use 7:00 PM America/Chicago instead. If the run finishes after noon, use the next free slot of 7:00 PM today or 12:00 PM tomorrow.
 
 ## 7. Report
 End with a short summary: the event, the video link, the Buffer post status, and any fact you softened or cut.
