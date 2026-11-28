@@ -1,0 +1,70 @@
+{
+  "slug": "2026-12-03-worcester-cold-storage",
+  "event": "Worcester Cold Storage and Warehouse fire",
+  "event_date": "1999-12-03",
+  "hook_label": "WORCESTER, 1999",
+  "date_label": "DECEMBER 3, 1999",
+  "world": { "time": "night", "ground": "snow", "water": "none" },
+  "hero": { "type": "building", "w": 18, "d": 14, "h": 11, "color": "#7a5a48", "sign": "COLD STORAGE" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 4, "origin": "center" }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.4,
+  "scenes": {
+    "hook": [
+      { "say": "Six firefighters went into a burning warehouse.", "cap": "*6* FIREFIGHTERS WENT IN" },
+      { "say": "None of them came out.", "cap": "NONE OF THEM / *CAME OUT*" }
+    ],
+    "rewind": [
+      { "say": "How does a building swallow six firefighters?", "cap": "HOW DOES A BUILDING / SWALLOW *6 FIREFIGHTERS?*" }
+    ],
+    "setup": {
+      "title": "WORCESTER *COLD STORAGE*",
+      "lines": [
+        { "say": "Worcester, Massachusetts. December third, 1999." },
+        { "say": "A six-story warehouse, ninety-three years old.", "cap": "SIX STORIES. / *93 YEARS* OLD" }
+      ]
+    },
+    "detail": [
+      { "say": "Its walls were lined with cork and tar.", "cap": "WALLS LINED WITH / *CORK AND TAR*" },
+      { "say": "Inside was a maze of corridors and meat lockers.", "cap": "INSIDE: A *MAZE*" }
+    ],
+    "buildup": {
+      "big": { "text": "6:13 PM", "top": "FRIDAY EVENING" },
+      "lines": [
+        { "say": "At six thirteen, an off-duty officer saw smoke.", "cap": "AN OFF-DUTY OFFICER / SEES *SMOKE*" }
+      ]
+    },
+    "impact": [
+      { "say": "Crews searched for people believed trapped inside.", "cap": "SEARCHING FOR PEOPLE / BELIEVED *TRAPPED*" },
+      { "say": "Two firefighters got lost in the smoke.", "cap": "TWO FIREFIGHTERS / GOT *LOST*" },
+      { "say": "Four more died searching for them.", "cap": "*4 MORE* DIED / SEARCHING FOR THEM" }
+    ],
+    "toll": {
+      "number": 6, "label": "FIREFIGHTERS KILLED", "sub": "THE WORCESTER SIX",
+      "lines": [
+        { "say": "The people they searched for had already left.", "cap": "THE PEOPLE THEY SOUGHT / HAD *ALREADY LEFT*" },
+        { "say": "Today, a fire station stands where it burned.", "cap": "TODAY A *FIRE STATION* / STANDS ON THE SITE" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 3, 1999. Fire broke out inside the Worcester Cold Storage and Warehouse building in Worcester, Massachusetts, a 93-year-old, six-story maze whose walls were lined with tar-soaked cork. Firefighters went in to search for two homeless people believed to be inside. Two firefighters became lost in the thick smoke, and four more died trying to find them. The two people they were searching for had already left the building. The Worcester Six are remembered every year, and a fire station now stands on the site.",
+    "hashtags": "#history #onthisday #disaster #firefighters #worcester"
+  },
+  "fact_check": [
+    { "claim": "Date Dec 3 1999 (a Friday), Worcester, Massachusetts", "sources": ["en.wikipedia.org/wiki/Worcester_Cold_Storage_and_Warehouse_Co._fire", "firerescue1.com", "stacks.cdc.gov/view/cdc/163923 (NIOSH FACE 99-F47)", "cbsnews.com"] },
+    { "claim": "Six firefighters killed", "sources": ["en.wikipedia.org", "stacks.cdc.gov NIOSH", "cbsnews.com", "firehouse.com"] },
+    { "claim": "Six-story building", "sources": ["en.wikipedia.org", "firerescue1.com", "NIOSH (six floors above ground)"] },
+    { "claim": "93 years old (built 1906; NIOSH says 1905)", "sources": ["en.wikipedia.org (93-year-old building, built 1906)", "firerescue1.com (built 1906)", "firehouse.com (more than 80 years old)"] },
+    { "claim": "Walls lined with cork and tar (asphalt-impregnated cork)", "sources": ["en.wikipedia.org (cork impregnated with tar)", "firerescue1.com (asphalt-impregnated cork)", "NIOSH PDF"] },
+    { "claim": "Maze of corridors and meat lockers / maze-like", "sources": ["en.wikipedia.org", "NIOSH (maze-like)"] },
+    { "claim": "6:13 PM: off-duty police officer reported smoke", "sources": ["en.wikipedia.org", "NIOSH PDF (1813 hours)", "firerescue1.com (dispatched 6:13)", "cbsnews.com (first alarm 6:13)"] },
+    { "claim": "Firefighters searched for homeless people believed trapped", "sources": ["en.wikipedia.org", "NIOSH", "firehouse.com"] },
+    { "claim": "Two firefighters lost first, four more died searching for them", "sources": ["NIOSH abstract + PDF", "firehouse.com", "firerescue1.com (two more teams lost searching)"] },
+    { "claim": "The homeless people had already left the building", "sources": ["en.wikipedia.org", "firerescue1.com", "NIOSH"] },
+    { "claim": "Fire station now on the site", "sources": ["en.wikipedia.org (Franklin Street Fire Station, 2008)", "cbsnews.com"] },
+    { "claim": "Remembered every year", "sources": ["cbsnews.com (2018, 2020, 2023 anniversary coverage)", "worcesterma.gov"] },
+    { "claim": "SOFTENED/CUT: candle cause (not in NIOSH) kept out of voiceover; names of the two homeless people omitted", "sources": [] }
+  ]
+}
