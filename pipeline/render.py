@@ -37,7 +37,9 @@ with sync_playwright() as p:
         print('scenes', [(s['name'], round(s['dur'], 2)) for s in scenes])
     else:
         os.makedirs(f'{B}/scenes', exist_ok=True)
+        only = [int(x) for x in os.environ.get('ONLY', '').split(',') if x]
         for si in range(len(scenes)):
+            if only and si not in only: continue
             n = round(scenes[si]['dur'] * FPS)
             tmp, final = f'{B}/scenes/tmp_{si}.mp4', f'{B}/scenes/s{si}.mp4'
             ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
