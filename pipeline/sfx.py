@@ -51,7 +51,7 @@ def crackle(sec):
     for i in idx: L = rng.integers(80, 900); pops[i:i+L] += rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(0.2, 1)
     return (bed + lp(pops, 0.5) * 0.9) * np.minimum(1, t / 0.3) * np.clip((sec - t) / 0.4, 0, 1)
 def ignite():
-    t = tt(1.4); return norm(lp(noise(1.4), 0.15)) * np.minimum(1, t / 0.25) * np.exp(-t / 0.6) + sub_hit(60, 1.0) * 0.6
+    t = tt(1.4); return norm(lp(noise(1.4), 0.15)) * np.minimum(1, t / 0.25) * np.exp(-t / 0.6) + np.pad(sub_hit(60, 1.0), (0, len(t) - int(1.0 * SR))) * 0.6
 def creak():
     t = tt(0.9); f = 70 + 30 * np.sin(t * 7) + 25 * t
     return lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3, 0.15) * np.sin(np.pi * t / 0.9)

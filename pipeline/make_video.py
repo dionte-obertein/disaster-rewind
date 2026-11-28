@@ -6,8 +6,10 @@ slug = sys.argv[1]
 S = f'{ROOT}/stories/{slug}'; B = f'{S}/build'
 def run(*a): print('>>', ' '.join(a), flush=True); subprocess.run(a, check=True, cwd=ROOT)
 
-run('python3', '-I', 'pipeline/voice.py', slug)
-run('python3', 'pipeline/render.py', slug, 'full')
+skip_render = '--mix-only' in sys.argv
+if not skip_render:
+    run('python3', '-I', 'pipeline/voice.py', slug)
+    run('python3', 'pipeline/render.py', slug, 'full')
 run('python3', '-I', 'pipeline/sfx.py', slug)
 run('ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/scenes/list.txt', '-c', 'copy', f'{B}/silent.mp4')
 os.makedirs(f'{ROOT}/videos', exist_ok=True)
