@@ -1,0 +1,70 @@
+{
+  "slug": "2026-11-30-crystal-palace",
+  "event": "Crystal Palace fire",
+  "event_date": "1936-11-30",
+  "hook_label": "LONDON, 1936",
+  "date_label": "NOVEMBER 30, 1936",
+  "world": { "time": "night", "ground": "grass", "water": "none" },
+  "hero": { "type": "building", "w": 18, "d": 11, "h": 7, "color": "#8fa6b2", "sign": "CRYSTAL PALACE" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 3 }, { "type": "collapse", "at": 3.0 }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.4,
+  "scenes": {
+    "hook": [
+      { "say": "A palace made of glass.", "cap": "A PALACE MADE / OF *GLASS*" },
+      { "say": "Burned to the ground in a single night.", "cap": "GONE IN *ONE NIGHT*" }
+    ],
+    "rewind": [
+      { "say": "How does a glass building burn down?", "cap": "HOW DOES A GLASS / BUILDING *BURN DOWN?*" }
+    ],
+    "setup": {
+      "title": "LONDON'S *CRYSTAL PALACE*",
+      "lines": [
+        { "say": "London's Crystal Palace. November thirtieth, 1936." },
+        { "say": "Iron and glass, built for the Great Exhibition of 1851.", "cap": "BUILT FOR THE / *1851* GREAT EXHIBITION" }
+      ]
+    },
+    "detail": [
+      { "say": "That evening, it started as a small fire.", "cap": "IT STARTED *SMALL*" },
+      { "say": "The cause? Never found.", "cap": "THE CAUSE? / *NEVER FOUND*" }
+    ],
+    "buildup": {
+      "big": { "text": "8:00 PM", "top": "MONDAY NIGHT" },
+      "lines": [
+        { "say": "Around eight, firefighters arrived. The flames were already spreading.", "cap": "THE FLAMES WERE / *ALREADY SPREADING*" }
+      ]
+    },
+    "impact": [
+      { "say": "The iron frame buckled, and the building came crashing down.", "cap": "THE IRON FRAME / *BUCKLED*" },
+      { "say": "Thousands rushed to watch it burn.", "cap": "*THOUSANDS* CAME TO WATCH" }
+    ],
+    "toll": {
+      "number": 80, "suffix": "+", "label": "FIRE ENGINES", "sub": "COULDN'T SAVE IT",
+      "lines": [
+        { "say": "Over eighty fire engines. By morning, it was gone.", "cap": "BY MORNING, / IT WAS *GONE*" },
+        { "say": "Winston Churchill called it the end of an age.", "cap": "CHURCHILL: / \"THE *END OF AN AGE*\"" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "November 30, 1936. London's Crystal Palace, the giant iron and glass hall built for the Great Exhibition of 1851, caught fire on a Monday evening. It started as a small fire, and its cause has never been found. More than 80 fire engines came, but by morning the palace was a ruin of twisted metal while thousands watched. Remarkably, no one was killed. Winston Churchill called it the end of an age, and its name lives on in the London district and football club that still carry it.",
+    "hashtags": "#history #onthisday #disaster #london #crystalpalace"
+  },
+  "fact_check": [
+    { "claim": "Fire on evening of Nov 30 1936, Crystal Palace, Sydenham, London", "sources": ["blog.nationalarchives.gov.uk", "smithsonianmag.com", "britannica.com", "london-fire.gov.uk"] },
+    { "claim": "Nov 30 1936 was a Monday", "sources": ["calendar computation (python datetime)"] },
+    { "claim": "Iron and glass building built for 1851 Great Exhibition in Hyde Park, rebuilt at Sydenham (opened 1854)", "sources": ["britannica.com", "smithsonianmag.com", "blog.nationalarchives.gov.uk", "london-fire.gov.uk"] },
+    { "claim": "Started as a small fire", "sources": ["historytoday.com", "london-fire.gov.uk", "en.wikipedia.org/wiki/The_Crystal_Palace"] },
+    { "claim": "Cause never established", "sources": ["historytoday.com", "london-fire.gov.uk", "en.wikipedia.org"] },
+    { "claim": "Firefighters arrived around 8 PM; flames already spreading", "sources": ["historytoday.com", "london-fire.gov.uk", "en.wikipedia.org (first engine 8:03 pm)", "smithsonianmag.com (whole structure ignited within half an hour)"] },
+    { "claim": "Iron frame buckled and collapsed; reduced to twisted metal", "sources": ["london-fire.gov.uk", "historytoday.com"] },
+    { "claim": "Thousands came to watch", "sources": ["smithsonianmag.com", "historytoday.com", "blog.nationalarchives.gov.uk (hundreds of thousands, Guardian)", "en.wikipedia.org (100,000)"] },
+    { "claim": "More than 80 fire engines (softened from 88/89)", "sources": ["historytoday.com (more than 80)", "london-fire.gov.uk (88)", "en.wikipedia.org (89)"] },
+    { "claim": "Gone by morning / destroyed in one night", "sources": ["historytoday.com", "en.wikipedia.org", "smithsonianmag.com", "britannica.com (night of Nov 30-Dec 1)"] },
+    { "claim": "No one killed", "sources": ["smithsonianmag.com", "historytoday.com"] },
+    { "claim": "Churchill: 'the end of an age'", "sources": ["smithsonianmag.com", "en.wikipedia.org"] },
+    { "claim": "Name lives on in district and Crystal Palace FC", "sources": ["historytoday.com", "en.wikipedia.org"] }
+  ],
+  "cut_or_softened": ["Glow seen in 8 vs 10 counties (sources disagree) - cut", "Exact engine count 88/89 - softened to 'over eighty'", "Women's cloakroom origin / explosion - disputed, cut"]
+}
