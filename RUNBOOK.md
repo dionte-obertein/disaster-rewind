@@ -33,7 +33,7 @@ Copy the shape of `stories/2026-11-28-cocoanut-grove/spec.json`. For the `world`
   - `hero.type`: building (`w`,`d`,`h`,`color`,`sign`), tank (`r`,`h`,`color`), ship (`l`,`b`,`decks`,`funnels`,`color`,`funnel_color`).
   - `effects`: list of `{type, at, ...}` in story-seconds. Types: fire (`spread` secs, `origin` center|left|right, `size`), explosion (`size`), collapse, flood (`liquid` water|mud|molasses|lava, `source` hero|far, `height`, `speed`), sink (`duration`, `upend`). Combine, e.g. explosion at 0 then fire at 0.3.
   - `hook_s0`: story-second shown at the start of the hook (fire: ~4 so it's already raging; explosion/collapse/flood: -0.6 so it hits at 0.6s; sink: ~4). `impact_s0` (default -0.8) and `impact_speed` (1 to 1.6).
-- `post.caption`: 3 to 5 plain sentences, then `post.hashtags`.
+- `post.caption`: 3 to 5 plain sentences, then `post.hashtags`: EXACTLY 5 hashtags or fewer (Instagram via Buffer rejects more than 5). Always include #history #onthisday #disaster, plus up to 2 story-specific tags.
 
 ## 4. Preview frames, then build
 ```
@@ -53,7 +53,7 @@ Output: `videos/<slug>.mp4` and `videos/<slug>.jpg`. Check a few frames of the m
 
 ## 6. Send to Buffer
 - Organization: Dionte's Buffer. Channel: the @disaster.rewind Instagram channel (look up its ID with list_channels; never guess).
-- `create_post` with: video asset = the raw link (thumbnailOffset 1600), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags.
+- `create_post` with: video asset = the raw link (thumbnailOffset 1600), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags (max 5 hashtags, count them before posting).
 - MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = today 12:00 PM America/Chicago.
 
 ## 7. Report
