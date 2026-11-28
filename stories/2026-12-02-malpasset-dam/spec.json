@@ -1,0 +1,184 @@
+{
+  "slug": "2026-12-02-malpasset-dam",
+  "event": "Malpasset Dam failure",
+  "event_date": "1959-12-02",
+  "hook_label": "FRANCE, 1959",
+  "date_label": "DECEMBER 2, 1959",
+  "world": {
+    "time": "storm",
+    "ground": "grass",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 10,
+    "d": 8,
+    "h": 5,
+    "color": "#c9a77c"
+  },
+  "effects": [
+    {
+      "type": "flood",
+      "at": 0,
+      "liquid": "water",
+      "source": "far",
+      "height": 6,
+      "speed": 8
+    }
+  ],
+  "hook_s0": 1.8,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "scenes": {
+    "hook": [
+      {
+        "say": "A dam burst in the dark.",
+        "cap": "A DAM BURST / IN THE *DARK*"
+      },
+      {
+        "say": "Over four hundred dead.",
+        "cap": "OVER *400* DEAD"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a brand new dam just break?",
+        "cap": "HOW DOES A NEW DAM / JUST *BREAK?*"
+      }
+    ],
+    "setup": {
+      "title": "THE *MALPASSET DAM*",
+      "lines": [
+        {
+          "say": "Malpasset Dam, France. December second, 1959."
+        },
+        {
+          "say": "One of the thinnest dams in the world.",
+          "cap": "ONE OF THE *THINNEST* / DAMS IN THE WORLD"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "After days of rain, the lake was almost full.",
+        "cap": "DAYS OF RAIN. / THE LAKE? *ALMOST FULL*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "6:00 PM",
+        "top": "FINALLY"
+      },
+      "lines": [
+        {
+          "say": "Officials delayed releasing water to protect a highway site.",
+          "cap": "RELEASE DELAYED / TO PROTECT A *HIGHWAY SITE*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Just after nine, the rock under the dam gave way.",
+        "cap": "JUST AFTER *9 PM* / THE ROCK *GAVE WAY*"
+      },
+      {
+        "say": "The flood hit Fréjus in about twenty minutes.",
+        "cap": "FRÉJUS HIT IN / ABOUT *20 MINUTES*"
+      }
+    ],
+    "toll": {
+      "number": 423,
+      "label": "PEOPLE KILLED",
+      "sub": "OFFICIAL TOLL",
+      "lines": [
+        {
+          "say": "A hidden fault in the rock was blamed.",
+          "cap": "A HIDDEN *FAULT* IN THE ROCK"
+        },
+        {
+          "say": "It's why France now reviews every large dam.",
+          "cap": "IT'S WHY FRANCE REVIEWS / EVERY *LARGE DAM* TODAY"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 2, 1959. After days of heavy rain, the reservoir behind the Malpasset Dam near Fréjus, France, was nearly full. Officials had held off releasing water to protect a highway construction site downstream, and the valves were only opened that evening. Just after 9 PM, the rock beneath the thin concrete arch gave way, and a flood swept through the valley and into Fréjus in about 20 minutes. The official toll was 423 dead. A fault in the rock was later blamed, and France created a permanent committee to review every large dam.",
+    "hashtags": "#history #onthisday #disaster #france #engineering"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 2 1959, near Fréjus, France",
+      "sources": [
+        "en.wikipedia.org/wiki/Malpasset_Dam",
+        "damfailures.org (ASDSO)",
+        "history.com",
+        "time.com archive Dec 14 1959"
+      ]
+    },
+    {
+      "claim": "Failure just after 9 PM",
+      "sources": [
+        "en.wikipedia.org (21:13)",
+        "aria.developpement-durable.gouv.fr (9:11 pm)",
+        "irma-grenoble.com ('un peu après 21 h')",
+        "barrages-cfbr.eu (21h14)"
+      ]
+    },
+    {
+      "claim": "Official toll 423 (hook softened to 'over 400'; other sources 412/421)",
+      "sources": [
+        "en.wikipedia.org",
+        "irma-grenoble.com",
+        "barrages-cfbr.eu ('423 selon le bilan officiel')"
+      ]
+    },
+    {
+      "claim": "One of the thinnest dams in the world",
+      "sources": [
+        "time.com ('world's thinnest major dam')",
+        "damfailures.org ('thinnest arch dam of its height')"
+      ]
+    },
+    {
+      "claim": "Days of heavy rain, reservoir nearly full",
+      "sources": [
+        "en.wikipedia.org (28 cm from edge)",
+        "damfailures.org (near full capacity)",
+        "time.com",
+        "aria"
+      ]
+    },
+    {
+      "claim": "Release delayed to protect highway construction; valves opened ~6 PM",
+      "sources": [
+        "en.wikipedia.org",
+        "time.com",
+        "barrages-cfbr.eu (valve ~18:00)"
+      ]
+    },
+    {
+      "claim": "Rock beneath the dam gave way; fault blamed",
+      "sources": [
+        "history.com",
+        "en.wikipedia.org",
+        "damfailures.org",
+        "aria"
+      ]
+    },
+    {
+      "claim": "Flood reached Fréjus in about 20 minutes",
+      "sources": [
+        "en.wikipedia.org (20 min)",
+        "aria (21 minutes)"
+      ]
+    },
+    {
+      "claim": "Led to permanent technical dam committee reviewing dams over 20 m",
+      "sources": [
+        "aria.developpement-durable.gouv.fr",
+        "irma-grenoble.com (CTPB)"
+      ]
+    }
+  ]
+}
