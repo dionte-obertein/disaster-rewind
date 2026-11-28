@@ -1,5 +1,4 @@
 [
-<<<<<<< HEAD
   {
     "event": "Boston Molasses Flood",
     "event_date": "1919-01-15",
@@ -43,10 +42,11 @@
     "slug": "2026-12-01-our-lady-of-the-angels",
     "post_date": "2026-12-01",
     "status": "scheduled"
+  },
+  {
+    "event": "Crystal Palace fire",
+    "event_date": "1936-11-30",
+    "slug": "2026-11-30-crystal-palace",
+    "status": "scheduled"
   }
-=======
-  {"event": "Boston Molasses Flood", "event_date": "1919-01-15", "slug": "molasses-flood-test", "status": "test"},
-  {"event": "Cocoanut Grove nightclub fire", "event_date": "1942-11-28", "slug": "2026-11-28-cocoanut-grove", "status": "test"},
-  {"event": "Crystal Palace fire", "event_date": "1936-11-30", "slug": "2026-11-30-crystal-palace", "status": "scheduled"}
->>>>>>> bd7e1e4 (Add 2026-11-30 Crystal Palace fire video)
 ]
