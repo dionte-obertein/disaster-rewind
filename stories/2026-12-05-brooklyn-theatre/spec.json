@@ -1,0 +1,68 @@
+{
+  "slug": "2026-12-05-brooklyn-theatre",
+  "event": "Brooklyn Theatre fire",
+  "event_date": "1876-12-05",
+  "hook_label": "BROOKLYN, 1876",
+  "date_label": "DECEMBER 5, 1876",
+  "world": { "time": "night", "ground": "cobble", "water": "none" },
+  "hero": { "type": "building", "w": 16, "d": 14, "h": 9, "color": "#7a5e48", "sign": "THEATRE" },
+  "effects": [{ "type": "fire", "at": 0, "spread": 3, "origin": "center" }],
+  "hook_s0": 4.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.4,
+  "scenes": {
+    "hook": [
+      { "say": "They came to see a play.", "cap": "THEY CAME / TO *SEE A PLAY*" },
+      { "say": "At least two hundred seventy-eight never went home.", "cap": "*278+* NEVER / WENT HOME" }
+    ],
+    "rewind": [
+      { "say": "How does a play turn deadly?", "cap": "HOW DOES A PLAY / *TURN DEADLY?*" }
+    ],
+    "setup": {
+      "title": "THE *BROOKLYN THEATRE*",
+      "lines": [
+        { "say": "Brooklyn, New York. December fifth, 1876." },
+        { "say": "About a thousand people are watching The Two Orphans.", "cap": "ABOUT *1,000* / PEOPLE INSIDE" }
+      ]
+    },
+    "detail": [
+      { "say": "A gas light sets the scenery on fire.", "cap": "A *GAS LIGHT* / IGNITES THE SCENERY" },
+      { "say": "No water is ready to fight it.", "cap": "NO WATER / *READY*" }
+    ],
+    "buildup": {
+      "big": { "text": "1 STAIRCASE", "top": "FOR THE TOP BALCONY" },
+      "lines": [
+        { "say": "The cheap seats up top have one staircase out.", "cap": "THE CHEAP SEATS HAVE / *ONE WAY OUT*" }
+      ]
+    },
+    "impact": [
+      { "say": "Smoke fills the balcony. The stairs jam.", "cap": "*SMOKE* FILLS / THE BALCONY" },
+      { "say": "Within half an hour, walls come crashing down.", "cap": "WITHIN 30 MINUTES / *WALLS COLLAPSE*" }
+    ],
+    "toll": {
+      "number": 278, "suffix": "+", "label": "PEOPLE KILLED", "sub": "SOME COUNTS NEAR 300",
+      "lines": [
+        { "say": "One hundred three were never identified.", "cap": "*103* NEVER / IDENTIFIED" },
+        { "say": "It's why theaters were forced to widen their exits.", "cap": "IT'S WHY THEATERS / *WIDENED THEIR EXITS*" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 5, 1876. About a thousand people were watching The Two Orphans at the Brooklyn Theatre when a gas light set backstage scenery on fire, and no water was ready to fight it. The cheapest seats at the top had only one long staircase out, and smoke filled the balcony as the crowd jammed the stairs. At least 278 people died, and 103 who could never be identified were buried together at Green-Wood Cemetery. The tragedy led New York and Brooklyn to rewrite their fire codes, with new rules on stage scenery and on the size and number of theater exits.",
+    "hashtags": "#history #onthisday #disaster #brooklyn #firesafety"
+  },
+  "fact_check": [
+    { "claim": "Date Dec 5 1876, Brooklyn Theatre, Brooklyn NY", "sources": ["en.wikipedia.org/wiki/Brooklyn_Theatre_fire", "history.com/this-day-in-history/december-5/hundreds-die-in-brooklyn-theater-fire", "boweryboyshistory.com (2016/2021)", "green-wood.com/?p=11742"] },
+    { "claim": "Play was The Two Orphans", "sources": ["en.wikipedia.org/wiki/Brooklyn_Theatre_fire", "history.com", "boweryboyshistory.com", "atlasobscura.com/articles/morbid-monday-brooklyn-theatre-fire"] },
+    { "claim": "About 1,000 people in the audience (History.com says all 900 seats filled; softened to 'about a thousand')", "sources": ["en.wikipedia.org/wiki/Brooklyn_Theatre_fire ('about a thousand patrons')", "boweryboyshistory.com ('nearly a thousand')", "openlab.citytech.cuny.edu ('a thousand')"] },
+    { "claim": "Gas light / border lamp ignited scenery backstage", "sources": ["history.com ('a gas light ignited some extra scenery')", "atlasobscura.com ('one of the stage's gaslights ignited a backdrop')", "en.wikipedia.org (canvas drop near border lamp)"] },
+    { "claim": "No water ready to fight the fire", "sources": ["history.com ('no fire hoses or water buckets at hand')", "atlasobscura.com ('no pails of water around')", "en.wikipedia.org (jury faulted failure to keep water and hose ready)"] },
+    { "claim": "Top gallery/balcony (cheapest seats) had one long staircase out", "sources": ["en.wikipedia.org (family circle had its own single long stairway)", "history.com ('a narrow staircase was the only exit from the balcony')", "atlasobscura.com ('only had one very long and winding staircase')"] },
+    { "claim": "Actors tried to calm the crowd", "sources": ["history.com (Murdock tried to calm the crowd)", "boweryboyshistory.com ('tried to calm people to prevent a stampede')"] },
+    { "claim": "Smoke filled the gallery; stairs jammed", "sources": ["en.wikipedia.org (suffocation in dense smoke in the gallery; stairs congested)", "boweryboyshistory.com ('trapped by smoke within darkened foyers and unnavigable stairwells')"] },
+    { "claim": "Walls collapsed within about half an hour", "sources": ["green-wood.com ('Within half an hour the structure collapsed')", "boweryboyshistory.com (wall collapsed 25 minutes after flames spotted)", "en.wikipedia.org (flame ~11:20 PM, wall collapse 11:45 PM)"] },
+    { "claim": "At least 278 killed; some counts near 300 (History.com ~295, Bowery Boys 275-300)", "sources": ["en.wikipedia.org ('at least 278')", "green-wood.com ('At least 278')", "atlasobscura.com ('at least 278, possibly up to 300')"] },
+    { "claim": "103 unidentified victims buried together at Green-Wood", "sources": ["en.wikipedia.org", "green-wood.com", "atlasobscura.com"] },
+    { "claim": "Led to 1880s NYC/Brooklyn fire code revisions incl. size and number of theater exits and stage scenery rules", "sources": ["en.wikipedia.org (1880s code revisions widened theatre exits, barred scenery on stage)", "green-wood.com ('spurred revisions to the New York City and Brooklyn fire codes in the 1880s... size and number of theatre exits')"] }
+  ]
+}
