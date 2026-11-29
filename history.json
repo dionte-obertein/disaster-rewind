@@ -55,5 +55,12 @@
     "slug": "2026-12-05-brooklyn-theatre",
     "post_date": "2026-12-05",
     "status": "scheduled"
+  },
+  {
+    "event": "Halifax Explosion",
+    "event_date": "1917-12-06",
+    "slug": "2026-12-06-halifax-explosion",
+    "post_date": "2026-12-06",
+    "status": "scheduled"
   }
 ]

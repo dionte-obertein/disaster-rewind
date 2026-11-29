@@ -1,0 +1,77 @@
+{
+  "slug": "2026-12-06-halifax-explosion",
+  "event": "Halifax Explosion",
+  "event_date": "1917-12-06",
+  "hook_label": "HALIFAX, 1917",
+  "date_label": "DECEMBER 6, 1917",
+  "world": { "time": "day", "ground": "dirt", "water": "all" },
+  "hero": { "type": "ship", "l": 16, "b": 4, "decks": 1, "funnels": 1, "color": "#3a3632", "funnel_color": "#1e1c1a" },
+  "effects": [
+    { "type": "explosion", "at": 0, "size": 2 },
+    { "type": "fire", "at": 0.3, "spread": 1.5, "origin": "center" },
+    { "type": "sink", "at": 0.6, "duration": 4 }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "scenes": {
+    "hook": [
+      { "say": "The biggest man-made blast before the atomic bomb.", "cap": "BIGGEST BLAST / *BEFORE THE ATOM BOMB*" },
+      { "say": "Nearly two thousand people killed.", "cap": "NEARLY *2,000* / KILLED" }
+    ],
+    "rewind": [
+      { "say": "How does one ship wreck a city?", "cap": "HOW DOES ONE SHIP / *WRECK A CITY?*" }
+    ],
+    "setup": {
+      "title": "THE *HALIFAX EXPLOSION*",
+      "lines": [
+        { "say": "Halifax, Nova Scotia. December sixth, 1917." },
+        { "say": "A French ship is packed with wartime explosives.", "cap": "A SHIP PACKED WITH / *EXPLOSIVES*" }
+      ]
+    },
+    "detail": [
+      { "say": "In the Narrows, it hits another ship.", "cap": "A COLLISION IN / *THE NARROWS*" },
+      { "say": "Fire breaks out on deck.", "cap": "*FIRE* BREAKS OUT / ON DECK" }
+    ],
+    "buildup": {
+      "big": { "text": "20 MINUTES", "top": "THE SHIP BURNS FOR ABOUT" },
+      "lines": [
+        { "say": "Crowds gather on shore to watch it burn.", "cap": "CROWDS GATHER / *TO WATCH*" },
+        { "say": "A dispatcher stays to warn incoming trains.", "cap": "A DISPATCHER / *WARNS THE TRAINS*" }
+      ]
+    },
+    "impact": [
+      { "say": "Just after nine A M, the ship explodes.", "cap": "JUST AFTER 9 AM / *IT EXPLODES*" },
+      { "say": "Blast and tidal wave wreck the north end.", "cap": "THE NORTH END / *IS DESTROYED*" }
+    ],
+    "toll": {
+      "number": 2000, "label": "PEOPLE KILLED", "sub": "AN ESTIMATE · ABOUT 9,000 INJURED",
+      "lines": [
+        { "say": "Boston rushed a relief train through a blizzard.", "cap": "BOSTON SENT HELP / *THROUGH A BLIZZARD*" },
+        { "say": "It's why Boston gets a Christmas tree every year.", "cap": "IT'S WHY BOSTON / *GETS A CHRISTMAS TREE*" }
+      ]
+    }
+  },
+  "post": {
+    "caption": "December 6, 1917. The French ship Mont-Blanc, packed with wartime explosives, collided with the Norwegian ship Imo in the Narrows of Halifax Harbour, and fire broke out on deck. As crowds gathered to watch it burn, train dispatcher Vince Coleman stayed at his post to warn incoming trains. Just after 9 AM the ship exploded in the biggest man-made blast before the atomic bomb, killing nearly 2,000 people, injuring about 9,000 and destroying Halifax's north end. Boston rushed a relief train through a blizzard, and Nova Scotia still sends Boston a Christmas tree every year to say thank you.",
+    "hashtags": "#history #onthisday #disaster #halifax #novascotia"
+  },
+  "fact_check": [
+    { "claim": "Date Dec 6 1917, Halifax, Nova Scotia", "sources": ["britannica.com/event/Halifax-explosion", "thecanadianencyclopedia.ca (plain-language summary)", "history.com/this-day-in-history/december-6/the-great-halifax-explosion", "novascotia.ca/treeforboston/history.asp"] },
+    { "claim": "French ship Mont-Blanc loaded with explosives collided with Norwegian Imo", "sources": ["britannica.com (2,925 t of guncotton, benzol, TNT, picric acid)", "guinnessworldrecords.com (2,653 t cargo)", "history.com", "novascotia.ca/treeforboston"] },
+    { "claim": "Tonnage left out of voiceover: sources disagree (2,925 t Britannica, 2,653 t Guinness, ~2,545 t History)", "sources": ["britannica.com", "guinnessworldrecords.com", "history.com"] },
+    { "claim": "Collision in the Narrows", "sources": ["thecanadianencyclopedia.ca ('collided in the Narrows')", "history.com ('harbor's narrows')"] },
+    { "claim": "Fire broke out on deck (benzol drums)", "sources": ["britannica.com (benzol drums tipped over on the deck)", "thecanadianencyclopedia.ca (fire burned)", "history.com (blazing ship)"] },
+    { "claim": "Ship burned about 20 minutes before exploding", "sources": ["history.com ('explodes 20 minutes after colliding')", "thecanadianencyclopedia.ca ('burned for almost 20 minutes')"] },
+    { "claim": "Crowds gathered to watch", "sources": ["britannica.com ('As crowds gathered')", "thecanadianencyclopedia.ca ('many spectators on the shore')", "history.com ('Spectators gathered along the waterfront')"] },
+    { "claim": "Dispatcher Vince Coleman stayed to warn incoming trains, died at his key", "sources": ["maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion", "thecanadianencyclopedia.ca (tried to warn trains via telegraph; died)"] },
+    { "claim": "Explosion just after 9 AM (9:04 Britannica, 9:05 History/Maritime Museum; softened to 'just after 9')", "sources": ["britannica.com", "history.com", "maritimemuseum.novascotia.ca", "thecanadianencyclopedia.ca ('soon after 9:00')"] },
+    { "claim": "Largest man-made explosion before the atomic bomb", "sources": ["thecanadianencyclopedia.ca ('biggest human-made explosion until August 1945')", "history.com ('pre-atomic age')", "guinnessworldrecords.com"] },
+    { "claim": "Tidal wave / tsunami", "sources": ["britannica.com (wave ~60 ft)", "thecanadianencyclopedia.ca ('caused a tsunami')", "maritimemuseum.novascotia.ca (tidal waves)"] },
+    { "claim": "North end of Halifax destroyed", "sources": ["thecanadianencyclopedia.ca", "history.com ('almost the entire north end')"] },
+    { "claim": "Nearly 2,000 killed (History says more than 1,800; Guinness 1,951 identified)", "sources": ["britannica.com ('Nearly 2,000')", "thecanadianencyclopedia.ca ('About 2,000')", "novascotia.ca ('Close to 2,000')"] },
+    { "claim": "About 9,000 injured", "sources": ["britannica.com", "thecanadianencyclopedia.ca", "history.com", "guinnessworldrecords.com"] },
+    { "claim": "Boston relief train delayed by blizzard; snowstorm next day", "sources": ["novascotia.ca/treeforboston ('A blizzard following the explosion delayed the train')", "maritimemuseum.novascotia.ca ('a snowstorm the next day'; American relief trains arrived two days later)"] },
+    { "claim": "Nova Scotia sends Boston a Christmas tree every year in thanks (1918, revived 1971)", "sources": ["novascotia.ca/treeforboston/history.asp", "newengland.com (Yankee: 'Why Nova Scotia Has Sent a Giant Tree to Boston Since 1971')", "cbsnews.com ('A Christmas tradition, borne of a deadly disaster')"] }
+  ]
+}
