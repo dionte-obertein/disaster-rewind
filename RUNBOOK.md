@@ -35,6 +35,14 @@ Copy the shape of `stories/2026-11-28-cocoanut-grove/spec.json`. For the `world`
   - `hero.type`: building (`w`,`d`,`h`,`color`,`sign`), tank (`r`,`h`,`color`), ship (`l`,`b`,`decks`,`funnels`,`color`,`funnel_color`).
   - `effects`: list of `{type, at, ...}` in story-seconds. Types: fire (`spread` secs, `origin` center|left|right, `size`), explosion (`size`), collapse, flood (`liquid` water|mud|molasses|lava, `source` hero|far, `height`, `speed`), sink (`duration`, `upend`). Combine, e.g. explosion at 0 then fire at 0.3.
   - `hook_s0`: story-second shown at the start of the hook (fire: ~4 so it's already raging; explosion/collapse/flood: -0.6 so it hits at 0.6s; sink: ~4). `impact_s0` (default -0.8) and `impact_speed` (1 to 1.6).
+  - `crowd` (people, REQUIRED from 2026-12-07 on unless the disaster had nobody around, like a ghost ship): stylized faceless clay figures. `{"count": 20-50, "mode": "flee" | "watch" | "sick" | "gather", "era": "old" | "modern", "react_at": story-second (optional, defaults to the first effect)}`.
+    - `flee`: normal street life, then they run (and for burning or collapsing buildings, people escape out of the front during the disaster). Fires, explosions, collapses, floods.
+    - `watch`: crowd stands and reacts (hands on heads) without running. Disasters watched from a distance (a launch, a stadium, a far explosion).
+    - `sick`: slow hunched shuffle with coughing fits. Plagues, gas leaks, smog, poisonings.
+    - `era`: "old" (hats, long coats, dresses) before about 1960, "modern" after.
+    - Ships: figures stand on the deck and run along it.
+  - `sound` (optional): `{"calm": "murmur" | "cough" | "none", "panic": "screams" | "gasps" | "cough" | "none"}`. Defaults: flee = murmur then screams, watch = murmur then gasps, sick = coughs throughout. Pick what fits the real event: screams for panic and fires, gasps for something watched, coughing for disease or smoke or gas, none when silence is more respectful.
+  - Respect rules for people: NEVER show blood, wounds, bodies, people being hit, burned, crushed or drowned on screen. Figures only go about life, react, run and escape. Crowd sounds stay distant, under the narrator. If a disaster mainly killed children, use `watch` or `none` for sound and keep it gentle.
 - `post.caption`: 3 to 5 plain sentences, then `post.hashtags`: EXACTLY 5 hashtags or fewer (Instagram via Buffer rejects more than 5). Always include #history #onthisday #disaster, plus up to 2 story-specific tags.
 
 ## 4. Preview frames, then build

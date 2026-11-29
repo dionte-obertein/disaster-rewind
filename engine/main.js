@@ -322,6 +322,94 @@ if (floodFx) {
   };
 }
 
+
+// ---------- crowd: stylized faceless clay figures (no faces, no blood, no injuries) ----------
+// spec.crowd = { count, mode: flee | watch | sick | gather, react_at (story s), era: old | modern, where: street | deck | around }
+let IDLE_T = 0; // global clock for idle motion (set every frame)
+const CR = spec.crowd || null;
+const crowd = { update: () => { }, people: [] };
+if (CR && (CR.count ?? 30) > 0) {
+  const N = Math.min(70, CR.count ?? 30), MODE = CR.mode || 'flee';
+  const reactAt = CR.react_at ?? ((EFFECTS[0]?.at || 0) + (EFFECTS[0]?.type === 'fire' ? 1.0 : 0.15));
+  const ERA = CR.era || 'old';
+  const CLOTH = ERA === 'old' ? ['#2b2b30', '#3d342c', '#4a3f35', '#26303a', '#5a4b3c', '#3b3b3b', '#6b5a48', '#2f3a2f', '#55443a', '#7a6a58']
+    : ['#2d4a6b', '#7a2e2e', '#3f5d3a', '#c9b38a', '#444a55', '#8a6a3a', '#2b2b2b', '#5b4a7a', '#b0b4b8', '#a0522d'];
+  const clay = new THREE.MeshStandardMaterial({ color: 0xc9b8a3, roughness: 0.85 });
+  const clothMats = CLOTH.map(c => new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: 0.9 }));
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1f1c1a, roughness: 0.8 });
+  const gTorso = new THREE.CapsuleGeometry(0.2, 0.5, 4, 10), gHead = new THREE.SphereGeometry(0.14, 14, 12), gLimb = new THREE.CapsuleGeometry(0.07, 0.62, 3, 8);
+  gLimb.translate(0, -0.38, 0); const gArm = new THREE.CapsuleGeometry(0.055, 0.5, 3, 8); gArm.translate(0, -0.3, 0);
+  const gHat = new THREE.CylinderGeometry(0.13, 0.15, 0.12, 12), gBrim = new THREE.CylinderGeometry(0.24, 0.24, 0.02, 16), gSkirt = new THREE.ConeGeometry(0.32, 0.7, 12, 1, true);
+  const onDeck = (CR.where || (HS.type === 'ship' ? 'deck' : 'street')) === 'deck' && hero.group;
+  const front = (hero.d || hero.R * 2) / 2;
+  const cx0 = hero.center.x || 0, cz0 = hero.center.z || 0;
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group(); const cloth = clothMats[(rnd() * clothMats.length) | 0], legsMat = rnd() < 0.5 ? darkMat : clothMats[(rnd() * clothMats.length) | 0];
+    const dress = ERA === 'old' && rnd() < 0.35;
+    const hip = new THREE.Group(); hip.position.y = 0.98; g.add(hip);
+    const torso = new THREE.Mesh(gTorso, cloth); torso.position.y = 0.42; hip.add(torso);
+    const head = new THREE.Mesh(gHead, clay); head.position.y = 0.95; hip.add(head);
+    if (ERA === 'old' && rnd() < 0.55) { const hat = new THREE.Mesh(gHat, darkMat); hat.position.y = 1.08; hip.add(hat); const br = new THREE.Mesh(gBrim, darkMat); br.position.y = 1.02; hip.add(br); }
+    const legs = [-1, 1].map(sd => { const l = new THREE.Mesh(gLimb, legsMat); l.position.set(sd * 0.1, 0.02, 0); hip.add(l); return l; });
+    if (dress) { const sk = new THREE.Mesh(gSkirt, cloth); sk.position.y = -0.25; hip.add(sk); }
+    const arms = [-1, 1].map(sd => { const a = new THREE.Mesh(gArm, cloth); a.position.set(sd * 0.27, 0.66, 0); hip.add(a); return a; });
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    let x, z, y = 0;
+    if (onDeck) { x = (rnd() - 0.5) * hero.R * 1.3; z = (rnd() - 0.5) * 2.2; y = (HS.freeboard || 2.6); hero.group.add(g); }
+    else {
+      if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + rnd() * 14; }
+      else { const a = rnd() * Math.PI * 2; const r = hero.R + 2.5 + rnd() * 4; x = Math.cos(a) * r; z = Math.sin(a) * r; }
+      scene.add(g);
+    }
+    const sc = 0.92 + rnd() * 0.16; g.scale.setScalar(sc);
+    // escapers: come out of the building's front during the disaster (fire/collapse buildings, flee mode only)
+    const escaper = !onDeck && MODE === 'flee' && HS.type !== 'ship' && HS.type !== 'tank' && rnd() < 0.42;
+    let emerge = 0; if (escaper) { x = (rnd() - 0.5) * (hero.w || hero.R * 2) * 0.55; z = front + 0.4; emerge = reactAt + 0.2 + rnd() * 9; }
+    const side = escaper ? (rnd() < 0.5 ? -1 : 1) : (Math.sign(x - cx0) || (rnd() < 0.5 ? -1 : 1));
+    const fx = side * (escaper ? 0.55 + rnd() * 0.4 : 0.9), fz = escaper ? 0.8 + rnd() * 0.3 : 0.25 + rnd() * 0.35; const fl = Math.hypot(fx, fz);
+    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
+      speed: Math.max(3.6 + rnd() * 1.6, (flood?.speed || 0) * 1.35), fdir: [fx / fl, fz / fl], armsUp: rnd() < 0.4, cough: 3 + rnd() * 4, dress, escaper, emerge });
+  }
+  const pose = (p, run, k, lean, armsUp) => {
+    const sw = Math.sin(run) * k;
+    p.legs[0].rotation.x = sw * 0.9; p.legs[1].rotation.x = -sw * 0.9;
+    if (armsUp > 0) { p.arms[0].rotation.set(-2.6 * armsUp + sw * 0.2, 0, -0.35 * armsUp); p.arms[1].rotation.set(-2.6 * armsUp - sw * 0.2, 0, 0.35 * armsUp); }
+    else { p.arms[0].rotation.set(-sw * 0.9, 0, -0.08); p.arms[1].rotation.set(sw * 0.9, 0, 0.08); }
+    p.hip.rotation.x = lean; p.hip.position.y = 0.98 + Math.abs(Math.sin(run)) * 0.06 * k;
+  };
+  crowd.reactAt = reactAt; crowd.mode = MODE;
+  crowd.update = (s) => {
+    for (const p of crowd.people) {
+      if (p.escaper && s < p.emerge) { p.g.visible = false; continue; }
+      const r = p.escaper ? s - p.emerge + 0.6 : s - reactAt - p.delay; let x = p.x, z = p.z, face = p.wdir;
+      if (r <= 0 || MODE === 'sick') {
+        const T = IDLE_T + p.ph * 3;
+        if (MODE === 'sick') { // slow hunched shuffle, periodic cough bend
+          const v = 0.45; x = p.x + Math.cos(p.wdir) * Math.sin(T * 0.12) * 2.5; z = p.z + Math.sin(p.wdir) * Math.sin(T * 0.12) * 2.5; face = p.wdir + (Math.cos(T * 0.12) < 0 ? Math.PI : 0);
+          const c = (T % p.cough) / p.cough, bend = c < 0.08 ? Math.sin(c / 0.08 * Math.PI) : 0;
+          pose(p, T * 3.2, 0.35, 0.35 + bend * 0.5, 0); p.arms[1].rotation.set(-1.4 * bend - 0.2, 0, 0.2);
+        } else if (p.walker) {
+          const L = 4; const u = Math.sin(T * 0.25); x = p.x + Math.cos(p.wdir) * u * L; z = p.z + Math.sin(p.wdir) * u * L; face = p.wdir + (Math.cos(T * 0.25) < 0 ? Math.PI : 0);
+          pose(p, T * 5.5, 0.55, 0.02, 0);
+        } else { pose(p, 0, 0, 0.02 * Math.sin(T * 0.8), 0); p.arms[0].rotation.z = -0.08 + 0.03 * Math.sin(T); face = Math.atan2(-p.x, -p.z) + Math.sin(p.ph) * 1.2; }
+      } else if (MODE === 'watch') {
+        const k = smooth(0, 0.5, r); face = Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
+        pose(p, r * 9, 0.4 * (1 - smooth(0.5, 0.9, r)), -0.1 * k, 0); p.arms.forEach((a, j) => a.rotation.set(-2.5 * k, 0, (j ? 0.6 : -0.6) * k));
+      } else { // flee (gather = flee too once it happens)
+        const acc = Math.min(r, 0.5), dist = p.speed * (r - 0.25) + p.speed * 0.25 * (acc / 0.5) ** 2 * (r < 0.5 ? 1 : 0);
+        const d = Math.max(0, r < 0.5 ? p.speed * acc * acc : dist);
+        if (onDeck) { const dirx = p.x >= 0 ? 1 : -1; x = clamp(p.x + dirx * d * 0.5, -hero.R * 0.8, hero.R * 0.8); face = dirx > 0 ? Math.PI / 2 : -Math.PI / 2; }
+        else { x = p.x + p.fdir[0] * d; z = p.z + p.fdir[1] * d; face = Math.atan2(p.fdir[0], p.fdir[1]); }
+        const k = smooth(0, 0.35, r); pose(p, r * 13 + p.ph, k, 0.25 * k, p.armsUp ? k * (r < 2.5 ? 1 : 0.4) : 0);
+      }
+      p.g.position.set(x, p.y, z); p.g.rotation.y = face;
+      let hide = !onDeck && Math.hypot(x, z) > 95;
+      if (flood && !onDeck) { const fh = flood.h(x, z, s - floodFx.at); if (fh > 0.9) hide = true; }
+      p.g.visible = !hide;
+    }
+  };
+}
+
 // ---------- effects update ----------
 function fireColor(u) { // u 0..1 along life
   if (u < 0.25) return [1, lerp(0.95, 0.62, u / 0.25), lerp(0.7, 0.2, u / 0.25)];
@@ -428,7 +516,7 @@ function setWorld(s) {
       }
     }
   }
-  hero.update(s, F);
+  hero.update(s, F); crowd.update(s);
   if (flood) flood.update(s - floodFx.at);
   // sea bob
   if (scene.userData.sea) { const sg = scene.userData.sea.geometry, a = sg.attributes.position.array; for (let i = 0; i < a.length; i += 3) a[i + 2] = 0.12 * Math.sin(a[i] * 0.3 + s * 1.3) + 0.08 * Math.sin(a[i + 1] * 0.45 + s * 1.9); sg.attributes.position.needsUpdate = true; }
@@ -535,6 +623,22 @@ cue('buildup', 0.3, 'ticks'); lineT.buildup.forEach(l => cue('buildup', l.t, 'po
 cue('impact', 0.1, 'clock'); fxCues('impact', impactS0, SD.impact.dur); lineT.impact.forEach(l => cue('impact', l.t, 'hit'));
 cue('toll', 0.2, 'ticks'); cue('toll', 0.2, 'hit'); lineT.toll.forEach(l => cue('toll', l.t, 'pop')); cue('toll', SD.toll.dur - CTA, 'hit');
 
+// crowd ambience: calm before the moment, panic sounds after (spec.sound = { calm, panic } overrides)
+if (CR && crowd.reactAt !== undefined) {
+  const M = crowd.mode;
+  const calm = spec.sound?.calm ?? (M === 'sick' ? 'cough' : 'murmur');
+  const panic = spec.sound?.panic ?? ({ flee: 'screams', gather: 'screams', watch: 'gasps', sick: 'cough' }[M] || 'screams');
+  const crowdScene = (name, sOf) => {
+    const D = SD[name].dur; let tr = null; for (let t = 0; t < D; t += 0.02) if (sOf(t) >= crowd.reactAt) { tr = t; break; }
+    if (tr === null) { if (calm !== 'none') cue(name, 0, 'crowd', { kind: calm, len: D }); return; }
+    if (tr > 0.05 && calm !== 'none') cue(name, 0, 'crowd', { kind: calm, len: tr });
+    if (panic !== 'none') cue(name, tr, 'crowd', { kind: panic, len: D - tr });
+  };
+  crowdScene('hook', t => hookS0 + t);
+  crowdScene('impact', t => impactS0 + Math.max(0, t + impactS0) * (impactSpeed - 1) + t);
+  for (const n of ['setup', 'detail', 'buildup']) if (calm !== 'none') cue(n, 0, 'crowd', { kind: calm, len: SD[n].dur, quiet: n === 'buildup' });
+}
+
 // ---------- cameras ----------
 const R = HS.type === 'ship' ? hero.R * 0.62 : hero.R, Hh = hero.Hh;
 const camFloor = flood ? flood.Hgt + 1.8 : 0;
@@ -555,7 +659,7 @@ function hookFrame(t, fno, rewind = false) {
   if (st.flash > 0.02) { ctx.fillStyle = `rgba(255,240,215,${st.flash * 0.85})`; ctx.fillRect(0, 0, W, H); }
 }
 function frame(si, t, fno) {
-  ctx.clearRect(0, 0, W, H); const sc = SCENES[si].name, D = SCENES[si].dur;
+  ctx.clearRect(0, 0, W, H); const sc = SCENES[si].name, D = SCENES[si].dur; IDLE_T = SCENES[si].start + t;
   if (sc === 'hook') {
     hookFrame(t, fno);
     if (spec.hook_label) caption(spec.hook_label, 330, 64, t, 0.05, { until: D - 0.3, noPop: true, color: '#e9e4da' });
