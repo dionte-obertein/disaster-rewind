@@ -27,7 +27,7 @@ cd ~/disaster-rewind && bash pipeline/setup.sh
 ## 3. Write `stories/<TARGET-DATE YYYY-MM-DD>-<short-name>/spec.json`
 Copy the shape of `stories/2026-11-28-cocoanut-grove/spec.json`. For the `world`/`hero`/`effects` part of other disaster types, see `examples/` (ship.json, explode.json, flood.json, tank.json). Rules:
 - 7 scenes, fixed order: hook, rewind, setup, detail, buildup, impact, toll.
-- Each line: `say` (what Fenrir reads, numbers written as words, e.g. "four hundred ninety-two") and optional `cap` (on-screen caption, ALL CAPS, `*word*` = amber highlight, ` / ` splits into 2 rows).
+- Each line: `say` (what the narrator, Hank, reads, numbers written as words, e.g. "four hundred ninety-two") and optional `cap` (on-screen caption, ALL CAPS, `*word*` = amber highlight, ` / ` splits into 2 rows).
 - Keep it tight: total spoken words about 75 to 95. Each line under 12 words. Video ends up 32 to 40 seconds.
 - hook: the most shocking number or outcome, 2 short lines. rewind: one question ("How does X kill Y?"). setup: where/when (`title` + top-level `date_label`). detail: the weird or damning detail. buildup: `big` = a time, temperature, count etc. (`{"text":"10:15 PM","top":"SATURDAY NIGHT"}` or `{"from":2,"to":40,"suffix":"°F"}`). impact: what happened. toll: `number` + `label` + optional `sub`, then 1 to 2 lines ending with the legacy ("It's why...").
 - Visuals:
@@ -56,10 +56,12 @@ python3 pipeline/make_video.py <slug>       # about 10 to 15 min
 ```
 Output: `videos/<slug>.mp4` and `videos/<slug>.jpg`. Check a few frames of the mp4 and that duration is 30 to 45 s.
 
+Narration: `pipeline/voice.py` (run by make_video.py and the preview step) uses ElevenLabs voice "Hank" (set in `config.json`) through the GitHub Actions workflow `ElevenLabs voiceover`, because this machine can't reach ElevenLabs directly. It pushes `stories/<slug>/eleven/request.json`, waits 1 to 3 minutes for the clips, and caches them, so a second run is instant unless a line changed. If it prints `WARNING: ElevenLabs narration failed`, the video uses the Kokoro Fenrir backup voice: still post it, and put the warning in your report. Hank reads slower than Fenrir: if the video runs past 45 s, trim lines rather than speeding up the voice.
+
 ## 5. Publish the file
 - Add the event to `history.json`.
-- Delete video files in `videos/` older than 21 days (keeps the repo small; Buffer already has its copy).
-- `git add videos/<slug>.* stories/<slug>/spec.json stories/<slug>/timing.json history.json && git commit`, then `git pull --rebase` and `git push` (other runs may push at the same time; if history.json conflicts, keep BOTH sides' entries, then continue the rebase). Retry the pull+push up to 3 times.
+- Delete video files in `videos/` older than 21 days, and `stories/<slug>/eleven/` folders older than 21 days (keeps the repo small; Buffer already has its copy).
+- `git add videos/<slug>.* stories/<slug>/spec.json stories/<slug>/timing.json stories/<slug>/eleven history.json && git commit`, then `git pull --rebase` and `git push` (other runs may push at the same time; if history.json conflicts, keep BOTH sides' entries, then continue the rebase). Retry the pull+push up to 3 times.
 - Video link: `https://raw.githubusercontent.com/dionte-obertein/disaster-rewind/main/videos/<slug>.mp4`. Confirm it returns HTTP 200 before posting.
 
 ## 6. Send to Buffer

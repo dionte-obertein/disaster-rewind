@@ -1,6 +1,11 @@
 {
   "review_mode": false,
+  "voice_engine": "elevenlabs",
+  "eleven_voice_name": "Hank",
+  "eleven_voice_id": "6F5Zhi321D3Oq7v1oNT4",
+  "eleven_model": "eleven_v3",
   "voice": "am_fenrir",
+  "voice_note": "voice / voice_speed = Kokoro backup, only used if ElevenLabs fails",
   "voice_speed": 1.1,
   "post_time_note": "Buffer queue slots decide the posting time",
   "buffer_org_id": "6b0a638043223ca0e29946cc",

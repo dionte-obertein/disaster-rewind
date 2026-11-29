@@ -1,0 +1,34 @@
+name: ElevenLabs voiceover
+# The daily video task pushes stories/<slug>/eleven/request.json; this makes the narration clips
+# and pushes them back (the task waits for them). Can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['stories/*/eleven/request.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voiceover
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Make narration clips
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 .github/scripts/eleven_generate.py
+      - name: Push clips back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A stories/*/eleven/
+          git diff --cached --quiet && exit 0
+          git commit -m "voiceover clips"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
