@@ -1,0 +1,32 @@
+name: Archive photos
+# A story task pushes stories/<slug>/photos/request.json; this downloads matching PUBLIC DOMAIN
+# photos from Wikimedia Commons (with credits) and pushes them back.
+on:
+  push:
+    branches: [main]
+    paths: ['stories/*/photos/request.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archive-photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Fetch public-domain photos
+        run: python3 .github/scripts/fetch_photos.py
+      - name: Push photos back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A stories/*/photos/
+          git diff --cached --quiet && exit 0
+          git commit -m "archive photos"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
