@@ -1,6 +1,6 @@
 # Disaster Rewind: daily video runbook
 
-This is the instruction sheet the daily scheduled task follows (7 days a week). One run = one finished, fact-checked video added to the Buffer queue for @disaster.rewind.
+This is the instruction sheet the daily scheduled task follows (7 days a week). One run = one finished, fact-checked video added to the Buffer queue for @disaster.rewind. Also read `PLAYBOOK.md` (hooks, completion, search keywords, safe zone, first comment) and apply it to every video.
 
 ## 0. Setup (every run, fresh machine)
 ```
