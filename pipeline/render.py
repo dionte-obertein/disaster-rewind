@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{port}/index.html?story={slug}')
     pg.wait_for_function('window.READY === true', timeout=180000)
     scenes = pg.evaluate('window.SCENES')
-    json.dump({'scenes': scenes, 'cues': pg.evaluate('window.CUES')}, open(f'{B}/timeline.json', 'w'), indent=1)
+    json.dump({'scenes': scenes, 'cues': pg.evaluate('window.CUES'), 'cover': pg.evaluate('window.COVER')}, open(f'{B}/timeline.json', 'w'), indent=1)
     if mode == 'test':
         os.makedirs(f'{B}/test', exist_ok=True)
         for spec in sys.argv[3:]:

@@ -45,7 +45,7 @@ def get_clips(slug, texts, cfg, timeout=600):
         try:
             git('add', f'{d}/request.json')
             git('commit', '-m', f'voiceover request: {slug} ({len(req["lines"])} lines)')
-            git('pull', '--rebase', '-q', check=False)
+            git('pull', '--rebase', '--autostash', '-q', check=False)
             git('push', '-q')
         except subprocess.CalledProcessError as e:
             print('ElevenLabs: could not push the request:', (e.stderr or '')[-300:])
@@ -54,7 +54,7 @@ def get_clips(slug, texts, cfg, timeout=600):
         t0 = time.time()
         while missing() and time.time() - t0 < timeout:
             time.sleep(20)
-            git('pull', '--rebase', '-q', check=False)
+            git('pull', '--rebase', '--autostash', '-q', check=False)
             err = f'{d}/error.txt'
             if os.path.exists(err) and os.path.getmtime(err) > t0 - 5:
                 print('ElevenLabs workflow error:', open(err).read()[:500])

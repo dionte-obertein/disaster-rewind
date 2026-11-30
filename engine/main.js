@@ -727,6 +727,11 @@ const SCENES = NAMES.map(name => {
 });
 let acc = 0; for (const s of SCENES) { s.start = acc; acc += s.dur; }
 const SD = Object.fromEntries(SCENES.map(s => [s.name, s]));
+// cover moment (spec.cover = { text, sub?, line: hook line index to sync to, offset, hold }): the hook freezes on its most
+// dramatic instant and a huge headline slams in, inside the center 3:4 safe area. window.COVER.t = best thumbnail time.
+const COV = spec.cover ? { ...spec.cover, hold: spec.cover.hold ?? 0.6 } : null;
+if (COV) { COV.t = (lineT.hook[COV.line ?? 0]?.t ?? 0.9) + (COV.offset ?? 0); const nx = lineT.hook[(COV.line ?? 0) + 1]?.t; COV.end = Math.max(COV.t + COV.hold + 0.25, nx !== undefined ? nx - 0.08 : COV.t + 1.2); }
+const hookS = t => !COV ? hookS0 + t : hookS0 + (t < COV.t ? t : t < COV.t + COV.hold ? COV.t : t - COV.hold);
 // captions: "A / B" = two rows from one line. Rows are grouped two per screen.
 function captionGroups(name) {
   const L = SC[name].lines, lt = lineT[name], groups = []; let cur = [];
@@ -775,7 +780,7 @@ if (CR && crowd.reactAt !== undefined) {
     if (tr > 0.05 && calm !== 'none') cue(name, 0, 'crowd', { kind: calm, len: tr });
     if (panic !== 'none') cue(name, tr, 'crowd', { kind: panic, len: D - tr });
   };
-  crowdScene('hook', t => hookS0 + t);
+  crowdScene('hook', hookS);
   crowdScene('impact', t => impactS0 + Math.max(0, t + impactS0) * (impactSpeed - 1) + t);
   for (const n of ['setup', 'detail', 'buildup']) if (calm !== 'none') cue(n, 0, 'crowd', { kind: calm, len: SD[n].dur, quiet: n === 'buildup' });
 }
@@ -785,7 +790,8 @@ const R = HS.type === 'ship' ? hero.R * 0.62 : hero.R, Hh = hero.Hh;
 const camFloor = flood ? flood.Hgt + 1.8 : 0;
 const farFlood = flood && flood.src === 'far';
 const CAM = {
-  hook: (t, sh) => ({ pos: [R * 0.12 + sh * Math.sin(t * 61), Math.max(0.8, camFloor, Hh * 0.25 + 0.6) + sh * Math.sin(t * 47), R * 2.9 + 9 - t * 0.4], look: [0, Hh * 0.85 + sh * 2 * Math.sin(t * 37), 0], fov: 54 }),
+  // spec.hook_cam = { dist, look, height }: optional multipliers to pull the hook back so the street and crowd show
+  hook: (t, sh) => { const HC = spec.hook_cam || {}; return { pos: [R * 0.12 + sh * Math.sin(t * 61), Math.max(0.8, camFloor, (Hh * 0.25 + 0.6) * (HC.height ?? 1)) + sh * Math.sin(t * 47), (R * 2.9 + 9) * (HC.dist ?? 1) - t * 0.4], look: [0, Hh * 0.85 * (HC.look ?? 1) + sh * 2 * Math.sin(t * 37), 0], fov: 54 }; },
   setup: t => { const a = -0.28 + t * 0.05, r = R * 2.4 + 10; return { pos: [Math.sin(a) * r, Hh * 1.1 + 5 - t * 0.25, Math.cos(a) * r], look: [0, Hh * 0.45, 0], fov: 50 }; },
   detail: t => { const a = 0.5 - t * 0.04, r = R * 1.7 + 7 - t * 0.3; return { pos: [Math.sin(a) * r, Hh * 0.35 + 1.2, Math.cos(a) * r], look: [0, Hh * 0.6, 0], fov: 46 }; },
   buildup: t => { const a = -0.42 + t * 0.03, r = R * 1.5 + 5; return { pos: [Math.sin(a) * r, 1.3 + t * 0.15, Math.cos(a) * r], look: [0, Hh * 0.7, 0], fov: 48 }; },
@@ -794,8 +800,35 @@ const CAM = {
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
 const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
+function drawCover(t) {
+  if (!COV || t < COV.t || t > COV.end) return;
+  const dt = t - COV.t, out = 1 - smooth(COV.end - 0.1, COV.end, t);
+  ctx.save(); const v = ctx.createRadialGradient(W / 2, 900, 200, W / 2, 900, 1000); v.addColorStop(0, 'rgba(0,0,0,0.15)'); v.addColorStop(1, 'rgba(0,0,0,0.7)');
+  ctx.globalAlpha = smooth(0, 0.08, dt) * out; ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
+  if (dt < 0.1) { ctx.fillStyle = `rgba(255,245,225,${0.55 * (1 - dt / 0.1)})`; ctx.fillRect(0, 0, W, H); }
+  const k = 1 + 0.5 * (1 - easeOut(clamp(dt / 0.14)));
+  const rows = COV.text.split(' / ');
+  ctx.save(); ctx.translate(W / 2, 880); ctx.scale(k, k); ctx.rotate(-0.035); ctx.translate(-W / 2, -880); ctx.globalAlpha = out;
+  rows.forEach((r, i) => { const hl = r.includes('*'); bigText(r.replace(/\*/g, ''), 880 + (i - (rows.length - 1) / 2) * 200, 190, out, hl ? AMBER : '#fff'); });
+  ctx.restore();
+  if (COV.sub) { const sy = 880 + rows.length * 100 + 60, sa = smooth(0.08, 0.2, dt) * out; ctx.save(); ctx.font = '400 72px Anton'; const sw = ctx.measureText(COV.sub).width;
+    ctx.globalAlpha = sa * 0.85; ctx.fillStyle = '#0a0503'; ctx.beginPath(); ctx.roundRect(W / 2 - sw / 2 - 36, sy - 52, sw + 72, 104, 14); ctx.fill(); ctx.restore();
+    label(COV.sub, W / 2, sy, 72, sa, AMBER, 'Anton', 400); }
+}
+// location pin + date stamp (spec.pin = { place, date }): small, top of the safe area, first seconds of the hook
+function drawPin(t, until) {
+  const a = smooth(0.05, 0.25, t) * (1 - smooth(until - 0.15, until, t)); if (a <= 0) return;
+  const P = spec.pin; ctx.save(); ctx.globalAlpha = a; ctx.font = '800 50px Inter'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(P.place).width, x0 = W / 2 - (tw + 64) / 2, y = 318;
+  ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.roundRect(x0 - 28, y - 44, tw + 64 + 56, 88, 44); ctx.fill();
+  const px = x0 + 14, py = y - 12; ctx.fillStyle = AMBER; ctx.beginPath(); ctx.arc(px, py, 17, Math.PI * 0.85, Math.PI * 2.15); ctx.lineTo(px, py + 34); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(px, py, 7, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(P.place, x0 + 52, y + 2);
+  ctx.restore();
+  if (P.date) label(P.date, W / 2, 412, 40, a, '#e9e4da', 'Inter', 800);
+}
 function hookFrame(t, fno, rewind = false) {
-  const s = hookS0 + t; const st = setWorld(s);
+  const s = hookS(t); const st = setWorld(s);
   setCam(CAM.hook(t, st.shake)); render3D(rewind ? 'saturate(0.35) contrast(1.15) brightness(0.95) hue-rotate(-8deg)' : GRADE.hook);
   if (st.flash > 0.02) { ctx.fillStyle = `rgba(255,240,215,${st.flash * 0.85})`; ctx.fillRect(0, 0, W, H); }
 }
@@ -803,8 +836,10 @@ function frame(si, t, fno) {
   ctx.clearRect(0, 0, W, H); const sc = SCENES[si].name, D = SCENES[si].dur; IDLE_T = SCENES[si].start + t;
   if (sc === 'hook') {
     hookFrame(t, fno);
-    if (spec.hook_label) caption(spec.hook_label, 330, 64, t, 0.05, { until: D - 0.3, noPop: true, color: '#e9e4da' });
-    drawLines('hook', t, 820, 130, 170);
+    if (spec.pin) drawPin(t, D - 0.3);
+    else if (spec.hook_label) caption(spec.hook_label, 330, 64, t, 0.05, { until: D - 0.3, noPop: true, color: '#e9e4da' });
+    if (!COV || t < COV.t || t > COV.end) drawLines('hook', t, 820, 130, 170);
+    drawCover(t);
     const e = smooth(D - 0.4, D, t); if (e > 0) { ctx.fillStyle = `rgba(0,0,0,${e})`; ctx.fillRect(0, 0, W, H); }
     post(fno);
   } else if (sc === 'rewind') {
@@ -865,6 +900,6 @@ function frame(si, t, fno) {
 
 window.SCENES = SCENES.map(s => ({ name: s.name, dur: s.dur, start: s.start }));
 window.DBG = { FLAME, SMOKE, fireLights, sun, renderer };
-window.CUES = cues; window.LINES = lineT;
+window.CUES = cues; window.COVER = COV ? { t: +(COV.t + COV.hold / 2).toFixed(3), start: COV.t, hold: COV.hold } : null; window.LINES = lineT;
 window.renderFrame = (si, t, fno) => frame(si, t, fno);
 window.READY = true;

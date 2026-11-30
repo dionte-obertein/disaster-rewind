@@ -21,6 +21,7 @@ fc = ('[2:a]aresample=44100,pan=stereo|c0=c0|c1=c0,highpass=f=90,equalizer=f=300
 run('ffmpeg', '-y', '-loglevel', 'error', '-i', f'{B}/silent.mp4', '-i', f'{B}/sfx.wav', '-i', f'{B}/voice.wav', '-filter_complex', fc,
     '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', final)
-run('ffmpeg', '-y', '-loglevel', 'error', '-ss', '1.6', '-i', final, '-frames:v', '1', '-q:v', '3', f'{ROOT}/videos/{slug}.jpg')
+cover = (json.load(open(f'{B}/timeline.json')).get('cover') or {}).get('t', 1.6)
+run('ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{cover:.3f}', '-i', final, '-frames:v', '1', '-q:v', '3', f'{ROOT}/videos/{slug}.jpg')
 dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip()
-print('DONE', final, f'{os.path.getsize(final)/1e6:.1f} MB', dur, 's')
+print('COVER_MS', round(cover * 1000)); print('DONE', final, f'{os.path.getsize(final)/1e6:.1f} MB', dur, 's')

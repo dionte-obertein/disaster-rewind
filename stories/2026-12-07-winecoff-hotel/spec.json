@@ -1,0 +1,280 @@
+{
+  "slug": "2026-12-07-winecoff-hotel",
+  "event": "Winecoff Hotel fire",
+  "event_date": "1946-12-07",
+  "theme": "Disasters that changed the law",
+  "hook_type": "contradiction",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "ATLANTA, 1946",
+  "pin": {
+    "place": "ATLANTA, GEORGIA",
+    "date": "DEC 7, 1946"
+  },
+  "date_label": "DECEMBER 7, 1946",
+  "cover": {
+    "text": "THE *\"FIREPROOF\"* / HOTEL",
+    "sub": "119 DEAD",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "asphalt",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 10,
+    "d": 8,
+    "h": 17,
+    "color": "#8a4a36",
+    "style": "brick",
+    "sign": "HOTEL WINECOFF"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 5,
+      "origin": "center",
+      "size": 1.2
+    }
+  ],
+  "hook_s0": 2.2,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "crowd": {
+    "count": 40,
+    "mode": "watch",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "The Winecoff Hotel was called fireproof."
+      },
+      {
+        "say": "One hundred nineteen people died inside.",
+        "cap": "*119* PEOPLE / DIED INSIDE"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a fireproof hotel burn?",
+        "cap": "HOW DOES A *FIREPROOF* / HOTEL BURN?"
+      }
+    ],
+    "setup": {
+      "title": "THE *WINECOFF HOTEL* FIRE",
+      "lines": [
+        {
+          "say": "The owner lived upstairs. Remember that.",
+          "cap": "THE OWNER / *LIVED UPSTAIRS*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "No sprinklers. No fire escapes. One stairway.",
+        "cap": "NO SPRINKLERS. NO ESCAPES. / *ONE STAIRWAY*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "3:15 AM",
+        "top": "FIRE SPOTTED AROUND"
+      },
+      "lines": [
+        {
+          "say": "After three A M, fire starts on floor three.",
+          "cap": "FIRE ON THE / *THIRD FLOOR*"
+        },
+        {
+          "say": "The open stairway carries it up.",
+          "cap": "THE STAIRS BECOME / A *CHIMNEY*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Guests are trapped above the flames.",
+        "cap": "GUESTS *TRAPPED* / ABOVE THE FIRE"
+      },
+      {
+        "say": "Ladders can't reach the top floors.",
+        "cap": "LADDERS *CAN'T REACH* / THE TOP FLOORS"
+      }
+    ],
+    "toll": {
+      "number": 119,
+      "label": "PEOPLE KILLED",
+      "sub": "DEADLIEST HOTEL FIRE IN U.S. HISTORY",
+      "lines": [
+        {
+          "say": "Among the dead: the owner himself.",
+          "cap": "AMONG THE DEAD: / *THE OWNER*"
+        },
+        {
+          "say": "It's why buildings now need more than one way out.",
+          "cap": "IT'S WHY BUILDINGS NEED / *MORE THAN ONE WAY OUT*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Winecoff Hotel fire, December 7, 1946: Atlanta's 15-story Winecoff Hotel was advertised as \"absolutely fireproof,\" but it had no sprinklers, no fire escapes and a single open stairway serving every floor. A fire spotted around 3:15 AM on the third floor climbed through the building while guests were trapped above it, and fire ladders could not reach the upper floors. 119 people died, including 30 high school students in town for a YMCA youth assembly and the hotel's owner, W. F. Winecoff, who lived in the building. It is still the deadliest hotel fire in U.S. history, and it led to new safety codes across the country requiring more than one protected way out. Theme week: Disasters that changed the law.",
+    "hashtags": "#history #onthisday #disaster #atlanta #firesafety"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 7, 1946, Atlanta",
+      "sources": [
+        "en.wikipedia.org/wiki/Winecoff_Hotel_fire",
+        "axios.com/local/atlanta/2024/12/06/atlantas-winecoff-hotel-fire-aftermath",
+        "claimsjournal.com (AP, 2021-12-06)",
+        "historynet.com/shocked-america-demanded-change-after-atlanta-hotel-blaze-killed-119"
+      ]
+    },
+    {
+      "claim": "Advertised as 'absolutely fireproof'",
+      "sources": [
+        "wikipedia",
+        "axios ('absolutely fireproof')",
+        "historynet (stationery 'absolutely fireproof')",
+        "atlantamagazine.com",
+        "claimsjournal ('advertised as fireproof')"
+      ]
+    },
+    {
+      "claim": "15 floors",
+      "sources": [
+        "wikipedia ('all fifteen floors')",
+        "axios ('15-story')",
+        "historynet ('15-story')"
+      ]
+    },
+    {
+      "claim": "Owner W. F. Winecoff lived in the hotel and died in the fire",
+      "sources": [
+        "wikipedia (lived in suite 1011-1012, found dead in hall)",
+        "claimsjournal (10th-floor corner suite, died in hallway)",
+        "historynet (lived there; W.F. Winecoff and wife Grace, both 76)",
+        "axios (lived in upper-floor suite)"
+      ]
+    },
+    {
+      "claim": "Softened: floor of the owner's suite said as 'upstairs' (10th floor per Wikipedia/AP, 'top floor' per HistoryNet); owner vs builder kept as 'owner' (he had leased/sold operation, sources disagree)",
+      "sources": [
+        "wikipedia",
+        "claimsjournal",
+        "historynet"
+      ]
+    },
+    {
+      "claim": "No sprinklers, no fire escapes",
+      "sources": [
+        "axios ('no fire escapes or sprinklers')",
+        "claimsjournal ('neither sprinkler systems, fire escapes nor fire doors')",
+        "historynet ('no sprinklers or fire escapes')",
+        "atlantamagazine ('no sprinklers, fire escapes')"
+      ]
+    },
+    {
+      "claim": "Single stairway serving all fifteen floors, not enclosed (acted like a chimney)",
+      "sources": [
+        "wikipedia ('a single stairway serving all fifteen floors', not enclosed with fire-resistant doors)",
+        "historynet ('legally could have only a single staircase'; central stairwell 'operated like a giant chimney')"
+      ]
+    },
+    {
+      "claim": "Fire noticed about 3:15 AM",
+      "sources": [
+        "wikipedia ('first noticed about 3:15 a.m.')",
+        "historynet ('started about 3:15 a.m.')",
+        "claimsjournal ('some time after 3:15 a.m.')"
+      ]
+    },
+    {
+      "claim": "Started on the third floor",
+      "sources": [
+        "wikipedia ('third floor west hallway')",
+        "historynet ('hall outside Room 326')"
+      ]
+    },
+    {
+      "claim": "Cause not stated (disputed: cigarette vs arson)",
+      "sources": [
+        "claimsjournal",
+        "axios"
+      ]
+    },
+    {
+      "claim": "Fire ladders couldn't reach the upper floors (7th per AP/HistoryNet, 8th per Axios; exact floor cut)",
+      "sources": [
+        "wikipedia ('only part way up')",
+        "axios",
+        "claimsjournal",
+        "historynet"
+      ]
+    },
+    {
+      "claim": "119 killed",
+      "sources": [
+        "wikipedia",
+        "axios",
+        "claimsjournal",
+        "historynet",
+        "atlantamagazine"
+      ]
+    },
+    {
+      "claim": "Deadliest hotel fire in U.S. history",
+      "sources": [
+        "claimsjournal (AP headline)",
+        "fox5atlanta.com ('still deadliest US hotel blaze')",
+        "ajc.com",
+        "wikipedia"
+      ]
+    },
+    {
+      "claim": "30 of the dead were high school students on a YMCA youth assembly trip (caption only; student totals 40 vs 52 cut)",
+      "sources": [
+        "wikipedia (30 died)",
+        "atlantamagazine (30 students)",
+        "historynet (52 at hotel, 22 survived = 30)"
+      ]
+    },
+    {
+      "claim": "Led to new codes nationwide requiring multiple protected ways out (exits)",
+      "sources": [
+        "wikipedia (multiple, protected means of egress; Building Exits Code incorporated into law)",
+        "historynet (multiple staircases; Georgia exit code requiring multiple means of egress)",
+        "claimsjournal (new laws requiring sprinklers, fire escapes, fire doors)",
+        "axios (fire code changes across the country)"
+      ]
+    },
+    {
+      "claim": "Guest count cut from voiceover (280 / 285 / 304 disagree)",
+      "sources": [
+        "wikipedia",
+        "historynet",
+        "axios",
+        "claimsjournal"
+      ]
+    },
+    {
+      "claim": "People jumping deliberately left out of video and caption (respect rule)",
+      "sources": []
+    }
+  ],
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 0.55,
+    "height": 1.6
+  }
+}
