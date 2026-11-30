@@ -4,41 +4,9 @@
  "voice_settings": {},
  "lines": [
   {
-   "id": "ee1d4c0e5dc686d1",
-   "text": "The Winecoff Hotel was called fireproof."
-  },
-  {
-   "id": "f0ce3ec3ec7bbbb4",
-   "text": "Atlanta, 1946."
-  },
-  {
-   "id": "541320b4a44629bf",
-   "text": "The owner lived upstairs. Remember that."
-  },
-  {
-   "id": "d5b2190e67ad2f69",
-   "text": "One stairway for fifteen floors."
-  },
-  {
-   "id": "c6f1eaa7c58674c9",
-   "text": "After three A M, fire starts on floor three."
-  },
-  {
-   "id": "f18b97e6d83b2e3f",
-   "text": "The open stairway carries it up."
-  },
-  {
-   "id": "9713b9902dd0dbe1",
-   "text": "Ladders can't reach the top floors."
-  },
-  {
-   "id": "c058e795a196ad4c",
-   "text": "Among the dead: the owner himself."
-  },
-  {
-   "id": "af79b6f263b3014e",
-   "text": "It's why buildings now need more than one way out."
+   "id": "ba9da8839aa3a048",
+   "text": "No sprinklers. No fire escapes. One stairway."
   }
  ],
- "requested_at": 1796037124.4347334
+ "requested_at": 1796037407.4504564
 }
