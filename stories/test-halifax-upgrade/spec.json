@@ -1,0 +1,323 @@
+{
+ "slug": "test-halifax-upgrade",
+ "event": "Halifax Explosion",
+ "event_date": "1917-12-06",
+ "hook_label": "HALIFAX, 1917",
+ "date_label": "DECEMBER 6, 1917",
+ "world": {
+  "time": "day",
+  "ground": "dirt",
+  "water": "all"
+ },
+ "hero": {
+  "type": "ship",
+  "l": 16,
+  "b": 4,
+  "decks": 1,
+  "funnels": 1,
+  "color": "#3a3632",
+  "funnel_color": "#1e1c1a"
+ },
+ "effects": [
+  {
+   "type": "explosion",
+   "at": 0,
+   "size": 2
+  },
+  {
+   "type": "fire",
+   "at": 0.3,
+   "spread": 1.5,
+   "origin": "center"
+  },
+  {
+   "type": "sink",
+   "at": 0.6,
+   "duration": 4
+  },
+  {
+   "type": "fire",
+   "at": -30,
+   "spread": 2,
+   "origin": "center"
+  }
+ ],
+ "hook_s0": -0.6,
+ "impact_s0": -0.8,
+ "impact_speed": 1.2,
+ "scenes": {
+  "hook": [
+   {
+    "say": "The biggest man-made blast before the atomic bomb."
+   },
+   {
+    "say": "Nearly two thousand people killed.",
+    "cap": "NEARLY *2,000* / KILLED"
+   }
+  ],
+  "rewind": [
+   {
+    "say": "How does one ship wreck a city?",
+    "cap": "HOW DOES ONE SHIP / *WRECK A CITY?*"
+   }
+  ],
+  "setup": {
+   "title": "THE *HALIFAX EXPLOSION*",
+   "lines": [
+    {
+     "say": "A French ship is packed with wartime explosives.",
+     "cap": "A SHIP PACKED WITH / *EXPLOSIVES*"
+    }
+   ]
+  },
+  "detail": [
+   {
+    "say": "It hits another ship, and catches fire.",
+    "cap": "A COLLISION. / THEN *FIRE*"
+   }
+  ],
+  "buildup": {
+   "big": {
+    "text": "20 MINUTES",
+    "top": "THE SHIP BURNS FOR ABOUT"
+   },
+   "lines": [
+    {
+     "say": "Crowds gather on shore to watch it burn.",
+     "cap": "CROWDS GATHER / *TO WATCH*"
+    },
+    {
+     "say": "A dispatcher stays to warn incoming trains.",
+     "cap": "A DISPATCHER / *WARNS THE TRAINS*"
+    }
+   ]
+  },
+  "impact": [
+   {
+    "say": "Just after nine A M, the ship explodes.",
+    "cap": "JUST AFTER 9 AM / *IT EXPLODES*"
+   },
+   {
+    "say": "Blast and tidal wave wreck the north end.",
+    "cap": "THE NORTH END / *IS DESTROYED*"
+   }
+  ],
+  "toll": {
+   "number": 2000,
+   "label": "PEOPLE KILLED",
+   "sub": "AN ESTIMATE \u00b7 ABOUT 9,000 INJURED",
+   "lines": [
+    {
+     "say": "Boston rushed a relief train through a blizzard.",
+     "cap": "BOSTON SENT HELP / *THROUGH A BLIZZARD*"
+    },
+    {
+     "say": "It's why Boston gets a Christmas tree every year.",
+     "cap": "IT'S WHY BOSTON / *GETS A CHRISTMAS TREE*"
+    }
+   ]
+  }
+ },
+ "post": {
+  "caption": "December 6, 1917. The French ship Mont-Blanc, packed with wartime explosives, collided with the Norwegian ship Imo in the Narrows of Halifax Harbour, and fire broke out on deck. As crowds gathered to watch it burn, train dispatcher Vince Coleman stayed at his post to warn incoming trains. Just after 9 AM the ship exploded in the biggest man-made blast before the atomic bomb, killing nearly 2,000 people, injuring about 9,000 and destroying Halifax's north end. Boston rushed a relief train through a blizzard, and Nova Scotia still sends Boston a Christmas tree every year to say thank you.",
+  "hashtags": "#history #onthisday #disaster #halifax #novascotia"
+ },
+ "fact_check": [
+  {
+   "claim": "Date Dec 6 1917, Halifax, Nova Scotia",
+   "sources": [
+    "britannica.com/event/Halifax-explosion",
+    "thecanadianencyclopedia.ca (plain-language summary)",
+    "history.com/this-day-in-history/december-6/the-great-halifax-explosion",
+    "novascotia.ca/treeforboston/history.asp"
+   ]
+  },
+  {
+   "claim": "French ship Mont-Blanc loaded with explosives collided with Norwegian Imo",
+   "sources": [
+    "britannica.com (2,925 t of guncotton, benzol, TNT, picric acid)",
+    "guinnessworldrecords.com (2,653 t cargo)",
+    "history.com",
+    "novascotia.ca/treeforboston"
+   ]
+  },
+  {
+   "claim": "Tonnage left out of voiceover: sources disagree (2,925 t Britannica, 2,653 t Guinness, ~2,545 t History)",
+   "sources": [
+    "britannica.com",
+    "guinnessworldrecords.com",
+    "history.com"
+   ]
+  },
+  {
+   "claim": "Collision in the Narrows",
+   "sources": [
+    "thecanadianencyclopedia.ca ('collided in the Narrows')",
+    "history.com ('harbor's narrows')"
+   ]
+  },
+  {
+   "claim": "Fire broke out on deck (benzol drums)",
+   "sources": [
+    "britannica.com (benzol drums tipped over on the deck)",
+    "thecanadianencyclopedia.ca (fire burned)",
+    "history.com (blazing ship)"
+   ]
+  },
+  {
+   "claim": "Ship burned about 20 minutes before exploding",
+   "sources": [
+    "history.com ('explodes 20 minutes after colliding')",
+    "thecanadianencyclopedia.ca ('burned for almost 20 minutes')"
+   ]
+  },
+  {
+   "claim": "Crowds gathered to watch",
+   "sources": [
+    "britannica.com ('As crowds gathered')",
+    "thecanadianencyclopedia.ca ('many spectators on the shore')",
+    "history.com ('Spectators gathered along the waterfront')"
+   ]
+  },
+  {
+   "claim": "Dispatcher Vince Coleman stayed to warn incoming trains, died at his key",
+   "sources": [
+    "maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion",
+    "thecanadianencyclopedia.ca (tried to warn trains via telegraph; died)"
+   ]
+  },
+  {
+   "claim": "Explosion just after 9 AM (9:04 Britannica, 9:05 History/Maritime Museum; softened to 'just after 9')",
+   "sources": [
+    "britannica.com",
+    "history.com",
+    "maritimemuseum.novascotia.ca",
+    "thecanadianencyclopedia.ca ('soon after 9:00')"
+   ]
+  },
+  {
+   "claim": "Largest man-made explosion before the atomic bomb",
+   "sources": [
+    "thecanadianencyclopedia.ca ('biggest human-made explosion until August 1945')",
+    "history.com ('pre-atomic age')",
+    "guinnessworldrecords.com"
+   ]
+  },
+  {
+   "claim": "Tidal wave / tsunami",
+   "sources": [
+    "britannica.com (wave ~60 ft)",
+    "thecanadianencyclopedia.ca ('caused a tsunami')",
+    "maritimemuseum.novascotia.ca (tidal waves)"
+   ]
+  },
+  {
+   "claim": "North end of Halifax destroyed",
+   "sources": [
+    "thecanadianencyclopedia.ca",
+    "history.com ('almost the entire north end')"
+   ]
+  },
+  {
+   "claim": "Nearly 2,000 killed (History says more than 1,800; Guinness 1,951 identified)",
+   "sources": [
+    "britannica.com ('Nearly 2,000')",
+    "thecanadianencyclopedia.ca ('About 2,000')",
+    "novascotia.ca ('Close to 2,000')"
+   ]
+  },
+  {
+   "claim": "About 9,000 injured",
+   "sources": [
+    "britannica.com",
+    "thecanadianencyclopedia.ca",
+    "history.com",
+    "guinnessworldrecords.com"
+   ]
+  },
+  {
+   "claim": "Boston relief train delayed by blizzard; snowstorm next day",
+   "sources": [
+    "novascotia.ca/treeforboston ('A blizzard following the explosion delayed the train')",
+    "maritimemuseum.novascotia.ca ('a snowstorm the next day'; American relief trains arrived two days later)"
+   ]
+  },
+  {
+   "claim": "Nova Scotia sends Boston a Christmas tree every year in thanks (1918, revived 1971)",
+   "sources": [
+    "novascotia.ca/treeforboston/history.asp",
+    "newengland.com (Yankee: 'Why Nova Scotia Has Sent a Giant Tree to Boston Since 1971')",
+    "cbsnews.com ('A Christmas tradition, borne of a deadly disaster')"
+   ]
+  }
+ ],
+ "geo": {
+  "lat": 44.665,
+  "lon": -63.595,
+  "radius_deg": 3,
+  "place": "HALIFAX"
+ },
+ "pin": {
+  "place": "HALIFAX, NOVA SCOTIA",
+  "date": "DEC 6, 1917"
+ },
+ "cover": {
+  "text": "ONE SHIP / *WRECKED A CITY*",
+  "sub": "NEARLY 2,000 DEAD",
+  "line": 0,
+  "offset": 0.75,
+  "hold": 0.6
+ },
+ "era": "old",
+ "hook_cam": {
+  "dist": 3.0,
+  "height": 2.4,
+  "look": 1.6
+ },
+ "scene_s": {
+  "detail": -31,
+  "buildup": -15
+ },
+ "crowd": {
+  "count": 45,
+  "mode": "watch",
+  "where": "shore",
+  "era": "old",
+  "react_at": 0
+ },
+ "photos": [
+  {
+   "file": "06.jpg",
+   "scene": "impact",
+   "from": 3.0,
+   "dur": 1.7,
+   "label": "REAL PHOTO \u00b7 THE BLAST CLOUD",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "file": "19.jpg",
+   "scene": "impact",
+   "from": 4.75,
+   "dur": 3.3,
+   "label": "REAL PHOTO \u00b7 HALIFAX, 1917",
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "file": "20.jpg",
+   "scene": "toll",
+   "from": 0,
+   "bg": true,
+   "focus": [
+    0.5,
+    0.6
+   ]
+  }
+ ],
+ "photo_credits": "Archival photos: public domain via Wikimedia Commons (Halifax Explosion blast cloud, 1917; Halifax relief and ruins, Dec 1917)."
+}

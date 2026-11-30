@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { drawGlobe, GLOBE_D } from './globe.js';
 
 const W = 1080, H = 1920, AMBER = '#ffb23e';
 await document.fonts.load('100px Anton'); await document.fonts.load('800 100px Inter');
@@ -14,6 +15,10 @@ const spec = await (await fetch(`stories/${SLUG}/spec.json?${Date.now()}`)).json
 let timing = null;
 try { const r = await fetch(`stories/${SLUG}/timing.json?${Date.now()}`); if (r.ok) timing = await r.json(); } catch (e) { }
 
+let GEO = null;
+if (spec.geo) { try { const r = await fetch(`stories/${SLUG}/build/geo.json?${Date.now()}`); if (r.ok) GEO = await r.json(); } catch (e) { } }
+// real archival photos (public domain, fetched by the Archive photos workflow): spec.photos = [{file, scene, from, dur, label, focus:[x,y], bg}]
+const PHOTOS = await Promise.all((spec.photos || []).map(ph => new Promise(res => { const im = new Image(); im.onload = () => res({ ...ph, im }); im.onerror = () => res(null); im.src = `stories/${SLUG}/photos/${ph.file}`; }))).then(a => a.filter(Boolean));
 // ---------- utils ----------
 let seed = [...SLUG].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 1234567;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -224,12 +229,17 @@ function makePoints(n, additive, tex) {
   };
 }
 const FLAME = makePoints(2600, true, TEX_SOFT);
-const SMOKE = makePoints(1500, false, TEX_SMOKE);
+const SMOKE = makePoints(3400, false, TEX_SMOKE);
 const steelMat = new THREE.MeshStandardMaterial({ color: 0x2b2d2e, roughness: 0.6, metalness: 0.4 });
 const DEB_N = 140;
 const debrisMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.12), new THREE.MeshStandardMaterial({ color: 0x3a3330, roughness: 0.8 }), DEB_N);
 debrisMesh.castShadow = true; scene.add(debrisMesh);
 const dummy = new THREE.Object3D();
+// shockwave: a pale ring racing across the ground / water, plus a dome of compressed air
+const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 96), new THREE.MeshBasicMaterial({ color: 0xfff3dc, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+shockRing.rotation.x = -Math.PI / 2; shockRing.position.y = 0.25; scene.add(shockRing);
+const shockDome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+scene.add(shockDome);
 
 // ---------- hero ----------
 const HS = spec.hero || { type: 'building' };
@@ -275,19 +285,55 @@ if (HS.type === 'tank') {
 } else if (HS.type === 'ship') {
   const L = HS.l || 24, B = HS.b || 4.2, FB = HS.freeboard || 2.6;
   const g = new THREE.Group(); scene.add(g);
-  const hullGeo = new THREE.BoxGeometry(L, FB + 1.5, B, 24, 2, 2); const hp = hullGeo.attributes.position;
-  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 5 ? 1 - (x - (L / 2 - 5)) / 5 * 0.95 : x < -L / 2 + 2 ? 0.8 : 1; hp.setZ(i, hp.getZ(i) * k); }
-  hullGeo.computeVertexNormals();
-  const hull = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#30353b'), roughness: 0.5, metalness: 0.3 })); hull.position.y = (FB + 1.5) / 2 - 1.5; hull.castShadow = true; g.add(hull);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(L * 0.92, 0.25, B * 1.01), new THREE.MeshStandardMaterial({ color: 0x8a1d18 })); stripe.position.y = -0.6; g.add(stripe);
-  const supTex = facadeTex('plaster', HS.deck_color || '#e8e2d4', '#1d2226', 3); const supMat = new THREE.MeshStandardMaterial({ map: repTex(supTex.map, 2, 0.35), normalMap: repTex(supTex.normal, 2, 0.35), roughness: 0.75 });
-  if (TIME === 'night') { supMat.emissiveMap = townTex[0].emi; supMat.emissive = new THREE.Color(0xffd08a); supMat.emissiveIntensity = 0.5; }
+  // shaped steel hull: pointed raked bow, rounded counter stern, sheer rising fore and aft, red below the waterline
+  const NS = 48, NP = 14, KEEL = -1.6, verts = [], cols = [], idx = [];
+  const halfB = u => { const fwd = u > 0.62 ? Math.cos((u - 0.62) / 0.38 * Math.PI / 2) ** 0.85 : 1; const aft = u < 0.1 ? 0.72 + 0.28 * Math.sin(u / 0.1 * Math.PI / 2) : 1; return B / 2 * fwd * aft; };
+  const sheer = u => FB + 0.9 * Math.pow(Math.max(0, u - 0.55) / 0.45, 2) + 0.45 * Math.pow(Math.max(0, 0.18 - u) / 0.18, 2);
+  const cBlack = new THREE.Color(HS.color || '#2b2a28'), cRed = new THREE.Color('#6e1f18'), cBoot = new THREE.Color('#d8d2c4');
+  for (let i = 0; i <= NS; i++) {
+    const u = i / NS, x = -L / 2 + u * L + (u > 0.9 ? (u - 0.9) * L * 0.08 : 0), hb = Math.max(0.02, halfB(u)), top = sheer(u);
+    for (let j = 0; j <= NP * 2; j++) {
+      const side = j <= NP ? -1 : 1, k = j <= NP ? j / NP : (NP * 2 - j) / NP; // 0 at deck edge -> 1 at keel
+      const a = k * Math.PI / 2, y = lerp(top, KEEL, Math.pow(k, 1.6)) , z = side * hb * Math.cos(a * 0.92) * (k > 0.98 ? 0.15 : 1);
+      verts.push(x, u > 0.97 ? Math.max(y, KEEL + (top - KEEL) * (u - 0.97) / 0.03) : y, z);
+      const c = y < -0.15 ? cRed : y < 0.05 ? cBoot : cBlack; cols.push(c.r, c.g, c.b);
+    }
+  }
+  const row = NP * 2 + 1;
+  for (let i = 0; i < NS; i++) for (let j = 0; j < row - 1; j++) { const a = i * row + j, b = a + row; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const hullGeo = new THREE.BufferGeometry(); hullGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3)); hullGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); hullGeo.setIndex(idx); hullGeo.computeVertexNormals();
+  const hull = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.35, side: THREE.DoubleSide })); hull.castShadow = true; g.add(hull);
+  // rivet seams / plating texture via thin dark lines
+  const seamMat = new THREE.LineBasicMaterial({ color: 0x141312, transparent: true, opacity: 0.5 });
+  for (let i = 3; i < NS; i += 3) { const pts = []; for (let j = 0; j <= NP * 2; j += 1) { const o = (i * row + j) * 3; if (verts[o + 1] > -0.1) pts.push(new THREE.Vector3(verts[o], verts[o + 1], verts[o + 2] * 1.01)); } if (pts.length > 1) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), seamMat)); }
+  // wooden deck following the outline
+  const deckShape = new THREE.Shape(); for (let i = 0; i <= NS; i++) { const u = i / NS; deckShape[i ? 'lineTo' : 'moveTo'](-L / 2 + u * L, -Math.max(0.02, halfB(u)) * 0.97); } for (let i = NS; i >= 0; i--) { const u = i / NS; deckShape.lineTo(-L / 2 + u * L, Math.max(0.02, halfB(u)) * 0.97); }
+  const deckTex = canvasTex(1024, 128, (c, w, h) => { c.fillStyle = '#8a6a48'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(40,25,10,${0.25 + rnd() * 0.25})`; c.fillRect(0, y, w, 1.5); for (let x = rnd() * 100; x < w; x += 80 + rnd() * 120) c.fillRect(x, y, 1.5, 8); } });
+  deckTex.wrapS = deckTex.wrapT = THREE.RepeatWrapping;
+  const deck = new THREE.Mesh(new THREE.ShapeGeometry(deckShape), new THREE.MeshStandardMaterial({ map: deckTex, roughness: 0.85 })); deck.rotation.x = -Math.PI / 2; deck.position.y = FB - 0.05; deck.receiveShadow = true; g.add(deck);
+  // raised forecastle and poop deck, cargo hatches
+  const fc = new THREE.Mesh(new THREE.BoxGeometry(L * 0.16, 1.0, B * 0.72), new THREE.MeshStandardMaterial({ color: cBlack, roughness: 0.6 })); fc.position.set(L * 0.36, FB + 0.5, 0); fc.castShadow = true; g.add(fc);
+  const pp = new THREE.Mesh(new THREE.BoxGeometry(L * 0.14, 0.9, B * 0.82), new THREE.MeshStandardMaterial({ color: cBlack, roughness: 0.6 })); pp.position.set(-L * 0.42, FB + 0.45, 0); pp.castShadow = true; g.add(pp);
+  for (const x of [L * 0.2, L * 0.1, -L * 0.28]) { const hch = new THREE.Mesh(new THREE.BoxGeometry(L * 0.07, 0.45, B * 0.42), new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.9 })); hch.position.set(x, FB + 0.22, 0); hch.castShadow = true; g.add(hch); }
+  const supTexMap = canvasTex(512, 128, (c, w, h) => { c.fillStyle = HS.deck_color || '#ddd6c6'; c.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(90,70,50,${rnd() * 0.08})`; c.fillRect(rnd() * w, rnd() * h, 2, 6 + rnd() * 20); }
+    c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, h - 10, w, 10); for (let x = 22; x < w; x += 44) { c.fillStyle = '#5c4a33'; c.beginPath(); c.arc(x, h * 0.45, 13, 0, 7); c.fill(); c.fillStyle = '#1b2228'; c.beginPath(); c.arc(x, h * 0.45, 9, 0, 7); c.fill(); } });
+  supTexMap.wrapS = THREE.RepeatWrapping; supTexMap.repeat.set(2, 1);
+  const supMat = new THREE.MeshStandardMaterial({ map: supTexMap, roughness: 0.7 });
+  if (false) { supMat.emissiveMap = townTex[0].emi; supMat.emissive = new THREE.Color(0xffd08a); supMat.emissiveIntensity = 0.5; }
   const decks = HS.decks || 2;
-  for (let d = 0; d < decks; d++) { const sw = L * (0.62 - d * 0.12); const s = new THREE.Mesh(new THREE.BoxGeometry(sw, 1.3, B * 0.8), supMat); s.position.set(-L * 0.04, FB + 0.65 + d * 1.3, 0); s.castShadow = true; g.add(s); }
+  for (let d = 0; d < decks; d++) { const sw = L * (0.24 - d * 0.06); const s = new THREE.Mesh(new THREE.BoxGeometry(sw, 1.3, B * 0.8), supMat); s.position.set(-L * 0.04, FB + 0.65 + d * 1.3, 0); s.castShadow = true; g.add(s); }
   const nf = HS.funnels ?? 2, fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
   const fTop = [];
-  for (let f = 0; f < nf; f++) { const x = -L * 0.22 + f * (L * 0.44 / Math.max(1, nf - 1)) * (nf > 1 ? 1 : 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
-  for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
+  for (let f = 0; f < nf; f++) { const x = nf > 1 ? -L * 0.22 + f * (L * 0.44 / (nf - 1)) : -L * 0.07; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
+  const rig = [], mastTops = [];
+  for (const [x, h] of [[L * 0.27, 9.5], [-L * 0.3, 8.5]]) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, h, 10), steelMat); m.position.set(x, FB + h / 2, 0); m.castShadow = true; g.add(m); mastTops.push([x, FB + h]);
+    const ct = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, B * 0.55), steelMat); ct.position.set(x, FB + h * 0.72, 0); g.add(ct);
+    for (const dir of [1, -1]) { const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, L * 0.16, 8), steelMat); boom.rotation.z = Math.PI / 2 - 0.45 * dir; boom.position.set(x + dir * L * 0.06, FB + 1.9, 0); g.add(boom); }
+    for (const zs of [-1, 1]) { rig.push(x, FB + h, 0, x - 0.6, FB + 0.1, zs * B * 0.48); rig.push(x, FB + h * 0.72, zs * B * 0.27, x + 0.8, FB + 0.1, zs * B * 0.5); }
+  }
+  rig.push(mastTops[0][0], mastTops[0][1], 0, L / 2 + L * 0.02, sheer(1) + 0.2, 0, mastTops[0][0], mastTops[0][1], 0, mastTops[1][0], mastTops[1][1], 0, mastTops[1][0], mastTops[1][1], 0, -L / 2, sheer(0) + 0.3, 0);
+  const rigG = new THREE.BufferGeometry(); rigG.setAttribute('position', new THREE.Float32BufferAttribute(rig, 3)); g.add(new THREE.LineSegments(rigG, new THREE.LineBasicMaterial({ color: 0x15130f })));
   Object.assign(hero, { R: L / 2, Hh: FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
   for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * decks * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
   const sinkFx = has('sink');
@@ -458,7 +504,15 @@ const CR = spec.crowd || null;
 const crowd = { update: () => { }, people: [] };
 if (CR && (CR.count ?? 30) > 0) {
   const N0 = Math.min(70, CR.count ?? 30), MODE = CR.mode || 'flee';
-  const N = (CR.where || (HS.type === 'ship' ? 'deck' : 'street')) === 'deck' ? Math.min(N0, 14) : N0;
+  const WHERE = CR.where || (HS.type === 'ship' ? 'deck' : 'street');
+  const N = WHERE === 'deck' ? Math.min(N0, 14) : N0;
+  const SHZ = CR.shore_z ?? hero.R * 2.4 + 8, PIER_Y = 1.3;
+  if (WHERE === 'shore') { // a wooden wharf between the camera and the ship, where people stand and watch
+    const wood = new THREE.MeshStandardMaterial({ color: 0x5a4532, roughness: 0.9 });
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(90, 0.5, 14), wood); pier.position.set(0, PIER_Y - 0.25, SHZ + 5); pier.receiveShadow = true; pier.castShadow = true; scene.add(pier);
+    for (let x = -44; x <= 44; x += 4) for (const z of [SHZ - 1.6, SHZ + 11.6]) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 4, 8), wood); pl.position.set(x, PIER_Y - 2, z); scene.add(pl); }
+    for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9 + rnd(), 0.8 + rnd() * 0.6, 0.9 + rnd()), new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.9 })); b.position.set((rnd() - 0.5) * 70, PIER_Y + 0.4, SHZ + 6 + rnd() * 5); b.castShadow = true; scene.add(b); }
+  }
   const reactAt = CR.react_at ?? ((EFFECTS[0]?.at || 0) + (EFFECTS[0]?.type === 'fire' ? 1.0 : 0.15));
   const ERA = CR.era || 'old';
   const CLOTH = ERA === 'old' ? ['#2b2b30', '#3d342c', '#4a3f35', '#26303a', '#5a4b3c', '#3b3b3b', '#6b5a48', '#2f3a2f', '#55443a', '#7a6a58']
@@ -484,7 +538,8 @@ if (CR && (CR.count ?? 30) > 0) {
     const arms = [-1, 1].map(sd => { const a = new THREE.Mesh(gArm, cloth); a.position.set(sd * 0.27, 0.66, 0); hip.add(a); return a; });
     g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     let x, z, y = 0;
-    if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
+    if (WHERE === 'shore') { x = (rnd() - 0.5) * 46; z = SHZ + rnd() * 7; y = PIER_Y; scene.add(g); }
+    else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
       if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + rnd() * 14; }
       else { const a = rnd() * Math.PI * 2; const r = hero.R + 2.5 + rnd() * 4; x = Math.cos(a) * r; z = Math.sin(a) * r; }
@@ -492,7 +547,7 @@ if (CR && (CR.count ?? 30) > 0) {
     }
     const sc = 0.92 + rnd() * 0.16; g.scale.setScalar(sc);
     // escapers: come out of the building's front during the disaster (fire/collapse buildings, flee mode only)
-    const escaper = !onDeck && MODE === 'flee' && HS.type !== 'ship' && HS.type !== 'tank' && rnd() < 0.42;
+    const escaper = !onDeck && WHERE !== 'shore' && MODE === 'flee' && HS.type !== 'ship' && HS.type !== 'tank' && rnd() < 0.42;
     let emerge = 0; if (escaper) { x = (rnd() - 0.5) * (hero.w || hero.R * 2) * 0.55; z = front + 0.4; emerge = reactAt + 0.2 + rnd() * 9; }
     const side = escaper ? (rnd() < 0.5 ? -1 : 1) : (Math.sign(x - cx0) || (rnd() < 0.5 ? -1 : 1));
     const fx = side * (escaper ? 0.55 + rnd() * 0.4 : 0.9), fz = escaper ? 0.8 + rnd() * 0.3 : 0.25 + rnd() * 0.35; const fl = Math.hypot(fx, fz);
@@ -511,6 +566,13 @@ if (CR && (CR.count ?? 30) > 0) {
     for (const p of crowd.people) {
       if (p.escaper && s < p.emerge) { p.g.visible = false; continue; }
       const r = p.escaper ? s - p.emerge + 0.6 : s - reactAt - p.delay; let x = p.x, z = p.z, face = p.wdir;
+      if (WHERE === 'shore') {
+        const T = IDLE_T + p.ph * 3; const toShip = Math.atan2(cx0 - p.x, cz0 - p.z);
+        if (r <= 0) { face = toShip + Math.sin(p.ph) * 0.25; pose(p, 0, 0, 0.03 * Math.sin(T * 0.8), 0);
+          const kind = (p.ph * 10 | 0) % 3; if (kind === 0) p.arms[1].rotation.set(-1.55 + 0.05 * Math.sin(T * 2), 0, 0.15); else if (kind === 1) { p.arms[0].rotation.set(-2.4, 0, -0.75); p.arms[1].rotation.set(-2.4, 0, 0.75); } }
+        else { const d = Math.max(0, r < 0.5 ? p.speed * r * r : p.speed * (r - 0.25)); face = Math.PI + (p.ph - 3) * 0.08; x = p.x + Math.sin(face) * d * 0.3; z = p.z + d; const k = smooth(0, 0.35, r); pose(p, r * 13 + p.ph, k, 0.3 * k, p.armsUp ? k : 0); }
+        p.g.position.set(x, p.y, z); p.g.rotation.y = face; p.g.visible = z < SHZ + 40; continue;
+      }
       if (r <= 0 || MODE === 'sick') {
         const T = IDLE_T + p.ph * 3;
         if (MODE === 'sick') { // slow hunched shuffle, periodic cough bend
@@ -550,7 +612,7 @@ function emitterWorld(e) { if (e.local && hero.group) { _v.copy(e.p); hero.group
 const emOrder = hero.emitters.map((e, i) => { const fx = has('fire'); const o = fx?.origin === 'left' ? (e.p.x + hero.R) / (2 * hero.R) : fx?.origin === 'right' ? (hero.R - e.p.x) / (2 * hero.R) : Math.hypot(e.p.x, e.p.y - hero.Hh * 0.3) / (hero.R + hero.Hh); return clamp(o * 0.8 + HR(i, 9) * 0.25 + (e.roof ? 0.15 : 0)); });
 
 function setWorld(s) {
-  FLAME.begin(); SMOKE.begin();
+  FLAME.begin(); SMOKE.begin(); shockRing.material.opacity = 0; shockDome.material.opacity = 0;
   let F = 0, flash = 0, shake = 0, lightI = 0;
   const lightPos = [];
   const dark = TIME === 'night' ? 1 : 0.55;
@@ -591,14 +653,14 @@ function setWorld(s) {
       const c = fx.center ? new THREE.Vector3(...fx.center) : hero.center.clone().setY(hero.Hh * 0.55);
       const Rb = (fx.size || 1) * Math.max(hero.R * 1.1, 6);
       if (se >= 0) {
-        flash = Math.max(flash, Math.exp(-se * 9)); shake = Math.max(shake, 0.35 * Math.exp(-se * 1.2));
+        flash = Math.max(flash, 0.65 * Math.exp(-se * 12)); shake = Math.max(shake, 0.35 * Math.exp(-se * 1.2));
         for (let i = 0; i < 500; i++) {
           const born = HR(i, 21) * 0.18, age = se - born; if (age < 0 || age > 2.2) continue; const u = age / 2.2;
           const th = HR(i, 22) * Math.PI * 2, ph = Math.acos(lerp(-0.2, 1, HR(i, 23)));
           const dist = Rb * (1 - Math.exp(-age * 4.5)) * (0.35 + HR(i, 24) * 0.75);
           const x = c.x + Math.sin(ph) * Math.cos(th) * dist, y = c.y + Math.cos(ph) * dist + age * 2.5, z = c.z + Math.sin(ph) * Math.sin(th) * dist;
           const col = u < 0.08 ? [1, 1, 0.9] : fireColor(clamp((u - 0.08) * 1.3));
-          FLAME.add(x, y, z, Rb * (0.25 + HR(i, 25) * 0.35) * (0.4 + (1 - Math.exp(-age * 6))), col[0], col[1], col[2], 0.9 * Math.pow(1 - u, 1.4));
+          FLAME.add(x, y, z, Rb * (0.25 + HR(i, 25) * 0.35) * (0.4 + (1 - Math.exp(-age * 6))), col[0], col[1], col[2], 0.6 * Math.pow(1 - u, 1.4));
         }
         for (let i = 0; i < 220; i++) {
           const born = 0.15 + HR(i, 31) * 3, age = se - born; if (age < 0) continue; const L = 7, u = Math.min(1, age / L);
@@ -607,6 +669,28 @@ function setWorld(s) {
           const g = 0.1 + 0.1 * HR(i, 35);
           SMOKE.add(c.x + Math.cos(th) * rr * spreadk + age * 0.8, y, c.z + Math.sin(th) * rr * spreadk, Rb * (0.35 + age * 0.22), g, g * 0.92, g * 0.85, 0.6 * (1 - u) * smooth(0, 0.3, age));
         }
+        // mushroom cloud (size >= 2): a rising stem that rolls into a wide cap, lit orange from below
+        if ((fx.size || 1) >= 2 || fx.mushroom) {
+          const Hc = Rb * 3.2, rise = 1 - Math.exp(-se * 0.55);
+          for (let i = 0; i < 900; i++) {
+            const born = HR(i, 91) * 0.6, age = se - born; if (age < 0) continue; const u = HR(i, 92);
+            const stem = i < 380; const th = HR(i, 93) * 6.283 + age * (stem ? 0.3 : 0.6);
+            let x, y, z, sz;
+            if (stem) { const h = u * Hc * rise; const r = Rb * (0.18 + 0.22 * u) * (0.6 + 0.6 * HR(i, 94)); x = c.x + Math.cos(th) * r; z = c.z + Math.sin(th) * r; y = c.y + h; sz = Rb * (0.32 + 0.3 * HR(i, 95)); }
+            else { const capR = Rb * (0.6 + 1.1 * rise), roll = HR(i, 96) * 6.283 + age * 0.9, tube = Rb * (0.35 + 0.45 * rise) * (0.6 + 0.5 * HR(i, 97));
+              const rr = capR + Math.cos(roll) * tube; x = c.x + Math.cos(th) * rr; z = c.z + Math.sin(th) * rr; y = c.y + Hc * rise + Math.sin(roll) * tube * 0.7; sz = Rb * (0.45 + 0.4 * HR(i, 98)); }
+            x += age * 0.7; // drift with the wind
+            const heat = Math.exp(-age * 0.9) * (stem ? 1 - u * 0.6 : 0.5), gray = 0.32 + 0.38 * HR(i, 99) + (stem ? 0 : 0.12);
+            SMOKE.add(x, y, z, sz * (1 + age * 0.08), lerp(gray, 1.0, heat * 0.9), lerp(gray, 0.55, heat * 0.9), lerp(gray * 0.95, 0.2, heat * 0.9), 0.55 * smooth(0, 0.25, age));
+            if (stem && heat > 0.25 && HR(i, 90) < 0.5) FLAME.add(x, y, z, sz * 0.6, 1, 0.5, 0.15, 0.35 * heat);
+          }
+          // water thrown up around the blast
+          for (let i = 0; i < 300; i++) { const born = HR(i, 101) * 0.25, age = se - born; if (age < 0 || age > 4) continue; const th = HR(i, 102) * 6.283, v = Rb * (0.5 + HR(i, 103)) * 1.6, vy = Rb * (1.2 + 1.6 * HR(i, 104));
+            const y = vy * age - 9.8 * age * age * 0.8; if (y < 0) continue; SMOKE.add(c.x + Math.cos(th) * v * age, y, c.z + Math.sin(th) * v * age, Rb * 0.18 * (1 + age), 0.8, 0.84, 0.86, 0.3 * (1 - age / 4)); }
+        }
+        // shockwave ring + dome
+        const sr = se * (fx.shock_speed || 70); shockRing.position.set(c.x, 0.25, c.z); shockRing.scale.setScalar(Math.max(0.01, sr)); shockRing.material.opacity = 0.35 * Math.exp(-se * 1.4) * smooth(0, 0.05, se);
+        shockDome.position.set(c.x, 0, c.z); shockDome.scale.setScalar(Math.max(0.01, sr * 0.9)); shockDome.material.opacity = 0.07 * Math.exp(-se * 4);
         lightI = Math.max(lightI, 400 * Math.exp(-se * 2.5) * dark + 20); lightPos.push(c);
       }
       for (let i = 0; i < DEB_N; i++) {
@@ -794,8 +878,11 @@ const CAM = {
   hook: (t, sh) => { const HC = spec.hook_cam || {}; return { pos: [R * 0.12 + sh * Math.sin(t * 61), Math.max(0.8, camFloor, (Hh * 0.25 + 0.6) * (HC.height ?? 1)) + sh * Math.sin(t * 47), (R * 2.9 + 9) * (HC.dist ?? 1) - t * 0.4], look: [0, Hh * 0.85 * (HC.look ?? 1) + sh * 2 * Math.sin(t * 37), 0], fov: 54 }; },
   setup: t => { const a = -0.28 + t * 0.05, r = R * 2.4 + 10; return { pos: [Math.sin(a) * r, Hh * 1.1 + 5 - t * 0.25, Math.cos(a) * r], look: [0, Hh * 0.45, 0], fov: 50 }; },
   detail: t => { const a = 0.5 - t * 0.04, r = R * 1.7 + 7 - t * 0.3; return { pos: [Math.sin(a) * r, Hh * 0.35 + 1.2, Math.cos(a) * r], look: [0, Hh * 0.6, 0], fov: 46 }; },
-  buildup: t => { const a = -0.42 + t * 0.03, r = R * 1.5 + 5; return { pos: [Math.sin(a) * r, 1.3 + t * 0.15, Math.cos(a) * r], look: [0, Hh * 0.7, 0], fov: 48 }; },
-  impact: (t, sh) => { const a = 0.18 + t * 0.02, r = R * 2.8 + 14 - t * 0.5; return { pos: [Math.sin(a) * r + sh * Math.sin(t * 50), Hh * 1.5 + 8 - t * 0.4, Math.cos(a) * r], look: [farFlood ? -6 : 0, Hh * 0.35, 0], fov: 54 }; },
+  buildup: t => { if (CR && CR.where === 'shore') { const z0 = (CR.shore_z ?? hero.R * 2.4 + 8) + 19; return { pos: [4 - t * 0.35, 4.6 + t * 0.06, z0 - t * 0.6], look: [0, Hh * 0.45 + 1, 0], fov: 38 }; }
+   { const a = -0.42 + t * 0.03, r = R * 1.5 + 5; return { pos: [Math.sin(a) * r, 1.3 + t * 0.15, Math.cos(a) * r], look: [0, Hh * 0.7, 0], fov: 48 }; } },
+  impact: (t, sh) => { const big = EFFECTS.some(e => e.type === 'explosion' && ((e.size || 1) >= 2 || e.mushroom));
+    if (big) { const Rb = (has('explosion').size || 1) * Math.max(hero.R * 1.1, 6), a = 0.35 + t * 0.03, r = Rb * 5.2 + 20 + t * 1.5; return { pos: [Math.sin(a) * r + sh * Math.sin(t * 50), 4 + sh * Math.sin(t * 41), Math.cos(a) * r], look: [0, Rb * 1.5 + t * 0.6, 0], fov: 58 }; }
+    const a = 0.18 + t * 0.02, r = R * 2.8 + 14 - t * 0.5; return { pos: [Math.sin(a) * r + sh * Math.sin(t * 50), Hh * 1.5 + 8 - t * 0.4, Math.cos(a) * r], look: [farFlood ? -6 : 0, Hh * 0.35, 0], fov: 54 }; },
 };
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
 const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
@@ -814,6 +901,22 @@ function drawCover(t) {
   if (COV.sub) { const sy = 880 + rows.length * 100 + 60, sa = smooth(0.08, 0.2, dt) * out; ctx.save(); ctx.font = '400 72px Anton'; const sw = ctx.measureText(COV.sub).width;
     ctx.globalAlpha = sa * 0.85; ctx.fillStyle = '#0a0503'; ctx.beginPath(); ctx.roundRect(W / 2 - sw / 2 - 36, sy - 52, sw + 72, 104, 14); ctx.fill(); ctx.restore();
     label(COV.sub, W / 2, sy, 72, sa, AMBER, 'Anton', 400); }
+}
+// real archival photo: slow Ken Burns push, old-film grade, small 'REAL PHOTO' tag. bg:true = sits behind text (darker)
+function drawPhotos(sc, t) {
+  for (const ph of PHOTOS) {
+    if (ph.scene !== sc) continue; const from = ph.from ?? 0, dur = ph.dur ?? (SD[sc].dur - from), u = t - from; if (u < 0 || u > dur) continue;
+    const a = smooth(0, 0.25, u) * (1 - smooth(dur - 0.25, dur, u)); const im = ph.im, k = u / Math.max(0.5, dur);
+    const z = lerp(1.04, 1.16, k), sc0 = Math.max(W / im.width, H / im.height) * z, fw = im.width * sc0, fh = im.height * sc0;
+    const fx = ph.focus ? ph.focus[0] : 0.5, fy = ph.focus ? ph.focus[1] : 0.5;
+    const x = clamp(W / 2 - fx * fw + lerp(-20, 20, k), W - fw, 0), y = clamp(H / 2 - fy * fh, H - fh, 0);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    ctx.filter = `grayscale(1) sepia(0.35) contrast(1.15) brightness(${ph.bg ? 0.55 : 0.95})`; ctx.drawImage(im, x, y, fw, fh); ctx.filter = 'none';
+    const v = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.75)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    if (ph.label) { ctx.font = '800 40px Inter'; const tw = ctx.measureText(ph.label).width; ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2 - 30, 392, tw + 60, 70, 35); ctx.fill();
+      ctx.fillStyle = AMBER; ctx.beginPath(); ctx.arc(W / 2 - tw / 2 - 2, 427, 9, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(ph.label, W / 2 - tw / 2 + 16, 429); }
+    ctx.restore();
+  }
 }
 // location pin + date stamp (spec.pin = { place, date }): small, top of the safe area, first seconds of the hook
 function drawPin(t, until) {
@@ -851,8 +954,9 @@ function frame(si, t, fno) {
     drawLines('rewind', t, 820, 112, 140);
     post(fno, 0.12, 0.6);
   } else if (['setup', 'detail', 'buildup'].includes(sc)) {
-    setWorld(-50); setCam(CAM[sc](t)); render3D(GRADE[sc]);
+    setWorld(spec.scene_s?.[sc] != null ? spec.scene_s[sc] + t : -50); setCam(CAM[sc](t)); render3D(GRADE[sc]); drawPhotos(sc, t);
     if (sc === 'setup') {
+      if (GEO && spec.geo) drawGlobe(ctx, t, GEO, spec.geo.lat, spec.geo.lon, spec.geo.place || (spec.pin && spec.pin.place), W, H);
       if (SC.setup.title) caption(SC.setup.title, 230, 84, t, 0.2, { noPop: true });
       if (spec.date_label) label(spec.date_label, W / 2, 330, 46, smooth(0.35, 0.6, t), '#e9e4da');
       drawLines('setup', t, 1380, 92, 140);
@@ -873,12 +977,17 @@ function frame(si, t, fno) {
     const s = impactS0 + Math.max(0, t + impactS0) * (impactSpeed - 1) + t; const st = setWorld(s);
     setCam(CAM.impact(t, st.shake)); render3D(GRADE.impact);
     if (st.flash > 0.02) { ctx.fillStyle = `rgba(255,240,215,${st.flash * 0.8})`; ctx.fillRect(0, 0, W, H); }
+    drawPhotos('impact', t);
     const pre = -impactS0 - (EFFECTS[0].at > 0 ? 0 : 0);
     if (SC.impact.time && t < 0.85) { ctx.save(); ctx.globalAlpha = 0.55 * (1 - smooth(0.7, 0.85, t)); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); bigText(SC.impact.time, 860, 150, smooth(0.05, 0.15, t) * (1 - smooth(0.7, 0.85, t)), '#fff'); }
     drawLines('impact', t, 540, 94, 145);
     post(fno);
   } else if (sc === 'toll') {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, ACCENT_BG[0]); g.addColorStop(1, ACCENT_BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (spec.toll_bg !== false) { // the aftermath, dark and blurred, slowly drifting
+      setWorld(impactS0 + SD.impact.dur * impactSpeed + 3 + t * 0.6); const c0 = CAM.setup(2 + t * 0.4); setCam({ ...c0, pos: [c0.pos[0] * 1.25, c0.pos[1] * 1.6 + 6, c0.pos[2] * 1.25] }); render3D('brightness(0.6) saturate(0.65) contrast(1.1) blur(2px)');
+      ctx.fillStyle = 'rgba(8,4,2,0.35)'; ctx.fillRect(0, 0, W, H); }
+    drawPhotos('toll', t);
     // drifting ash / bubbles
     ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (mainFx === 'flood' || mainFx === 'sink' ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
     const ctaT = D - CTA;
