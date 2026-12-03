@@ -1,79 +1,92 @@
 [
- {
-  "event": "Boston Molasses Flood",
-  "event_date": "1919-01-15",
-  "slug": "molasses-flood-test",
-  "status": "test"
- },
- {
-  "event": "Cocoanut Grove nightclub fire",
-  "event_date": "1942-11-28",
-  "slug": "2026-11-28-cocoanut-grove",
-  "status": "test"
- },
- {
-  "event": "Worcester Cold Storage and Warehouse fire",
-  "event_date": "1999-12-03",
-  "slug": "2026-12-03-worcester-cold-storage",
-  "status": "scheduled"
- },
- {
-  "event": "Montreux Casino fire",
-  "event_date": "1971-12-04",
-  "slug": "2026-12-04-montreux-casino",
-  "status": "scheduled"
- },
- {
-  "event": "Malpasset Dam failure",
-  "event_date": "1959-12-02",
-  "slug": "2026-12-02-malpasset-dam",
-  "status": "scheduled"
- },
- {
-  "event": "Thanksgiving Day Disaster (Pacific Glass Works roof collapse)",
-  "event_date": "1900-11-29",
-  "slug": "2026-11-29-glass-works-roof",
-  "post_date": "2026-11-29",
-  "status": "scheduled"
- },
- {
-  "event": "Our Lady of the Angels School fire",
-  "event_date": "1958-12-01",
-  "slug": "2026-12-01-our-lady-of-the-angels",
-  "post_date": "2026-12-01",
-  "status": "scheduled"
- },
- {
-  "event": "Crystal Palace fire",
-  "event_date": "1936-11-30",
-  "slug": "2026-11-30-crystal-palace",
-  "status": "scheduled"
- },
- {
-  "event": "Brooklyn Theatre fire",
-  "event_date": "1876-12-05",
-  "slug": "2026-12-05-brooklyn-theatre",
-  "post_date": "2026-12-05",
-  "status": "scheduled"
- },
- {
-  "event": "Halifax Explosion",
-  "event_date": "1917-12-06",
-  "slug": "2026-12-06-halifax-explosion",
-  "post_date": "2026-12-06",
-  "status": "scheduled"
- },
- {
-  "event": "Winecoff Hotel fire",
-  "event_date": "1946-12-07",
-  "slug": "2026-12-07-winecoff-hotel",
-  "post_date": "2026-12-07",
-  "status": "scheduled",
-  "theme": "Disasters that changed the law",
-  "hook_type": "contradiction",
-  "ending": "could it happen today (modern tie-in)",
-  "cover": "THE \"FIREPROOF\" HOTEL / 119 DEAD",
-  "crowd": "watch, old",
-  "sound": "none / gasps"
- }
+  {
+    "event": "Boston Molasses Flood",
+    "event_date": "1919-01-15",
+    "slug": "molasses-flood-test",
+    "status": "test"
+  },
+  {
+    "event": "Cocoanut Grove nightclub fire",
+    "event_date": "1942-11-28",
+    "slug": "2026-11-28-cocoanut-grove",
+    "status": "test"
+  },
+  {
+    "event": "Worcester Cold Storage and Warehouse fire",
+    "event_date": "1999-12-03",
+    "slug": "2026-12-03-worcester-cold-storage",
+    "status": "scheduled"
+  },
+  {
+    "event": "Montreux Casino fire",
+    "event_date": "1971-12-04",
+    "slug": "2026-12-04-montreux-casino",
+    "status": "scheduled"
+  },
+  {
+    "event": "Malpasset Dam failure",
+    "event_date": "1959-12-02",
+    "slug": "2026-12-02-malpasset-dam",
+    "status": "scheduled"
+  },
+  {
+    "event": "Thanksgiving Day Disaster (Pacific Glass Works roof collapse)",
+    "event_date": "1900-11-29",
+    "slug": "2026-11-29-glass-works-roof",
+    "post_date": "2026-11-29",
+    "status": "scheduled"
+  },
+  {
+    "event": "Our Lady of the Angels School fire",
+    "event_date": "1958-12-01",
+    "slug": "2026-12-01-our-lady-of-the-angels",
+    "post_date": "2026-12-01",
+    "status": "scheduled"
+  },
+  {
+    "event": "Crystal Palace fire",
+    "event_date": "1936-11-30",
+    "slug": "2026-11-30-crystal-palace",
+    "status": "scheduled"
+  },
+  {
+    "event": "Brooklyn Theatre fire",
+    "event_date": "1876-12-05",
+    "slug": "2026-12-05-brooklyn-theatre",
+    "post_date": "2026-12-05",
+    "status": "scheduled"
+  },
+  {
+    "event": "Halifax Explosion",
+    "event_date": "1917-12-06",
+    "slug": "2026-12-06-halifax-explosion",
+    "post_date": "2026-12-06",
+    "status": "scheduled"
+  },
+  {
+    "event": "Winecoff Hotel fire",
+    "event_date": "1946-12-07",
+    "slug": "2026-12-07-winecoff-hotel",
+    "post_date": "2026-12-07",
+    "status": "scheduled",
+    "theme": "Disasters that changed the law",
+    "hook_type": "contradiction",
+    "ending": "could it happen today (modern tie-in)",
+    "cover": "THE \"FIREPROOF\" HOTEL / 119 DEAD",
+    "crowd": "watch, old",
+    "sound": "none / gasps"
+  },
+  {
+    "event": "Church of the Company fire (Iglesia de la Compañía, Santiago)",
+    "event_date": "1863-12-08",
+    "slug": "2026-12-08-church-of-the-company",
+    "post_date": "2026-12-08",
+    "status": "scheduled",
+    "theme": "Disasters that changed the law",
+    "hook_type": "shocking number",
+    "ending": "binary comment question",
+    "cover": "2,000 DIED / AT MASS",
+    "crowd": "flee, old",
+    "sound": "murmur / gasps"
+  }
 ]

@@ -9,8 +9,8 @@ cd ~/disaster-rewind && bash pipeline/setup.sh
 ```
 
 ## 1. Pick the disaster
-- TARGET DATE: the date the video will POST. The account stays 7 days ahead: a normal daily run makes the video for (today + 7 days, US Central time). A catch-up run is told its target date explicitly.
-- Gap fill: in a normal daily run, first call list_posts for the channel (status scheduled). If any date between tomorrow and today+6 has no scheduled post, make that date's video too (max 2 videos per run; earliest gap first).
+- TARGET DATE: the date the video will POST. The account stays 5 days ahead (changed from 7 on 2026-11-30: Buffer's free plan allows only 10 scheduled posts in total across all channels): a normal daily run makes the video for (today + 5 days, US Central time). Before creating a post, count all scheduled posts in the organization; never go above 10. A catch-up run is told its target date explicitly.
+- Gap fill: in a normal daily run, first call list_posts for the channel (status scheduled). If any date between tomorrow and today+4 has no scheduled post, make that date's video too (max 2 videos per run; earliest gap first).
 - Find disasters that happened ON THE TARGET DATE'S month + day in any year.
 - Search (web search: "disasters on <Month Day> in history", "on this day <Month Day> disaster", Wikipedia "<Month Day>" page Events section).
 - Check `history.json`: never repeat an event already listed.

@@ -1,0 +1,223 @@
+{
+  "slug": "2026-12-08-church-of-the-company",
+  "event": "Church of the Company fire",
+  "event_date": "1863-12-08",
+  "theme": "Disasters that changed the law",
+  "hook_type": "shocking number",
+  "ending": "binary comment question",
+  "hook_label": "SANTIAGO, 1863",
+  "pin": {
+    "place": "SANTIAGO, CHILE",
+    "date": "DEC 8, 1863"
+  },
+  "date_label": "DECEMBER 8, 1863",
+  "cover": {
+    "text": "2,000 DIED / AT *MASS*",
+    "sub": "SANTIAGO, 1863",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "cobble",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 14,
+    "d": 16,
+    "h": 10,
+    "color": "#d9cdb4",
+    "style": "plaster",
+    "sign": "IGLESIA"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 4,
+      "origin": "center",
+      "size": 1.0
+    }
+  ],
+  "hook_s0": 2.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "crowd": {
+    "count": 40,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.6,
+    "look": 0.5,
+    "height": 1.5
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Over two thousand people died at one Mass."
+      },
+      {
+        "say": "Most were women and girls.",
+        "cap": "MOSTLY *WOMEN* / AND GIRLS"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a holy feast become a death trap?",
+        "cap": "HOW DOES A *FEAST* / BECOME A TRAP?"
+      }
+    ],
+    "setup": {
+      "title": "THE *CHURCH OF THE COMPANY* FIRE",
+      "lines": [
+        {
+          "say": "Santiago, Chile. The church is packed.",
+          "cap": "THE CHURCH IS / *PACKED*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Candles, oil lamps and fabric cover the altar.",
+        "cap": "CANDLES, LAMPS / *AND FABRIC*"
+      },
+      {
+        "say": "Its doors only open inward. Remember that.",
+        "cap": "DOORS ONLY / OPEN *INWARD*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "7 PM",
+        "top": "AROUND"
+      },
+      "lines": [
+        {
+          "say": "It's believed a lamp set the altar decorations alight.",
+          "cap": "A LAMP / *CATCHES THE ALTAR*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The crowd crushes toward the doors.",
+        "cap": "THE CROWD / *RUSHES THE DOORS*"
+      },
+      {
+        "say": "And the doors won't open.",
+        "cap": "THE DOORS / *WON'T OPEN*"
+      }
+    ],
+    "toll": {
+      "number": 2000,
+      "suffix": "+",
+      "label": "PEOPLE KILLED",
+      "sub": "SANTIAGO, CHILE, 1863",
+      "lines": [
+        {
+          "say": "Twelve days later: a volunteer fire brigade.",
+          "cap": "12 DAYS LATER: / A *VOLUNTEER* FIRE BRIGADE"
+        },
+        {
+          "say": "Chile's firefighters still work for free. Would you?",
+          "cap": "STILL *UNPAID* TODAY. / WOULD YOU?"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Church of the Company fire, December 8, 1863: Santiago's Iglesia de la Compañía was packed for the Feast of the Immaculate Conception, decorated with candles, oil lamps and fabric. Around 7 PM the decorations caught fire, most likely from a lamp at the altar, and the flames spread to the roof. The side doors had been closed and opened only inward, and the crowd could not get out. More than 2,000 people died, most of them women and girls. Twelve days later Santiago founded a volunteer fire brigade, and Chile's firefighters are still unpaid volunteers today. Would you fight fires for free? Theme week: Disasters that changed the law.",
+    "hashtags": "#history #onthisday #disaster #chile #firefighters",
+    "first_comment": "Would you fight fires for free? Yes or no?"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 8, 1863, Santiago, Feast of the Immaculate Conception",
+      "sources": [
+        "en.wikipedia.org/wiki/Iglesia_de_la_Compañía_Fire",
+        "memoriachilena.gob.cl (Biblioteca Nacional de Chile)",
+        "historytoday.com/fire-and-faith"
+      ]
+    },
+    {
+      "claim": "Started around 7 PM",
+      "sources": [
+        "wikipedia ('around 7 PM')",
+        "memoriachilena ('a las siete menos cuarto', 6:45 PM)"
+      ]
+    },
+    {
+      "claim": "Church decorated with candles, oil lamps and fabric/wall coverings",
+      "sources": [
+        "wikipedia ('profusion of candles, oil lamps and wall coverings')",
+        "historytoday ('thousands of lamps and candles')",
+        "memoriachilena (flammable decorations and lighting)"
+      ]
+    },
+    {
+      "claim": "Cause: a lamp ignited the altar decorations (softened to 'it's believed'; accounts vary, wind/candle theory exists)",
+      "sources": [
+        "wikipedia (oil lamp at top of main altar ignited veils, one account)",
+        "historytoday ('a malfunctioning lamp ignited the decorations')",
+        "memoriachilena (cause still unknown)"
+      ]
+    },
+    {
+      "claim": "Flames spread to the roof",
+      "sources": [
+        "historytoday ('spread quickly to the roof')",
+        "wikipedia (wooden tower/roof collapsed ~10 PM)"
+      ]
+    },
+    {
+      "claim": "Side doors closed and doors opened only inward; crowd could not open them",
+      "sources": [
+        "wikipedia (side doors closed to make room, opened inward only, jammed)",
+        "memoriachilena (doors only opened inward, impossible to open under crowd pressure)",
+        "historytoday (doors jammed)"
+      ]
+    },
+    {
+      "claim": "More than 2,000 dead (estimates 2,000-3,000; used the floor)",
+      "sources": [
+        "wikipedia (2,000 to 3,000; NYT 1864 cites 2,500)",
+        "historytoday ('more than 2,000')",
+        "memoriachilena ('más de 2000 víctimas')"
+      ]
+    },
+    {
+      "claim": "Most victims were women and girls",
+      "sources": [
+        "wikipedia ('most victims were women and girls')",
+        "historytoday ('more than 2,000 women and young girls')",
+        "memoriachilena ('en su mayoría mujeres')"
+      ]
+    },
+    {
+      "claim": "Volunteer fire brigade (Cuerpo de Bomberos de Santiago) founded 20 Dec 1863 = 12 days later, by bereaved families",
+      "sources": [
+        "wikipedia (20 December 1863)",
+        "memoriachilena (founded 20 December 1863)",
+        "historytoday (bereaved husbands, brothers and fathers founded a volunteer fire department)"
+      ]
+    },
+    {
+      "claim": "Chile's firefighters are still unpaid volunteers",
+      "sources": [
+        "wikipedia ('Chilean fire brigades remain volunteer-based')",
+        "theworld.org 2014 ('All 40,000 firefighters in Chile work completely unpaid, as volunteers')"
+      ]
+    },
+    {
+      "claim": "Cut: priests closing the sacristy door (disputed/inflammatory), '1 in 27 women' (single source), exact candle count (not sourced), hoop skirts and trampling (respect)",
+      "sources": []
+    }
+  ]
+}
