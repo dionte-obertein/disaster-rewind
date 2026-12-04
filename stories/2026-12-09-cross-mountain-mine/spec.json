@@ -1,0 +1,207 @@
+{
+  "slug": "2026-12-09-cross-mountain-mine",
+  "event": "Cross Mountain Mine disaster",
+  "event_date": "1911-12-09",
+  "theme": "Disasters that changed the law",
+  "theme_note": "Off-theme: best Dec 9 story; theme not mentioned in caption",
+  "hook_type": "open loop",
+  "ending": "haunting final fact",
+  "hook_label": "TENNESSEE, 1911",
+  "pin": {
+    "place": "BRICEVILLE, TENNESSEE",
+    "date": "DEC 9, 1911"
+  },
+  "date_label": "DECEMBER 9, 1911",
+  "cover": {
+    "text": "ONLY *5* / CAME OUT",
+    "sub": "OF 89 MINERS",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "dirt",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 15,
+    "d": 10,
+    "h": 6,
+    "color": "#6b5a48",
+    "style": "wood",
+    "sign": "CROSS MOUNTAIN MINE"
+  },
+  "effects": [
+    {
+      "type": "explosion",
+      "at": 0,
+      "size": 1.0
+    },
+    {
+      "type": "fire",
+      "at": 0.4,
+      "spread": 2,
+      "origin": "center",
+      "size": 0.6
+    }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 30,
+    "mode": "watch",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 0.55,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Eighty-nine men went down into this mine."
+      },
+      {
+        "say": "Five lived, because of what they built down there.",
+        "cap": "5 LIVED BECAUSE OF / WHAT THEY *BUILT*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "So how did five survive?",
+        "cap": "HOW DID *5* SURVIVE?"
+      }
+    ],
+    "setup": {
+      "title": "THE *CROSS MOUNTAIN* MINE",
+      "lines": [
+        {
+          "say": "Briceville, Tennessee. A Saturday morning shift.",
+          "cap": "BRICEVILLE, TENNESSEE / *SATURDAY* SHIFT"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Deep inside, a roof fall had released methane.",
+        "cap": "A ROOF FALL / RELEASED *METHANE*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "89 MEN",
+        "top": "UNDERGROUND"
+      },
+      "lines": [
+        {
+          "say": "It's believed a miner's open lamp lit the gas.",
+          "cap": "AN *OPEN LAMP* / MEETS THE GAS"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The mine exploded.",
+        "cap": "THE MINE / *EXPLODES*"
+      }
+    ],
+    "toll": {
+      "number": 84,
+      "label": "MINERS KILLED",
+      "sub": "AGES 16 TO 61",
+      "lines": [
+        {
+          "say": "Five survivors walled off the gas, and were found alive.",
+          "cap": "5 BUILT A *WALL* / AND WERE FOUND ALIVE"
+        },
+        {
+          "say": "Two others left goodbyes. One read: air is not much now.",
+          "cap": "\"AIR IS NOT / *MUCH NOW*\""
+        },
+        {
+          "say": "Those words are carved on his headstone.",
+          "cap": "CARVED ON HIS / *HEADSTONE*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Cross Mountain Mine disaster, December 9, 1911: on a Saturday morning, 89 men were working inside the Cross Mountain coal mine near Briceville, Tennessee. A roof fall had released methane, and it's believed the gas was ignited when a miner came near with an open lamp. The explosion killed 84 miners, aged 16 to 61. Five men survived by barricading themselves away from the poisonous gas, and were rescued alive days later by crews from the brand-new U.S. Bureau of Mines, one of the first successful mine rescues in the country. Two other miners, Eugene Ault and Alonzo Wood, were found ten days after the blast behind their own barricade, where they had written farewells to their families. Ault's words, \"Air is not much now,\" are carved on his headstone.",
+    "hashtags": "#history #onthisday #disaster #tennessee #coalmining"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 9, 1911 (a Saturday), Cross Mountain Mine, Briceville, Tennessee, morning",
+      "sources": [
+        "en.wikipedia.org/wiki/Cross_Mountain_Mine_disaster (morning of Dec 9, 1911)",
+        "coalcreekaml.com/Legacy5.htm (7:20 am Saturday Dec 9, 1911)",
+        "usminedisasters.miningquiz.com cross_mountain (about 7:30 a.m.)",
+        "hmdb.org marker 102329",
+        "weekday checked by calendar computation"
+      ]
+    },
+    {
+      "claim": "89 men in the mine",
+      "sources": [
+        "wikipedia (89 miners)",
+        "coalcreekaml (89 rode the first mantrip)",
+        "interment.net (89 underground)"
+      ]
+    },
+    {
+      "claim": "84 killed, ages 16 to 61",
+      "sources": [
+        "wikipedia (84; ages 16-61)",
+        "coalcreekaml (84)",
+        "interment.net (84; ages 16-61)",
+        "hmdb marker (84)"
+      ]
+    },
+    {
+      "claim": "Five survived by barricading/walling themselves off from the gas and were found alive days later",
+      "sources": [
+        "wikipedia (five found alive the Monday after, barricaded)",
+        "tnhistoryforkids.org 'Doomed Miners Took Time to Write Poignant Farewells' (five survived by building a wall to keep out poisonous gases)",
+        "coalcreekaml (found alive 58 hours after; five rescued)",
+        "hmdb marker (five rescued by Bureau of Mines crews)"
+      ]
+    },
+    {
+      "claim": "Cause: roof fall released methane; believed ignited by a miner's open lamp (softened to 'it's believed')",
+      "sources": [
+        "wikipedia (roof fall released methane, ignited by open oil lamp)",
+        "interment.net (probably ignited by a miner with an open light)",
+        "coalcreekaml (apparently ignited when a miner approached the roof fall)"
+      ]
+    },
+    {
+      "claim": "Bureau of Mines (created 1910) rescue crews; one of the first successful mine rescues in the U.S.",
+      "sources": [
+        "wikipedia (one of the first major rescue efforts of the Bureau, created 1910)",
+        "coalcreekaml (one of the first successful rescues led by the Bureau)",
+        "hmdb marker ('one of the first successful mine rescues in the United States')"
+      ]
+    },
+    {
+      "claim": "Eugene Ault and Alonzo Wood found dead ten days later (Dec 19) behind a barricade where they wrote farewells; Ault's message includes 'Air is not much now' and is inscribed on his headstone",
+      "sources": [
+        "wikipedia (found Dec 19, farewell messages on barricade wall, Ault's message inscribed on his headstone)",
+        "coalcreekaml (found ten days after; Ault's farewell on headstone begins 'Air is not much now')",
+        "usminedisasters.miningquiz.com (quotes 'Air is not much now')",
+        "interment.net (farewell message inscribed on his monument)"
+      ]
+    },
+    {
+      "claim": "Cut: 'first rescue team to use canaries' (single source), '14 sets of brothers' (single source), exact time 7:20 (sources say 7:20 vs about 7:30), 'mine classed gas-free' (single source), NYT 126-156 entombed (contemporary error)",
+      "sources": []
+    }
+  ]
+}
