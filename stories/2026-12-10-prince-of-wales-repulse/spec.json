@@ -1,0 +1,243 @@
+{
+  "slug": "2026-12-10-prince-of-wales-repulse",
+  "event": "Sinking of HMS Prince of Wales and HMS Repulse",
+  "event_date": "1941-12-10",
+  "theme": "Disasters that changed the law",
+  "theme_note": "Off-theme: no strong law-changing disaster on Dec 10 (other options were recent, a second mine explosion in a row, or a plane crash the engine can't show); theme not mentioned in caption",
+  "hook_type": "contradiction",
+  "ending": "seamless loop",
+  "hook_label": "MALAYA, 1941",
+  "pin": {
+    "place": "OFF KUANTAN, MALAYA",
+    "date": "DEC 10, 1941"
+  },
+  "date_label": "DECEMBER 10, 1941",
+  "cover": {
+    "text": "SUNK BY / *PLANES* ALONE",
+    "sub": "840 DEAD",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "day",
+    "ground": "sand",
+    "water": "all"
+  },
+  "hero": {
+    "type": "ship",
+    "l": 26,
+    "b": 4.4,
+    "decks": 2,
+    "funnels": 2,
+    "color": "#4f565d",
+    "deck_color": "#8d949a",
+    "funnel_color": "#5d646b"
+  },
+  "effects": [
+    {
+      "type": "explosion",
+      "at": 0,
+      "size": 0.8
+    },
+    {
+      "type": "fire",
+      "at": 0.3,
+      "spread": 1.5,
+      "origin": "center",
+      "size": 1.0
+    },
+    {
+      "type": "sink",
+      "at": 0.8,
+      "duration": 6
+    }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 20,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Two of Britain's mightiest warships."
+      },
+      {
+        "say": "Sunk in about two hours, by planes alone.",
+        "cap": "SUNK IN *2 HOURS* / BY PLANES ALONE"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How? And why did one pilot come back?",
+        "cap": "HOW? AND WHY DID / A PILOT *COME BACK*?"
+      }
+    ],
+    "setup": {
+      "title": "*PRINCE OF WALES* & REPULSE",
+      "lines": [
+        {
+          "say": "Prince of Wales and Repulse, off Malaya, nineteen forty-one.",
+          "cap": "OFF *MALAYA* / DECEMBER 1941"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "One was brand new. Neither had air cover.",
+        "cap": "BRAND NEW / *NO AIR COVER*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "80+",
+        "top": "JAPANESE PLANES"
+      },
+      "lines": [
+        {
+          "say": "Over eighty Japanese planes found them.",
+          "cap": "*80+* PLANES / FIND THEM"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Torpedoes hit. Repulse rolled first, then Prince of Wales.",
+        "cap": "*TORPEDOES* HIT / BOTH SHIPS GO DOWN"
+      }
+    ],
+    "toll": {
+      "number": 840,
+      "label": "MEN KILLED",
+      "sub": "MOST OF THE CREWS WERE RESCUED",
+      "lines": [
+        {
+          "say": "Never before had planes alone sunk a battleship at sea.",
+          "cap": "A *FIRST* / IN NAVAL HISTORY"
+        },
+        {
+          "say": "The next day, a Japanese pilot flew back.",
+          "cap": "THE NEXT DAY, / A PILOT *CAME BACK*"
+        },
+        {
+          "say": "He dropped a wreath, honoring the men of...",
+          "cap": "HE DROPPED / A *WREATH* FOR THE MEN OF..."
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The sinking of Prince of Wales and Repulse, December 10, 1941: Britain sent its brand-new battleship HMS Prince of Wales and the battlecruiser HMS Repulse from Singapore to stop the Japanese invasion of Malaya, with no air cover. Off the coast near Kuantan, more than 80 Japanese bombers and torpedo planes found them, and in about two hours both ships were gone. 840 men were killed, though most of the crews were rescued. They were the first capital ships ever sunk at sea by air power alone, proof that battleships could no longer survive without planes of their own. The next day, Japanese pilot Haruki Iki flew back over the site and dropped a wreath to honor the men who died.",
+    "hashtags": "#history #onthisday #disaster #ww2 #navalhistory"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 10, 1941; off Kuantan, Malaya, South China Sea",
+      "sources": [
+        "wikipedia Sinking_of_Prince_of_Wales_and_Repulse (10 Dec 1941, ~70 mi east of Kuantan)",
+        "royalnavy.mod.uk 2021/12/10 pow-repulse (Dec 10 1941, South China Sea)",
+        "eresources.nlb.gov.sg SIP_820 (off Kuantan, Malaya, 10 Dec 1941)",
+        "historyskills.com (off Malaya, east of Kuantan)"
+      ]
+    },
+    {
+      "claim": "840 killed",
+      "sources": [
+        "wikipedia (840 killed)",
+        "royalnavy.mod.uk (more than 840; ~330 PoW + 512 Repulse)",
+        "warhistoryonline (840 were lost)",
+        "historyskills (508 + 327 = 835, consistent)"
+      ]
+    },
+    {
+      "claim": "Most of the crews were rescued",
+      "sources": [
+        "warhistoryonline (over 1,000 rescued, 840 lost)",
+        "nationalinterest.org/node/6984 (most crew members were saved)"
+      ]
+    },
+    {
+      "claim": "Sunk in about two hours",
+      "sources": [
+        "warhistoryonline (found 11:13, Repulse over 12:33, both under by 13:20)",
+        "historyskills (attack began shortly after 11, Repulse 12:33, PoW 13:20)",
+        "nlb.gov.sg (attacks from 11:00, Repulse sank 12:33)"
+      ]
+    },
+    {
+      "claim": "Repulse sank first, then Prince of Wales",
+      "sources": [
+        "warhistoryonline",
+        "historyskills"
+      ]
+    },
+    {
+      "claim": "Sunk by aircraft (bombers and torpedo bombers); torpedoes hit both",
+      "sources": [
+        "wikipedia (land-based bombers and torpedo bombers)",
+        "royalnavy.mod.uk (lost to air power)",
+        "warhistoryonline (torpedo bomber attacks)"
+      ]
+    },
+    {
+      "claim": "Over 80 Japanese planes",
+      "sources": [
+        "wikipedia (88 aircraft)",
+        "nationalinterest.org/node/6984 (eighty-seven aircraft)"
+      ]
+    },
+    {
+      "claim": "Prince of Wales was brand new (completed/entered service 1941)",
+      "sources": [
+        "historyskills (completed earlier that year)",
+        "nationalinterest.org/node/210230 (entered service early 1941)"
+      ]
+    },
+    {
+      "claim": "No air cover",
+      "sources": [
+        "wikipedia (sailed without air support)",
+        "historyskills (isolated from air support)"
+      ]
+    },
+    {
+      "claim": "First time planes alone sank a battleship / capital ship at sea",
+      "sources": [
+        "royalnavy.mod.uk (first capital ships lost at sea to air power)",
+        "historyskills (no capital ship under steam had ever been sunk solely by aircraft)",
+        "warhistoryonline (Phillips believed no active battleship had ever been sunk by aircraft)"
+      ]
+    },
+    {
+      "claim": "Sent from Singapore to stop the Japanese invasion of Malaya",
+      "sources": [
+        "royalnavy.mod.uk (dispatched from Singapore to stop a Japanese invasion of the Malay peninsula)",
+        "wikipedia (Force Z from Singapore; invasion of Malaya)"
+      ]
+    },
+    {
+      "claim": "Next day Japanese pilot Haruki Iki flew over the site and dropped a wreath (two per one source) to honor the dead",
+      "sources": [
+        "pacificwrecks.com Iki (next day dropped a wreath as a mark of respect for Japanese and British lost)",
+        "j-aircraft.com/research/iki.htm (next day flew solo over the site dropping two wreaths, one for Repulse and Prince of Wales men)"
+      ]
+    },
+    {
+      "claim": "Cut: 'three days/two days after Pearl Harbor' (sources disagree due to date line), exact survivor count, Japanese losses (single source), Churchill quotes (not confirmed by 2 sources)",
+      "sources": []
+    }
+  ],
+  "hook_cam": {
+    "dist": 1.5,
+    "look": 0.6,
+    "height": 2.2
+  }
+}

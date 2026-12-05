@@ -77,7 +77,7 @@
   "sound": "none / gasps"
  },
  {
-  "event": "Church of the Company fire (Iglesia de la Compa\u00f1\u00eda, Santiago)",
+  "event": "Church of the Company fire (Iglesia de la Compañía, Santiago)",
   "event_date": "1863-12-08",
   "slug": "2026-12-08-church-of-the-company",
   "post_date": "2026-12-08",
@@ -100,6 +100,19 @@
   "ending": "haunting final fact",
   "cover": "ONLY 5 CAME OUT / OF 89 MINERS",
   "crowd": "watch, old",
+  "sound": "murmur / gasps"
+ },
+ {
+  "event": "Sinking of HMS Prince of Wales and HMS Repulse",
+  "event_date": "1941-12-10",
+  "slug": "2026-12-10-prince-of-wales-repulse",
+  "post_date": "2026-12-10",
+  "status": "scheduled",
+  "theme": "Disasters that changed the law (off-theme pick)",
+  "hook_type": "contradiction",
+  "ending": "seamless loop",
+  "cover": "SUNK BY PLANES ALONE / 840 DEAD",
+  "crowd": "flee, old (on deck)",
   "sound": "murmur / gasps"
  }
 ]
