@@ -1,0 +1,190 @@
+{
+  "slug": "2026-12-11-kerns-hotel",
+  "event": "Kerns Hotel fire",
+  "event_date": "1934-12-11",
+  "theme": "Disasters that changed the law",
+  "theme_note": "Off-theme: best Dec 11 story (fits 'One tiny mistake'); no confirmed law change, so theme not mentioned in caption",
+  "hook_type": "shocking number",
+  "ending": "haunting final fact",
+  "hook_label": "LANSING, 1934",
+  "pin": {
+    "place": "LANSING, MICHIGAN",
+    "date": "DEC 11, 1934"
+  },
+  "date_label": "DECEMBER 11, 1934",
+  "cover": {
+    "text": "ONE *CIGARETTE* / 34 DEAD",
+    "sub": "7 WERE LAWMAKERS",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "cobble",
+    "water": "back"
+  },
+  "hero": {
+    "type": "building",
+    "w": 18,
+    "d": 10,
+    "h": 9,
+    "color": "#7a3b2a",
+    "style": "brick",
+    "sign": "KERNS HOTEL"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 4,
+      "origin": "left",
+      "size": 1.1
+    }
+  ],
+  "hook_s0": 3.0,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "crowd": {
+    "count": 36,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 0.55,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "One cigarette. Thirty-four people dead."
+      },
+      {
+        "say": "Seven of them were lawmakers.",
+        "cap": "*7* OF THEM WERE / LAWMAKERS"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one cigarette do that?",
+        "cap": "HOW DOES *ONE CIGARETTE* / DO THAT?"
+      }
+    ],
+    "setup": {
+      "title": "THE *KERNS HOTEL* FIRE",
+      "lines": [
+        {
+          "say": "Lansing, Michigan. Lawmakers in town for a special session.",
+          "cap": "LAWMAKERS IN TOWN / FOR A *SPECIAL SESSION*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "The hotel was brick outside. But inside? Wood.",
+        "cap": "BRICK OUTSIDE. / *WOOD INSIDE*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "5:30 AM",
+        "top": "THE ALARM SOUNDS"
+      },
+      "lines": [
+        {
+          "say": "It's believed a tossed cigarette started it.",
+          "cap": "A *TOSSED CIGARETTE* / IS BLAMED"
+        },
+        {
+          "say": "A man across the street saw a curtain burning.",
+          "cap": "A *CURTAIN* / ON FIRE"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The wood inside carried the fire through the hotel.",
+        "cap": "THE WOOD INSIDE / *FEEDS THE FIRE*"
+      },
+      {
+        "say": "Guests leapt into nets and climbed down ladders.",
+        "cap": "GUESTS LEAP INTO / *LIFE NETS*"
+      }
+    ],
+    "toll": {
+      "number": 34,
+      "label": "PEOPLE KILLED",
+      "sub": "7 STATE LAWMAKERS",
+      "lines": [
+        {
+          "say": "The worst fire in Lansing's history.",
+          "cap": "*WORST FIRE* IN / LANSING HISTORY"
+        },
+        {
+          "say": "And five of the dead were never identified.",
+          "cap": "5 WERE NEVER / *IDENTIFIED*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Kerns Hotel fire, December 11, 1934: Michigan lawmakers had come to Lansing for a special session of the Legislature, and many were staying at the four-story Kerns Hotel, brick outside but wooden inside, with 215 guests registered. Before dawn, a janitor across the street saw a curtain burning on the second floor, and the alarm sounded around 5:30 AM. The fire is believed to have started from a carelessly discarded cigarette. Firefighters brought guests down on ladders and caught eight people who jumped into life nets, but 34 people died, including seven state legislators. It is remembered as the worst fire in Lansing's history, and at least five of the victims were never identified.",
+    "hashtags": "#history #onthisday #disaster #michigan #lansing"
+  },
+  "fact_check": [
+    {
+      "claim": "Date Dec 11, 1934, Kerns Hotel, Lansing, Michigan; alarm about 5:30 AM",
+      "sources": [
+        "en.wikipedia.org/wiki/Kerns_Hotel_fire (Dec 11, 1934; alarm about 5:30 a.m.)",
+        "hmdb.org m=317492, Michigan historical marker L1468 (Dec 11, 1934, about 5:30 A.M. alarm)",
+        "clickondetroit.com 2025-12-11 'How a single cigarette killed 7 Michigan lawmakers' (Dec 11, 1934, about 5 a.m.)",
+        "theclio.com tour 488/11 (Dec 11, 1934, early morning)"
+      ]
+    },
+    {
+      "claim": "34 dead (32 at scene + 2 later)",
+      "sources": ["wikipedia", "hmdb marker", "clickondetroit", "theclio"]
+    },
+    {
+      "claim": "Seven state legislators among the dead (1 senator, 6 representatives)",
+      "sources": ["wikipedia (names all seven)", "hmdb marker", "clickondetroit", "theclio"]
+    },
+    {
+      "claim": "Lawmakers in Lansing for a special session of the Legislature",
+      "sources": ["wikipedia", "clickondetroit"]
+    },
+    {
+      "claim": "Four-story hotel, brick exterior, wooden interior that let fire spread rapidly; 215 guests",
+      "sources": ["wikipedia", "hmdb marker", "clickondetroit", "theclio"]
+    },
+    {
+      "claim": "Cause: believed to be a carelessly discarded cigarette (softened to 'it's believed')",
+      "sources": ["wikipedia (thought to have been caused by a carelessly discarded cigarette)", "clickondetroit (authorities believe a cigarette carelessly discarded)"]
+    },
+    {
+      "claim": "A janitor across the street saw a second-floor curtain on fire",
+      "sources": ["wikipedia (night janitor at newspaper across the street saw fire on a second-floor window curtain)", "clickondetroit (janitor in a building across the street saw a curtain on the second floor on fire)"]
+    },
+    {
+      "claim": "Guests escaped down fire ladders; eight people jumped into life nets",
+      "sources": ["wikipedia (four fire ladders, eight onto nets)", "hmdb marker (four ladders, eight into life nets)", "theclio (eight into life nets, four ladders)"]
+    },
+    {
+      "claim": "Worst fire in Lansing's history",
+      "sources": ["wikipedia (Lansing Fire Department called it the worst fire disaster in Lansing's history)", "theclio marker text (worst fire in Lansing's history)"]
+    },
+    {
+      "claim": "At least five victims never identified",
+      "sources": ["wikipedia (at least five bodies never identified)", "hmdb marker (five unidentified dead)", "clickondetroit (five burned beyond recognition, supporting)"]
+    },
+    {
+      "claim": "Cut: cigarette dropped by the hotel manager in his office (single source); people drowned in the Grand River (unconfirmed, no bodies recovered); which side had the fire escape (sources disagree); walls collapsed 2 hours later (single source); 72 of 97 firefighters (single source); any law change (not found in sources, so not claimed)",
+      "sources": []
+    }
+  ]
+}
