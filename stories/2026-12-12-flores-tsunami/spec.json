@@ -1,0 +1,203 @@
+{
+  "slug": "2026-12-12-flores-tsunami",
+  "event": "1992 Flores earthquake and tsunami",
+  "event_date": "1992-12-12",
+  "theme": "Disasters that changed the law",
+  "theme_note": "Off-theme pick (fits 'Nature's fury'): best Dec 12 story that the engine can show and a break from four fires/mine/ship days; no law change claimed, so theme not mentioned in caption",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "FLORES, 1992",
+  "pin": {
+    "place": "FLORES, INDONESIA",
+    "date": "DEC 12, 1992"
+  },
+  "date_label": "DECEMBER 12, 1992",
+  "cover": {
+    "text": "AN *85-FOOT* / WAVE",
+    "sub": "5 MINUTES TO RUN",
+    "line": 0,
+    "offset": 0.35,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "day",
+    "ground": "sand",
+    "water": "back"
+  },
+  "hero": {
+    "type": "building",
+    "w": 12,
+    "d": 8,
+    "h": 5,
+    "color": "#d8cdb4",
+    "style": "plaster"
+  },
+  "effects": [
+    {
+      "type": "flood",
+      "at": 0,
+      "liquid": "water",
+      "source": "far",
+      "height": 6,
+      "speed": 8
+    }
+  ],
+  "hook_s0": -0.1,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 34,
+    "mode": "flee",
+    "era": "modern"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 0.55,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "The ground shakes. You have five minutes."
+      },
+      {
+        "say": "Then the sea comes for you.",
+        "cap": "THEN THE *SEA* / COMES FOR YOU"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does the ocean get there that fast?",
+        "cap": "HOW DOES IT GET / THERE *THAT FAST*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *FLORES* TSUNAMI",
+      "lines": [
+        {
+          "say": "Indonesia. The Flores tsunami.",
+          "cap": "FLORES, *INDONESIA*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A huge earthquake rocks the island.",
+        "cap": "A *HUGE QUAKE* / ROCKS THE ISLAND"
+      },
+      {
+        "say": "But the worst part hasn't arrived yet.",
+        "cap": "THE WORST PART / *ISN'T HERE YET*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "1:29 PM",
+        "top": "THE QUAKE HITS"
+      },
+      "lines": [
+        {
+          "say": "Within five minutes, the ocean rushes ashore.",
+          "cap": "*5 MINUTES* LATER / THE SEA RUSHES IN"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "At one village, the water climbed eighty-five feet.",
+        "cap": "WATER CLIMBS / *85 FEET*"
+      },
+      {
+        "say": "Nearby, whole villages were swept away.",
+        "cap": "WHOLE VILLAGES / *SWEPT AWAY*"
+      }
+    ],
+    "toll": {
+      "number": 2000,
+      "suffix": "+",
+      "label": "DEAD OR MISSING",
+      "sub": "90,000 HOMELESS",
+      "lines": [
+        {
+          "say": "Feel a strong quake by the sea?",
+          "cap": "STRONG QUAKE / *BY THE SEA?*"
+        },
+        {
+          "say": "Don't wait for a warning. Get to high ground.",
+          "cap": "DON'T WAIT. / GET TO *HIGH GROUND*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Flores tsunami, December 12, 1992: at 1:29 in the afternoon, a huge earthquake struck the island of Flores, Indonesia, and the tsunami it set off reached the shore within about five minutes. At the village of Riangkroko the water ran up about 26 meters (85 feet), and on tiny Babi Island just offshore, whole villages were washed away. In the town of Maumere about 90 percent of buildings were destroyed. Across the region, more than 2,000 people were killed or went missing and about 90,000 were left homeless. The lesson tsunami experts teach today: if you feel a strong earthquake near the coast, don't wait for an official warning, move to high ground.",
+    "hashtags": "#history #onthisday #disaster #tsunami #indonesia"
+  },
+  "fact_check": [
+    {
+      "claim": "Earthquake + tsunami on Flores, Indonesia, Saturday Dec 12, 1992, at 13:29 local time (05:29 UTC, WITA = UTC+8)",
+      "sources": [
+        "en.wikipedia.org/wiki/1992_Flores_earthquake_and_tsunami (12 Dec 1992, 13:29 WITA / 05:29 UTC)",
+        "NOAA/NGDC 'Major Tsunamis of 1992 - Nicaragua and Indonesia' (certificates.theodi.org/cs/datasets/34770): December 12, 1992 at 05:29 UT",
+        "catalog.data.gov NOAA 'December 1992 Flores Region, Maumere, Indonesia Images' (Dec 12, 1992)",
+        "pubs.usgs.gov/publication/70168767 (earthquake December 12 in the Flores region); weekday computed: Saturday"
+      ]
+    },
+    {
+      "claim": "Tsunami reached shore within about five minutes",
+      "sources": [
+        "wikipedia (reported to have arrived within five minutes)",
+        "catalog.data.gov NOAA (reached shore in five minutes)",
+        "supporting: Babi Island wiki (within three minutes); UMich model (reaches Flores after three minutes)"
+      ]
+    },
+    {
+      "claim": "Max run-up about 26 m (85 ft) at Riangkroko",
+      "sources": [
+        "wikipedia (26 m / 85 ft at Riangkroko)",
+        "NOAA/NGDC 1992 summary (Riangkroko maximum runup 26.2 m)",
+        "UMich deepblue Imamura/Gica paper (as much as 26 m, one measurement at Riangkroko)",
+        "IISEE kenken.go.jp (highest tsunami 26 m on northern coast)"
+      ]
+    },
+    {
+      "claim": "Whole villages swept away on small Babi Island just offshore",
+      "sources": [
+        "en.wikipedia.org/wiki/Babi_Island_(Flores) (both villages completely destroyed)",
+        "UMich paper (washed away entire villages on Flores and on the small Babi Island just offshore)",
+        "IISEE (the tsunami wiped away the whole island)"
+      ]
+    },
+    {
+      "claim": "More than 2,000 dead or missing (soft figure; tolls range 2,080 to 2,500)",
+      "sources": [
+        "NOAA/NGDC summary (more than two thousand)",
+        "catalog.data.gov NOAA (at least 2,080 fatalities or missing)",
+        "UMich paper (over 2,000 deaths)",
+        "wikipedia (2,080-2,500)"
+      ]
+    },
+    {
+      "claim": "About 90,000 homeless; about 90% of buildings in Maumere destroyed",
+      "sources": [
+        "wikipedia (90,000 homeless; about 90% of buildings in Maumere destroyed)",
+        "NOAA/NGDC summary (90,000 homeless; Maumere about 90 percent of buildings destroyed)"
+      ]
+    },
+    {
+      "claim": "Safety tie-in: strong quake near the coast = natural warning; don't wait for an official warning, move to high ground",
+      "sources": [
+        "weather.gov/safety/tsunami-during (do not wait for an official tsunami warning; move to high ground or inland)",
+        "ready.gov/tsunamis (do not wait for tsunami warnings and evacuation orders; move to high ground)"
+      ]
+    },
+    {
+      "claim": "Cut: exact magnitude (sources give 7.5 to 7.8), split of deaths between quake and tsunami, Babi death toll (263 vs 700 disagree), 163 deaths at Riangkroko (single source), any law or warning-system change (not found)",
+      "sources": []
+    }
+  ]
+}

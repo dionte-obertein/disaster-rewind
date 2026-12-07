@@ -127,5 +127,18 @@
     "cover": "ONE CIGARETTE / 34 DEAD / 7 WERE LAWMAKERS",
     "crowd": "flee, old",
     "sound": "none / screams"
+  },
+  {
+    "event": "1992 Flores earthquake and tsunami",
+    "event_date": "1992-12-12",
+    "slug": "2026-12-12-flores-tsunami",
+    "post_date": "2026-12-12",
+    "status": "scheduled",
+    "theme": "Disasters that changed the law (off-theme pick)",
+    "hook_type": "direct address",
+    "ending": "could it happen today (modern tie-in)",
+    "cover": "AN 85-FOOT WAVE / 5 MINUTES TO RUN",
+    "crowd": "flee, modern",
+    "sound": "murmur / screams"
   }
 ]
