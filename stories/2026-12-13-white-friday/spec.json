@@ -1,0 +1,210 @@
+{
+  "slug": "2026-12-13-white-friday",
+  "event": "White Friday avalanches (Gran Poz barracks, Marmolada)",
+  "event_date": "1916-12-13",
+  "theme": "Disasters that changed the law",
+  "theme_note": "Off-theme pick (fits 'Nature's fury'): strongest Dec 13 story; no law change claimed, so theme not mentioned in caption",
+  "hook_type": "contradiction",
+  "ending": "binary comment question",
+  "hook_label": "MARMOLADA, 1916",
+  "pin": {
+    "place": "MARMOLADA, ITALY",
+    "date": "DEC 13, 1916"
+  },
+  "date_label": "DECEMBER 13, 1916",
+  "cover": {
+    "text": "BURIED BY / THE *MOUNTAIN*",
+    "sub": "WWI, 1916",
+    "line": 0,
+    "offset": 0.5,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "snow",
+    "water": "none",
+    "setting": "mountain"
+  },
+  "hero": {
+    "type": "building",
+    "w": 14,
+    "d": 7,
+    "h": 4,
+    "color": "#6b5a48",
+    "style": "wood"
+  },
+  "effects": [
+    {
+      "type": "flood",
+      "at": 0,
+      "liquid": "snow",
+      "source": "far",
+      "height": 8,
+      "speed": 9,
+      "level": 4.6
+    }
+  ],
+  "hook_s0": 0.0,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 20,
+    "mode": "flee",
+    "era": "old",
+    "dress": false
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 2.35,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "They were ready for an enemy attack."
+      },
+      {
+        "say": "Instead, the mountain came down on them.",
+        "cap": "THE *MOUNTAIN* / CAME DOWN"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does snow kill like an army?",
+        "cap": "HOW DOES *SNOW* / KILL LIKE AN ARMY?"
+      }
+    ],
+    "setup": {
+      "title": "*WHITE FRIDAY*",
+      "lines": [
+        {
+          "say": "White Friday. Mount Marmolada, World War One.",
+          "cap": "MARMOLADA, *ITALY* / WORLD WAR ONE"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Austrian troops camped near the summit.",
+        "cap": "A CAMP NEAR / THE *SUMMIT*"
+      },
+      {
+        "say": "Some said snow was a weapon. Remember that.",
+        "cap": "SNOW AS / A *WEAPON?*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "5:30 AM",
+        "top": "DECEMBER 13, 1916"
+      },
+      "lines": [
+        {
+          "say": "Weeks of heavy snow hang above.",
+          "cap": "*WEEKS* OF SNOW / HANG ABOVE"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Two hundred thousand tons of snow break loose.",
+        "cap": "*200,000 TONS* / OF SNOW"
+      },
+      {
+        "say": "The camp is buried.",
+        "cap": "THE CAMP / IS *BURIED*"
+      }
+    ],
+    "toll": {
+      "number": 300,
+      "prefix": "~",
+      "label": "SOLDIERS KILLED",
+      "sub": "AT ONE CAMP",
+      "lines": [
+        {
+          "say": "Shells fired to trigger it? Little proof.",
+          "cap": "SHELLS? / *LITTLE PROOF*"
+        },
+        {
+          "say": "Deadlier up there: the enemy, or the snow?",
+          "cap": "THE ENEMY / OR *THE SNOW?*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "White Friday avalanche, December 13, 1916: during World War One, Austro-Hungarian troops were camped in wooden barracks near the Gran Poz summit of Mount Marmolada, in the Dolomites of Italy, a spot safe from enemy fire but right under a huge mass of snow. At about 5:30 in the morning, after weeks of extremely heavy snowfall, roughly 200,000 tons of snow broke loose and buried the camp. About 270 to 300 soldiers were killed there, and only a few bodies were ever recovered. Avalanches struck other positions along the front that same day, killing many more soldiers on both sides. Some claimed the armies fired shells to set off avalanches on each other, but historians have found little evidence for it on this day. What do you think was deadlier in the Alps: the enemy, or the snow?",
+    "hashtags": "#history #onthisday #disaster #avalanche #ww1"
+  },
+  "fact_check": [
+    {
+      "claim": "Avalanche hit the Austro-Hungarian (Kaiserschuetzen) wooden barracks near Gran Poz summit, Mount Marmolada, Italy, on Dec 13, 1916, during WWI",
+      "sources": [
+        "en.wikipedia.org/wiki/White_Friday_(1916) (13 Dec 1916, Gran Poz, Marmolada, wooden barracks built Aug 1916)",
+        "history.com/this-day-in-history/december-13/soldiers-perish-in-avalanche-as-world-war-i-rages (barracks near Gran Poz summit of Mount Marmolada)",
+        "guinnessworldrecords.com worst-avalanche-disaster-death-toll (Gran Poz, Monte Marmolada, 13 Dec 1916)"
+      ]
+    },
+    {
+      "claim": "About 5:30 AM",
+      "sources": [
+        "wikipedia (5:30 a.m.)",
+        "guinnessworldrecords.com (roughly 5:30 a.m.)"
+      ]
+    },
+    {
+      "claim": "About 200,000 tons of snow",
+      "sources": [
+        "wikipedia (over 200,000 tons)",
+        "history.com (about 200,000 tons of snow, rock and ice)"
+      ]
+    },
+    {
+      "claim": "About 300 soldiers killed at the camp (shown as ~300; caption says about 270 to 300)",
+      "sources": [
+        "wikipedia (270 buried alive)",
+        "history.com (about 300 killed)",
+        "guinnessworldrecords.com (270 to 330)",
+        "historycollection.com (about 300)"
+      ]
+    },
+    {
+      "claim": "Weeks of heavy snow before the avalanche",
+      "sources": [
+        "wikipedia (snow piled 8-12 m from early December; 8 days of additional snowfall)",
+        "guinnessworldrecords.com (heaviest snowfall of the 20th century in the Tyrolean Alps that winter)",
+        "history.com (heavy snowfall)"
+      ]
+    },
+    {
+      "claim": "Claims that armies deliberately triggered avalanches with shells; little evidence for these avalanches",
+      "sources": [
+        "wikipedia (per some reports both sides fired shells into snowpacks)",
+        "history.com (some witnesses claimed deliberate triggering; little evidence)",
+        "historycollection.com (little evidence; attributes it to weather)"
+      ]
+    },
+    {
+      "claim": "Other avalanches the same day killed more soldiers on both sides",
+      "sources": [
+        "wikipedia (avalanche also hit Italian positions that night; at least 2,000 soldiers that day)",
+        "guinnessworldrecords.com (many avalanches that day; up to 2,000 by contemporary reports)"
+      ]
+    },
+    {
+      "claim": "Only a few bodies recovered",
+      "sources": [
+        "wikipedia (40 bodies recovered)",
+        "history.com (only a few bodies recovered)"
+      ]
+    },
+    {
+      "claim": "Cut: the 10,000 December death toll (Guinness cites a 2016 University of Bern study finding it far lower), captain's refused evacuation request (single source), number rescued (sources conflict: ~200 vs a few)",
+      "sources": []
+    }
+  ]
+}

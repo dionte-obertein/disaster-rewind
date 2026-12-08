@@ -359,7 +359,28 @@ if (HS.type === 'tank') {
 
 // town layout around hero
 const AV = hero.R + 4;
-if (WATER_MODE === 'all') {
+const SETTING = spec.world?.setting || 'town'; // town | mountain (no streets: snowy peaks + a few wooden huts)
+if (SETTING === 'mountain') {
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x7d8088, roughness: 0.95, flatShading: true });
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe9eef3, roughness: 0.8, flatShading: true });
+  const peak = (x, z, r, h) => {
+    const rock = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 1), rockMat); rock.position.set(x, h / 2 - 0.5, z); rock.rotation.y = rnd() * 6; rock.castShadow = rock.receiveShadow = true; scene.add(rock);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.56, h * 0.56, 7, 1), snowMat); cap.position.set(x, h - h * 0.28 - 0.45, z); cap.rotation.y = rock.rotation.y; cap.receiveShadow = true; scene.add(cap);
+  };
+  // the big slope the avalanche comes down from (avalanche front travels +x)
+  peak(-hero.R - 46, -10, 34, 58); peak(-hero.R - 30, -42, 26, 44);
+  for (let i = 0; i < 16; i++) { const a = Math.PI * (0.15 + rnd() * 0.85) + Math.PI, r = 85 + rnd() * 40; peak(Math.cos(a) * r, Math.sin(a) * r, 18 + rnd() * 16, 28 + rnd() * 34); }
+  for (let i = 0; i < 6; i++) { const a = rnd() * Math.PI * 2, r = 95 + rnd() * 25; if (Math.sin(a) > 0.5) continue; peak(Math.cos(a) * r, Math.sin(a) * r, 16 + rnd() * 12, 24 + rnd() * 20); }
+  const hutTex = [0, 1].map(v => facadeTex('wood', '#5c4a38', '#1d2226', 40 + v));
+  const hut = (x, z, w, d, h) => {
+    const tt = hutTex[(rnd() * 2) | 0]; const rx = Math.max(1, Math.round(Math.max(w, d) / 6 * 2) / 2), ry = Math.max(0.5, Math.round(h / 6.4 * 2) / 2);
+    const m = new THREE.MeshStandardMaterial({ map: repTex(tt.map, rx, ry), normalMap: repTex(tt.normal, rx, ry), roughness: 1 });
+    if (TIME === 'night' || TIME === 'dusk') { m.emissiveMap = repTex(tt.emi, rx, ry); m.emissive = new THREE.Color(0xffc077); m.emissiveIntensity = 0.9; }
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, h / 2, z); b.castShadow = b.receiveShadow = true; scene.add(b);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 0.35, d + 0.5), snowMat); roof.position.set(x, h + 0.17, z); roof.castShadow = true; scene.add(roof);
+  };
+  for (let i = 0; i < 7; i++) { const x = 9 + rnd() * 16, z = -6 + rnd() * 22; if (Math.abs(x) < hero.R + 4) continue; hut(x, z, 3 + rnd() * 2.5, 2.5 + rnd() * 2, 2 + rnd() * 1.2); }
+} else if (WATER_MODE === 'all') {
   for (let x = -110; x < 110;) { const w = 3 + rnd() * 5; addBuilding(x + w / 2, -72 - rnd() * 8, w, 4 + rnd() * 3, 3 + rnd() * 9); x += w + rnd() * 2; }
 } else {
   for (const side of [-1, 1]) { let z = AV + 10; while (z < 75) { const dd = 3 + rnd() * 3; addBuilding(side * 6.8, z + dd / 2, 6, dd - 0.05, 3 + rnd() * 3.2); z += dd; } }
@@ -388,7 +409,7 @@ function addLamp(x, z) {
   if (lampOn) { const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), poolMat); pool.rotation.x = -Math.PI / 2; pool.position.set(x, 0.03, z); scene.add(pool); }
   lamps.push(new THREE.Vector3(x, 3.9, z));
 }
-if (WATER_MODE !== 'all') {
+if (WATER_MODE !== 'all' && SETTING !== 'mountain') {
   const frontZ = (hero.d || hero.R * 2) / 2;
   for (const sd of [-1, 1]) {
     const len = 75 - (AV + 10); const sw = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.16, len), pavMat); sw.position.set(sd * 2.95, 0.08, AV + 10 + len / 2); sw.receiveShadow = true; scene.add(sw);
@@ -421,8 +442,9 @@ if (floodFx) {
   const MW = 80, MD = 80, SX = 160, SZ = 160;
   const geo = new THREE.PlaneGeometry(MW, MD, SX, SZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, 10);
   const base = Float32Array.from(geo.attributes.position.array);
-  const color = { water: 0x2d4650, mud: 0x4a3a28, molasses: 0x2c1205, lava: 0x3a0d02 }[floodFx.liquid || 'water'];
-  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: floodFx.liquid === 'molasses' ? 0.38 : 0.15, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.5, emissive: floodFx.liquid === 'lava' ? 0xff4a10 : 0, emissiveIntensity: floodFx.liquid === 'lava' ? 0.6 : 0 });
+  const color = { water: 0x2d4650, mud: 0x4a3a28, molasses: 0x2c1205, lava: 0x3a0d02, snow: 0xb9c5d3 }[floodFx.liquid || 'water'];
+  const SNOWY = floodFx.liquid === 'snow';
+  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: SNOWY ? 0.85 : floodFx.liquid === 'molasses' ? 0.38 : 0.15, clearcoat: SNOWY ? 0 : 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.5, emissive: floodFx.liquid === 'lava' ? 0xff4a10 : 0, emissiveIntensity: floodFx.liquid === 'lava' ? 0.6 : 0 });
   const mesh = new THREE.Mesh(geo, mat); mesh.receiveShadow = true; scene.add(mesh);
   const Hgt = floodFx.height || 4, speed = floodFx.speed || 6, src = floodFx.source || (HS.type === 'tank' ? 'hero' : 'far');
   const level = floodFx.level || Math.max(0.6, Hgt * 0.35);
@@ -474,7 +496,7 @@ if (CR && (CR.count ?? 30) > 0) {
   const cx0 = hero.center.x || 0, cz0 = hero.center.z || 0;
   for (let i = 0; i < N; i++) {
     const g = new THREE.Group(); const cloth = clothMats[(rnd() * clothMats.length) | 0], legsMat = rnd() < 0.5 ? darkMat : clothMats[(rnd() * clothMats.length) | 0];
-    const dress = ERA === 'old' && rnd() < 0.35;
+    const dress = ERA === 'old' && rnd() < 0.35 && CR.dress !== false; // crowd.dress:false for soldiers/workers
     const hip = new THREE.Group(); hip.position.y = 0.98; g.add(hip);
     const torso = new THREE.Mesh(gTorso, cloth); torso.position.y = 0.42; hip.add(torso);
     const head = new THREE.Mesh(gHead, clay); head.position.y = 0.95; hip.add(head);
@@ -647,7 +669,7 @@ function setWorld(s) {
           const L = 1.2, age = (((se + HR(i, 71) * 10 * L) % L) + L) % L, u = age / L; const x = (HR(i, 72) - 0.5) * 70;
           let z; if (flood.src === 'hero') { const a = HR(i, 73) * 6.283; const R = hero.R + flood.speed * 0.85 * se; z = Math.cos(a) * R; const xx = Math.sin(a) * R; if (se > 4) continue; SMOKE.add(xx, flood.h(xx, z, se) + u * 2, z, 1.2 + u * 2, 0.55, 0.45, 0.35, 0.25 * (1 - u)); continue; }
           const fx2 = -(hero.R + 14) + flood.speed * se; z = (HR(i, 72) - 0.5) * 70; const hh = flood.h(fx2, z, se);
-          SMOKE.add(fx2 + u * 1.5, hh + u * 3 * HR(i, 74), z, 1.5 + u * 3, 0.85, 0.9, 0.92, 0.35 * (1 - u));
+          SMOKE.add(fx2 + u * 1.5, hh + u * 3 * HR(i, 74), z, 1.5 + u * 3, 0.85, 0.9, 0.92, (floodFx.liquid === 'snow' ? 0.24 : 0.35) * (1 - u));
         }
       }
     }
@@ -678,6 +700,8 @@ function post(fno, grain = 0.07, vig = 0.55) {
 function setCam(c) {
   camera.fov = c.fov || 52; camera.updateProjectionMatrix(); ptsScale.value = H / (2 * Math.tan(camera.fov * Math.PI / 360));
   camera.position.set(...c.pos); camera.lookAt(...c.look);
+  // never let a crowd figure fill the lens: hide figures right in front of the camera
+  const wp = new THREE.Vector3(); for (const p of crowd.people) { if (!p.g.visible) continue; p.g.getWorldPosition(wp); wp.y += 1; if (wp.distanceTo(camera.position) < 4.5) p.g.visible = false; }
 }
 const composer = new EffectComposer(renderer); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
@@ -884,7 +908,7 @@ function frame(si, t, fno) {
     const ctaT = D - CTA;
     if (t < ctaT) {
       const T = SC.toll; const n = Math.round((T.number || 0) * easeOut(clamp((t - 0.2) / 1.0)));
-      if (T.number !== undefined) bigText(n.toLocaleString('en-US') + (T.suffix || ''), 700, 400, smooth(0.15, 0.3, t));
+      if (T.number !== undefined) bigText((T.prefix || '') + n.toLocaleString('en-US') + (T.suffix || ''), 700, 400, smooth(0.15, 0.3, t));
       if (T.label) label(T.label, W / 2, 960, 70, smooth(0.5, 0.7, t), '#fff', 'Anton', 400);
       if (T.sub) label(T.sub, W / 2, 1060, 52, smooth(0.9, 1.1, t), '#cfc6b8', 'Anton', 400);
       drawLines('toll', t, 1290, 72, 100, { noPop: true, until: ctaT });
