@@ -1,0 +1,52 @@
+{
+ "voice_id": "6F5Zhi321D3Oq7v1oNT4",
+ "model_id": "eleven_v3",
+ "voice_settings": {},
+ "lines": [
+  {
+   "id": "b97112e389fcb82c",
+   "text": "A dam burst above Los Angeles."
+  },
+  {
+   "id": "2d7be9d32360e8b2",
+   "text": "And it aired live on TV."
+  },
+  {
+   "id": "65e088fe76c0f0c5",
+   "text": "How does a city dam just give way?"
+  },
+  {
+   "id": "fddb2bbf022175a5",
+   "text": "Los Angeles. The Baldwin Hills Dam."
+  },
+  {
+   "id": "f363d321a32d40cd",
+   "text": "It was built right on top of a fault."
+  },
+  {
+   "id": "3dd52ed6c95dff3a",
+   "text": "But the strangest part is what's there now."
+  },
+  {
+   "id": "9e8b5e8e11bb53a4",
+   "text": "The caretaker hears rushing water. Police start evacuating."
+  },
+  {
+   "id": "e77c49387993e2cb",
+   "text": "At three thirty-eight, the dam split open."
+  },
+  {
+   "id": "05a1842940f857d4",
+   "text": "Over a quarter billion gallons tore through the streets."
+  },
+  {
+   "id": "cdc747764f8f1bc6",
+   "text": "California rewrote its dam safety law because of it."
+  },
+  {
+   "id": "d07ff2a8fc83fc00",
+   "text": "And the reservoir? Today, it's a park."
+  }
+ ],
+ "requested_at": 1796814109.5931907
+}
