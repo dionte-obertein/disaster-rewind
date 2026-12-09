@@ -1,0 +1,80 @@
+{
+  "slug": "2026-12-14-baldwin-hills-dam",
+  "event": "Baldwin Hills Dam disaster",
+  "event_date": "1963-12-14",
+  "theme": "One tiny mistake",
+  "theme_note": "Off-theme pick: the best Dec 14 story is a dam failure with disputed causes, not a single small mistake, so the theme is not mentioned in the caption",
+  "hook_type": "this really happened",
+  "ending": "haunting final fact",
+  "hook_label": "LOS ANGELES, 1963",
+  "pin": {"place": "LOS ANGELES, CALIFORNIA", "date": "DEC 14, 1963"},
+  "date_label": "DECEMBER 14, 1963",
+  "cover": {"text": "DAM BURST / *LIVE ON TV*", "sub": "LOS ANGELES, 1963", "line": 0, "offset": 0.35, "hold": 0.6},
+  "world": {"time": "day", "ground": "asphalt", "water": "none"},
+  "hero": {"type": "building", "w": 10, "d": 8, "h": 4, "color": "#e3d6bf", "style": "plaster"},
+  "effects": [
+    {"type": "flood", "at": 0, "liquid": "mud", "source": "far", "height": 4, "speed": 7}
+  ],
+  "hook_s0": 0.9,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {"count": 30, "mode": "flee", "era": "modern"},
+  "sound": {"calm": "murmur", "panic": "gasps"},
+  "hook_cam": {"dist": 1.7, "look": 0.55, "height": 1.6},
+  "scenes": {
+    "hook": [
+      {"say": "A dam burst above Los Angeles."},
+      {"say": "And it aired live on TV.", "cap": "IT AIRED / *LIVE ON TV*"}
+    ],
+    "rewind": [
+      {"say": "How does a city dam just give way?", "cap": "HOW DOES A / *CITY DAM* BREAK?"}
+    ],
+    "setup": {
+      "title": "THE *BALDWIN HILLS* DAM",
+      "lines": [
+        {"say": "Los Angeles. The Baldwin Hills Dam.", "cap": "BALDWIN HILLS, / *LOS ANGELES*"}
+      ]
+    },
+    "detail": [
+      {"say": "It was built right on top of a fault.", "cap": "BUILT / *ON A FAULT*"},
+      {"say": "But the strangest part is what's there now.", "cap": "THE STRANGEST PART: / *WHAT'S THERE NOW*"}
+    ],
+    "buildup": {
+      "big": {"text": "11:15 AM", "top": "A STRANGE SOUND"},
+      "lines": [
+        {"say": "The caretaker hears rushing water. Police start evacuating.", "cap": "*RUSHING WATER.* / POLICE EVACUATE"}
+      ]
+    },
+    "impact": [
+      {"say": "At three thirty-eight, the dam split open.", "cap": "3:38 PM: THE DAM / *SPLITS OPEN*"},
+      {"say": "Over a quarter billion gallons tore through the streets.", "cap": "*250 MILLION+* / GALLONS"}
+    ],
+    "toll": {
+      "number": 5,
+      "label": "PEOPLE KILLED",
+      "sub": "277 HOMES DESTROYED OR DAMAGED",
+      "lines": [
+        {"say": "California rewrote its dam safety law because of it.", "cap": "A NEW / *DAM SAFETY LAW*"},
+        {"say": "And the reservoir? Today, it's a park.", "cap": "TODAY THE RESERVOIR / IS *A PARK*"}
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Baldwin Hills Dam disaster, December 14, 1963: around 11:15 in the morning, the caretaker of a reservoir above Los Angeles' Baldwin Hills neighborhood heard water where it shouldn't be, and engineers found a growing leak. Police began evacuating the streets below, and at 3:38 PM the dam broke open, sending more than 250 million gallons of water and mud into the homes beneath, as KTLA's helicopter broadcast it live. Five people were killed and 277 homes were destroyed or damaged, but the hours of warning saved many more lives. The reservoir had been built on a fault line, and the exact cause is still debated, with later studies pointing to the ground moving beneath it. In 1965, California expanded its dam safety law to cover reservoirs like this one, and today the old reservoir is part of the Kenneth Hahn State Recreation Area.",
+    "hashtags": "#history #onthisday #disaster #losangeles #damfailure"
+  },
+  "fact_check": [
+    {"claim": "Baldwin Hills Dam/reservoir in Los Angeles (above Baldwin Hills / Crenshaw neighborhoods) failed Dec 14, 1963; built 1951", "sources": ["water.ca.gov Division of Safety of Dams History (built 1951 above Baldwin Hills and Crenshaw neighborhood, breached Dec 14, 1963)", "damfailures.org/case-study/baldwin-hills-dam (built 1951, failed Dec 14, 1963)", "Wikipedia Baldwin Hills Dam disaster (built 1947-1951)"]},
+    {"claim": "Caretaker noticed the problem about 11:15 AM (unusual water sounds / water draining)", "sources": ["water.ca.gov DSOD History (caretaker heard unusual water sounds around 11:15 a.m., per 1964 Board of Inquiry)", "damfailures.org (about 11:15 A.M. caretaker saw water draining)"]},
+    {"claim": "Police evacuated the area below before the breach", "sources": ["water.ca.gov (police asked to evacuate downstream areas)", "damfailures.org (about 1,600 residents out within four hours)", "LAist (nearly 8,000 evacuated); exact count not used because sources differ"]},
+    {"claim": "Breach at 3:38 PM", "sources": ["water.ca.gov (breach complete by 3:38 p.m.)", "damfailures.org (breach 3:38 P.M.)"]},
+    {"claim": "Over 250 million gallons released (sources range 250 to 292 million)", "sources": ["damfailures.org (about 250 million gallons)", "Wikipedia (about 290 million gallons)", "CBS Los Angeles (292 million gallons)", "LAist (290 million gallons)"]},
+    {"claim": "Five people killed", "sources": ["water.ca.gov", "damfailures.org", "Wikipedia", "CBS LA", "LA Almanac", "LAist"]},
+    {"claim": "277 homes destroyed or damaged", "sources": ["LAist (destroying or damaging 277 homes)", "Wikipedia and LA Almanac (277 homes destroyed)", "CBS LA (65 lost and 210 damaged = 275)"]},
+    {"claim": "Broadcast live on TV from KTLA's helicopter", "sources": ["LAist (KTLA carried a live aerial feed)", "LA Almanac (KTLA helicopter broadcast the story live)", "web.mst.edu Dam Safety Legislation in California (failure 'covered live on television')"]},
+    {"claim": "Reservoir sat on a fault", "sources": ["Wikipedia (built directly on an active fault subsidiary to the Newport-Inglewood Fault)", "damfailures.org (designers knew about the Inglewood Fault and assumed its movement would be too small)"]},
+    {"claim": "1965 law change: state dam safety oversight expanded to offstream reservoirs", "sources": ["water.ca.gov DSOD History (1965 Water Code amended to bring off-stream storage reservoirs under DSOD jurisdiction)", "web.mst.edu Dam Safety Legislation in California (1965 legislation in response to Baldwin Hills, expanded oversight to offstream storage)"]},
+    {"claim": "Site is now a park (Kenneth Hahn State Recreation Area)", "sources": ["Wikipedia (former reservoir part of Kenneth Hahn State Recreation Area, dedicated as a community park)", "CBS LA (dam site is now a park)"]},
+    {"claim": "Cut/softened: single cause (oil field injection vs subsidence vs design is disputed; caption says 'still debated'), evacuee count (1,600 vs 8,000), damage cost ($11M-$15M), 'first' live helicopter broadcast (sources say first / one of the first)", "sources": []}
+  ]
+}

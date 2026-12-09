@@ -153,5 +153,18 @@
   "cover": "BURIED BY THE MOUNTAIN / WWI, 1916",
   "crowd": "flee, old (no dresses)",
   "sound": "none / gasps"
+ },
+ {
+  "event": "Baldwin Hills Dam disaster",
+  "event_date": "1963-12-14",
+  "slug": "2026-12-14-baldwin-hills-dam",
+  "post_date": "2026-12-14",
+  "status": "scheduled",
+  "theme": "One tiny mistake (off-theme pick)",
+  "hook_type": "this really happened",
+  "ending": "haunting final fact",
+  "cover": "DAM BURST / LIVE ON TV",
+  "crowd": "flee, modern",
+  "sound": "murmur / gasps"
  }
 ]
