@@ -1,0 +1,218 @@
+{
+  "slug": "2026-12-15-silver-bridge",
+  "event": "Silver Bridge collapse",
+  "event_date": "1967-12-15",
+  "theme": "One tiny mistake",
+  "hook_type": "shocking number",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "POINT PLEASANT, 1967",
+  "pin": {
+    "place": "POINT PLEASANT, WEST VIRGINIA",
+    "date": "DEC 15, 1967"
+  },
+  "date_label": "DECEMBER 15, 1967",
+  "cover": {
+    "text": "ONE *TINY* CRACK",
+    "sub": "46 DEAD",
+    "line": 0,
+    "offset": 1.3,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "grass",
+    "water": "none"
+  },
+  "hero": {
+    "type": "bridge",
+    "span": 80,
+    "side": 34,
+    "deck_y": 12,
+    "tower_h": 30,
+    "width": 8,
+    "color": "#b8bdc2",
+    "cars": 34,
+    "start": "right"
+  },
+  "effects": [
+    {
+      "type": "collapse",
+      "at": 0
+    }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.1,
+  "crowd": {
+    "count": 44,
+    "mode": "watch",
+    "era": "modern"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "A crack a tenth of an inch deep."
+      },
+      {
+        "say": "It dropped a whole bridge into a river.",
+        "cap": "IT DROPPED / A WHOLE *BRIDGE*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How did a crack that small drop the Silver Bridge?",
+        "cap": "HOW DID IT DROP / THE *SILVER BRIDGE*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *SILVER* BRIDGE",
+      "lines": [
+        {
+          "say": "Point Pleasant, West Virginia.",
+          "cap": "POINT PLEASANT, / *WEST VIRGINIA*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "It hung on chains of steel eyebars.",
+        "cap": "HUNG ON CHAINS / OF *STEEL EYEBARS*"
+      },
+      {
+        "say": "One bar hid a crack no inspector saw. Remember that.",
+        "cap": "ONE BAR HID / A *TINY CRACK*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "5 PM",
+        "top": "RUSH HOUR"
+      },
+      "lines": [
+        {
+          "say": "Rush hour. Christmas shoppers. Then that bar snapped.",
+          "cap": "*CHRISTMAS* SHOPPERS. / THEN IT *SNAPPED*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Witnesses said it folded like a deck of cards.",
+        "cap": "FOLDED LIKE / A *DECK OF CARDS*"
+      },
+      {
+        "say": "Over thirty vehicles fell into the Ohio River.",
+        "cap": "*30+ VEHICLES* / INTO THE RIVER"
+      }
+    ],
+    "toll": {
+      "number": 46,
+      "label": "PEOPLE KILLED",
+      "sub": "2 WERE NEVER FOUND",
+      "lines": [
+        {
+          "say": "It's why U.S. bridges now get inspected every two years.",
+          "cap": "NOW INSPECTED / EVERY *2 YEARS*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Silver Bridge collapse, December 15, 1967: at about 5 PM, rush-hour and Christmas-shopping traffic packed the Silver Bridge, a 1928 eyebar-chain suspension bridge over the Ohio River between Point Pleasant, West Virginia, and Ohio, nicknamed for its aluminum paint. A single steel eyebar in one of its chains had a flaw only about a tenth of an inch deep, and when it fractured, the bridge had no backup: witnesses said it folded like a deck of cards. More than 30 vehicles fell into the river, and 46 people were killed, two of whom were never found. The disaster led Congress to call for national bridge inspection standards in 1968, and today bridges on U.S. public roads must be inspected every two years. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #silverbridge #westvirginia"
+  },
+  "fact_check": [
+    {
+      "claim": "Silver Bridge (Point Pleasant Bridge) collapsed Dec 15, 1967, over the Ohio River between Point Pleasant, WV and Ohio (Kanauga / Gallipolis)",
+      "sources": [
+        "Wikipedia Silver Bridge",
+        "FHWA highway history NBIS page",
+        "ASCE historic landmark page",
+        "WVDOT Silver Bridge page"
+      ]
+    },
+    {
+      "claim": "About 5 PM (ASCE: 4:58 p.m.)",
+      "sources": [
+        "ASCE (4:58 p.m.)",
+        "WVDOT (5 p.m.)",
+        "WV Public Broadcasting (about 5 p.m.)"
+      ]
+    },
+    {
+      "claim": "Rush-hour and Christmas/holiday traffic",
+      "sources": [
+        "Wikipedia (heavy rush-hour traffic)",
+        "ASCE (rush hour and holiday season traffic)",
+        "STRUCTURE magazine (Christmas shoppers)",
+        "WV Public (rush hour, packed with cars)"
+      ]
+    },
+    {
+      "claim": "Eyebar-chain suspension bridge, opened 1928, named for aluminum (silver) paint",
+      "sources": [
+        "Wikipedia",
+        "WVDOT",
+        "STRUCTURE magazine (opened May 30, 1928)"
+      ]
+    },
+    {
+      "claim": "Failure of a single eyebar (eyebar 330) from a flaw about 0.1 inch (2.5 mm) deep",
+      "sources": [
+        "Wikipedia (about 0.1 inches / 2.5 mm deep)",
+        "FHWA (instantaneous fracture of a single eye-bar, small defect 0.1 inches deep)",
+        "highways.dot.gov 50th anniversary page (same)",
+        "WVDOT/NTSB (eyebar 330)"
+      ]
+    },
+    {
+      "claim": "Crack not seen by inspectors",
+      "sources": [
+        "WV Public (small unseen defect, unnoticed by bridge inspectors)",
+        "Wikipedia (flaw could not be detected by inspection methods of the time / without disassembly)"
+      ]
+    },
+    {
+      "claim": "Witnesses: folded like a deck of cards",
+      "sources": [
+        "WVDOT (folding like a deck of cards)",
+        "STRUCTURE magazine (witnesses described it folding like a deck of cards)"
+      ]
+    },
+    {
+      "claim": "More than 30 vehicles fell (sources: 31 or 32)",
+      "sources": [
+        "WVDOT (32)",
+        "Wikipedia (32 vehicles lost)",
+        "STRUCTURE (32)",
+        "WV Public (31)"
+      ]
+    },
+    {
+      "claim": "46 killed, 2 never found",
+      "sources": [
+        "Wikipedia",
+        "ASCE",
+        "WVDOT",
+        "FHWA (46)"
+      ]
+    },
+    {
+      "claim": "Led to National Bridge Inspection Standards (1968 Act directed them, enacted 1971); bridges on public roads inspected every 2 years / 24 months",
+      "sources": [
+        "FHWA NBIS history (1968 Act, 1971 regulation)",
+        "highways.dot.gov 50th anniversary (at least once every 2 years; all public-road bridges from 1979)",
+        "Tennessee DOT FAQ (federal law: bridges over 20 ft on public roads every 24 months)",
+        "ASCE"
+      ]
+    },
+    {
+      "claim": "Cut/softened: exact collapse duration (WVDOT 'under twenty seconds' only one source), 'icy water' (one source), Mothman, exact vehicle count (31 vs 32 -> 'over thirty'), the 4:58 vs 5 PM split ('about 5 PM')",
+      "sources": []
+    }
+  ]
+}

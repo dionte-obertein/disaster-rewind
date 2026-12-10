@@ -77,7 +77,7 @@
   "sound": "none / gasps"
  },
  {
-  "event": "Church of the Company fire (Iglesia de la Compañía, Santiago)",
+  "event": "Church of the Company fire (Iglesia de la Compa\u00f1\u00eda, Santiago)",
   "event_date": "1863-12-08",
   "slug": "2026-12-08-church-of-the-company",
   "post_date": "2026-12-08",
@@ -165,6 +165,19 @@
   "ending": "haunting final fact",
   "cover": "DAM BURST / LIVE ON TV",
   "crowd": "flee, modern",
+  "sound": "murmur / gasps"
+ },
+ {
+  "event": "Silver Bridge collapse",
+  "event_date": "1967-12-15",
+  "slug": "2026-12-15-silver-bridge",
+  "post_date": "2026-12-15",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "shocking number",
+  "ending": "could it happen today (modern tie-in)",
+  "cover": "ONE TINY CRACK / 46 DEAD",
+  "crowd": "watch, modern",
   "sound": "murmur / gasps"
  }
 ]
