@@ -1,0 +1,236 @@
+{
+  "slug": "2026-12-16-great-fire-new-york",
+  "event": "Great Fire of New York (1835)",
+  "event_date": "1835-12-16",
+  "theme": "One tiny mistake",
+  "theme_note": "Off-theme: best Dec 16 story for the engine (night fire, frozen river); cause was an accident, not a mistake, so theme not mentioned in caption",
+  "hook_type": "contradiction",
+  "ending": "seamless loop",
+  "hook_label": "NEW YORK, 1835",
+  "pin": {
+    "place": "NEW YORK CITY",
+    "date": "DEC 16, 1835"
+  },
+  "date_label": "DECEMBER 16, 1835",
+  "cover": {
+    "text": "NEW YORK / *BURNED*",
+    "sub": "THE WATER FROZE",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "snow",
+    "water": "back",
+    "ice": true
+  },
+  "hero": {
+    "type": "building",
+    "w": 16,
+    "d": 10,
+    "h": 13,
+    "color": "#7a3b2a",
+    "style": "brick",
+    "sign": "COMSTOCK & ANDREWS"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 5,
+      "origin": "left",
+      "size": 0.85
+    },
+    {
+      "type": "explosion",
+      "at": 4.8,
+      "size": 0.7,
+      "center": [
+        13,
+        6,
+        -3
+      ]
+    }
+  ],
+  "hook_s0": 2.5,
+  "impact_s0": 2.0,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 44,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.35,
+    "look": 0.6,
+    "height": 1.2
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "New York City was on fire."
+      },
+      {
+        "say": "With all the water it needed right there.",
+        "cap": "THE WATER WAS / *RIGHT THERE*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "So why couldn't they put it out?",
+        "cap": "WHY COULDN'T THEY / *PUT IT OUT?*"
+      }
+    ],
+    "setup": {
+      "title": "THE *GREAT FIRE* OF NEW YORK",
+      "lines": [
+        {
+          "say": "The Great Fire of New York. The ending? Stranger.",
+          "cap": "THE ENDING? / *EVEN STRANGER*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "It's believed a burst gas pipe met a coal stove.",
+        "cap": "BURST *GAS PIPE* / + COAL STOVE"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "from": 20,
+        "to": -17,
+        "suffix": "°F",
+        "top": "THAT NIGHT"
+      },
+      "lines": [
+        {
+          "say": "Seventeen below. Even the East River froze.",
+          "cap": "EVEN THE EAST RIVER / *FROZE*"
+        },
+        {
+          "say": "Then water froze inside the fire hoses.",
+          "cap": "WATER FROZE / *IN THE HOSES*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "So they blew up buildings with gunpowder to stop it.",
+        "cap": "THEY BLEW UP / *BUILDINGS*"
+      }
+    ],
+    "toll": {
+      "number": 17,
+      "label": "CITY BLOCKS DESTROYED",
+      "sub": "NEARLY 700 BUILDINGS",
+      "lines": [
+        {
+          "say": "Twenty-three of twenty-six insurers went broke.",
+          "cap": "*23 OF 26* INSURERS / WENT BROKE"
+        },
+        {
+          "say": "All because that night... the water froze.",
+          "cap": "THE NIGHT / *THE WATER FROZE*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Great Fire of New York, December 16, 1835: around 9 PM, on a night as cold as 17 below zero, fire broke out in a warehouse on Merchant Street, a block from Wall Street. It is believed a burst gas pipe was ignited by a coal stove. The East River was frozen over, and even after firefighters cut through the ice, the water froze in their pumps and hoses. The fire spread across about 17 blocks of Lower Manhattan and destroyed nearly 700 buildings, including the Merchants' Exchange, until gunpowder brought from the Brooklyn Navy Yard was used to blow up buildings in its path. Only two people died, but 23 of the city's 26 insurance companies went out of business, and New York rebuilt in stone and brick and pushed ahead with a new aqueduct for fresh water.",
+    "hashtags": "#history #onthisday #disaster #newyorkcity #greatfire"
+  },
+  "fact_check": [
+    {
+      "claim": "Fire began evening of Dec 16, 1835 (about 9 PM) in a warehouse at 25 Merchant Street near Wall Street (Comstock & Andrews)",
+      "sources": [
+        "en.wikipedia.org/wiki/Great_Fire_of_New_York (evening Dec 16, 25 Merchant St, near Wall St)",
+        "firehouse.com 10544725 (about 9 p.m. Dec 16, Comstock & Andrews, 25 Merchant St, one block from Wall St)",
+        "blog.oup.com 2022/02 (around 9 PM, Comstock & Andrews, Merchant Street)",
+        "baruch.cuny.edu nycdata fires-1835 (25 Merchant Street)"
+      ]
+    },
+    {
+      "claim": "Cause: burst gas pipe ignited by a coal stove (softened to 'it's believed')",
+      "sources": [
+        "wikipedia (burst gas pipe ignited by a coal stove)",
+        "firehouse.com (gas from a ruptured pipe contacted a coal furnace)"
+      ]
+    },
+    {
+      "claim": "Temperature as low as -17°F",
+      "sources": [
+        "wikipedia (-17°F)",
+        "baruch.cuny.edu (-17 degrees)"
+      ]
+    },
+    {
+      "claim": "East River frozen; firefighters cut through the ice; water froze in hoses and pumps",
+      "sources": [
+        "wikipedia",
+        "history.com/articles/great-fire-new-york-1835",
+        "baruch.cuny.edu",
+        "blog.oup.com (hoses frozen by 1 AM)",
+        "firehouse.com (hoses 'frozen and useless')"
+      ]
+    },
+    {
+      "claim": "Buildings blown up with gunpowder (brought from the Brooklyn Navy Yard) to create firebreaks and stop the fire",
+      "sources": [
+        "wikipedia (Marines and sailors from Brooklyn Navy Yard with powder)",
+        "blog.oup.com (buildings blown up; powder from Brooklyn Navy Yard)",
+        "firehouse.com (gunpowder from Brooklyn Navy Yard, explosions)",
+        "baruch.cuny.edu (Marines from Brooklyn Navy Yard brought gunpowder)"
+      ]
+    },
+    {
+      "claim": "About 17 blocks destroyed",
+      "sources": [
+        "wikipedia (17 city blocks)",
+        "history.com (17 city blocks)",
+        "baruch.cuny.edu (17-block radius)"
+      ]
+    },
+    {
+      "claim": "Nearly 700 buildings destroyed, including the Merchants' Exchange",
+      "sources": [
+        "history.com (nearly 700)",
+        "firehouse.com (almost 700)",
+        "blog.oup.com (674)",
+        "wikipedia (530 to 700; Merchants' Exchange)"
+      ]
+    },
+    {
+      "claim": "Two deaths",
+      "sources": [
+        "wikipedia",
+        "history.com",
+        "baruch.cuny.edu",
+        "firehouse.com"
+      ]
+    },
+    {
+      "claim": "23 of 26 New York insurance companies went out of business",
+      "sources": [
+        "wikipedia",
+        "history.com"
+      ]
+    },
+    {
+      "claim": "Rebuilt in stone and brick; city pushed ahead with the Croton aqueduct",
+      "sources": [
+        "baruch.cuny.edu (rebuilt in stone and brick; Croton Dam and Aqueduct)",
+        "history.com (city expedited an aqueduct from the Croton River)"
+      ]
+    },
+    {
+      "claim": "Cut: 15-hour duration and glow seen from Philadelphia (single source / citation needed); $20M damage (sources disagree: $20M to $40M); 21 blocks (single source); claim that the fire caused the aqueduct (it was already planned, so only 'pushed ahead')",
+      "sources": []
+    }
+  ]
+}

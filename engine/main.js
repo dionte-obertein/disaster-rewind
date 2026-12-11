@@ -92,6 +92,7 @@ const WH = new Float32Array(256 * 256); { const WAVES = [[1, 2, 1.0, 0.3], [3, -
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { let v = 0; for (const [a, b, amp, ph] of WAVES) v += amp * Math.sin(2 * Math.PI * (a * x + b * y) / 256 + ph); WH[y * 256 + x] = 0.5 + v * 0.12; } }
 const waterNormal = heightToNormal(WH, 256, 256, 6); waterNormal.wrapS = waterNormal.wrapT = THREE.RepeatWrapping; waterNormal.repeat.set(40, 40);
 const waterMat = new THREE.MeshPhysicalMaterial({ color: TIME === 'night' ? 0x162633 : 0x2c4552, roughness: 0.12, metalness: 0.1, clearcoat: 0.8, normalMap: waterNormal, normalScale: new THREE.Vector2(0.6, 0.6), envMapIntensity: 1.4 });
+if (spec.world?.ice) { waterMat.color.set(TIME === 'night' ? 0x8a9aa8 : 0xc9d6df); waterMat.roughness = 0.45; waterMat.clearcoat = 0.3; waterMat.normalScale.set(0.15, 0.15); } // world.ice: frozen river/harbor
 if (WATER_MODE === 'all') {
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 400, 200, 200), waterMat); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true; scene.add(sea);
   scene.userData.sea = sea;
