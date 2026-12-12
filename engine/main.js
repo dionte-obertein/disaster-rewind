@@ -33,7 +33,7 @@ for (const k of ['hook', 'rewind', 'setup', 'detail', 'buildup', 'impact', 'toll
 const EFFECTS = (spec.effects || [{ type: 'fire', at: 0 }]).map(e => ({ at: 0, ...e }));
 const has = t => EFFECTS.find(e => e.type === t);
 const mainFx = EFFECTS[0].type;
-const DEF_HOOK_S0 = { fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5 };
+const DEF_HOOK_S0 = { fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
 const hookS0 = spec.hook_s0 ?? DEF_HOOK_S0[mainFx] ?? -0.6;
 const impactS0 = spec.impact_s0 ?? -0.8, impactSpeed = spec.impact_speed ?? 1;
 
@@ -274,29 +274,40 @@ if (HS.type === 'tank') {
     lid.rotation.set(Math.min(lt, 0.8) * 1.2, 0, Math.min(lt, 0.8) * 0.5); lid.visible = lt < 0.9;
   };
 } else if (HS.type === 'ship') {
-  const L = HS.l || 24, B = HS.b || 4.2, FB = HS.freeboard || 2.6;
+  // HS.sub: true (added 2026-12-17) = 1920s-style submarine: low cigar hull, conning tower + periscope, no funnels/masts.
+  // It rides slightly awash before the first effect (a submerged run) and rises to the surface just before it.
+  const SUB = !!HS.sub;
+  const L = HS.l || 24, B = HS.b || (SUB ? 2.8 : 4.2), FB = HS.freeboard || (SUB ? 1.0 : 2.6);
   const g = new THREE.Group(); scene.add(g);
   const hullGeo = new THREE.BoxGeometry(L, FB + 1.5, B, 24, 2, 2); const hp = hullGeo.attributes.position;
-  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 5 ? 1 - (x - (L / 2 - 5)) / 5 * 0.95 : x < -L / 2 + 2 ? 0.8 : 1; hp.setZ(i, hp.getZ(i) * k); }
+  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 5 ? 1 - (x - (L / 2 - 5)) / 5 * 0.95 : x < -L / 2 + (SUB ? 4 : 2) ? (SUB ? 0.25 + 0.75 * (x + L / 2) / 4 : 0.8) : 1; hp.setZ(i, hp.getZ(i) * k); if (SUB && hp.getY(i) > 0) hp.setY(i, hp.getY(i) * (0.55 + 0.45 * Math.min(1, k * 1.2))); }
   hullGeo.computeVertexNormals();
   const hull = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#30353b'), roughness: 0.5, metalness: 0.3 })); hull.position.y = (FB + 1.5) / 2 - 1.5; hull.castShadow = true; g.add(hull);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(L * 0.92, 0.25, B * 1.01), new THREE.MeshStandardMaterial({ color: 0x8a1d18 })); stripe.position.y = -0.6; g.add(stripe);
   const supTex = facadeTex('plaster', HS.deck_color || '#e8e2d4', '#1d2226', 3); const supMat = new THREE.MeshStandardMaterial({ map: repTex(supTex.map, 2, 0.35), normalMap: repTex(supTex.normal, 2, 0.35), roughness: 0.75 });
   if (TIME === 'night') { supMat.emissiveMap = townTex[0].emi; supMat.emissive = new THREE.Color(0xffd08a); supMat.emissiveIntensity = 0.5; }
-  const decks = HS.decks || 2;
+  const decks = SUB ? 0 : (HS.decks || 2);
+  if (SUB) { // conning tower (sail), periscope, thin deck rail
+    const hMat = hull.material, tw = new THREE.Mesh(new THREE.BoxGeometry(L * 0.13, 2.0, B * 0.42, 4, 1, 1), hMat); tw.position.set(L * 0.06, FB + 0.75, 0); tw.castShadow = true; g.add(tw);
+    const tp = tw.geometry.attributes.position; for (let i = 0; i < tp.count; i++) if (tp.getX(i) > 0) tp.setX(i, tp.getX(i) * (tp.getY(i) > 0 ? 0.6 : 1)); tw.geometry.computeVertexNormals();
+    const per = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.6, 8), steelMat); per.position.set(L * 0.04, FB + 2.6, 0); g.add(per);
+    const deckP = new THREE.Mesh(new THREE.BoxGeometry(L * 0.75, 0.12, B * 0.35), new THREE.MeshStandardMaterial({ color: 0x4a4640, roughness: 0.9 })); deckP.position.set(0, FB - 0.25, 0); g.add(deckP);
+    hull.material.color.set(HS.color || '#2f3337'); stripe.visible = false;
+  }
   for (let d = 0; d < decks; d++) { const sw = L * (0.62 - d * 0.12); const s = new THREE.Mesh(new THREE.BoxGeometry(sw, 1.3, B * 0.8), supMat); s.position.set(-L * 0.04, FB + 0.65 + d * 1.3, 0); s.castShadow = true; g.add(s); }
-  const nf = HS.funnels ?? 2, fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
+  const nf = SUB ? 0 : (HS.funnels ?? 2), fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
   const fTop = [];
   for (let f = 0; f < nf; f++) { const x = -L * 0.22 + f * (L * 0.44 / Math.max(1, nf - 1)) * (nf > 1 ? 1 : 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
-  for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
-  Object.assign(hero, { R: L / 2, Hh: FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
-  for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * decks * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
+  if (!SUB) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
+  Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
+  for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * Math.max(1, decks) * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
   const sinkFx = has('sink');
   hero.update = (s) => {
-    if (!sinkFx) return; const ss = s - sinkFx.at, dur = sinkFx.duration || 9;
+    const surf = SUB ? -0.75 * (1 - smooth(-4, -0.6, s - (EFFECTS[0]?.at || 0))) : 0; // awash on the submerged run, surfacing just before
+    if (!sinkFx) { g.position.y = surf; return; } const ss = s - sinkFx.at, dur = sinkFx.duration || 9;
     const k = smooth(0, dur, ss), k2 = smooth(dur * 0.4, dur, ss);
-    g.rotation.z = -0.32 * k - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = 0.08 * k;
-    g.position.y = -(hero.Hh + 3) * Math.pow(k, 1.6);
+    g.rotation.z = -0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = (SUB ? 0.14 : 0.08) * k;
+    g.position.y = surf - (hero.Hh + 3) * Math.pow(k, 1.6);
   };
 } else if (HS.type === 'bridge') {
   // eyebar-chain suspension bridge over a river (bridge runs along x, river flows along z, river banks at |x| = RIVER)
@@ -579,6 +590,32 @@ if (floodFx) {
 }
 
 
+// ---------- ram (added 2026-12-17): a second ship that rams the hero ship at effect time ----------
+// effect { type: 'ram', at, l, b, funnels, color, funnel_color, angle (deg, travel heading from +x; default -55 = comes from behind the hero, toward the camera's right), speed, hit_x (fraction of hero length) }
+const ramFx = has('ram');
+let rammer = null;
+if (ramFx && HS.type === 'ship') {
+  const L = ramFx.l || 22, B = ramFx.b || 2.6, FB = 2.0, g = new THREE.Group(); scene.add(g);
+  const hMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(ramFx.color || '#5b636b'), roughness: 0.55, metalness: 0.3 });
+  const hg = new THREE.BoxGeometry(L, FB + 1.5, B, 24, 2, 2); const hp = hg.attributes.position;
+  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 6 ? 1 - (x - (L / 2 - 6)) / 6 * 0.97 : 1; hp.setZ(i, hp.getZ(i) * k); }
+  hg.computeVertexNormals(); const hull = new THREE.Mesh(hg, hMat); hull.position.y = (FB + 1.5) / 2 - 1.5; hull.castShadow = true; g.add(hull);
+  const sup = new THREE.Mesh(new THREE.BoxGeometry(L * 0.2, 1.6, B * 0.7), new THREE.MeshStandardMaterial({ color: 0x8c949b, roughness: 0.7 })); sup.position.set(L * 0.22, FB + 0.8, 0); sup.castShadow = true; g.add(sup);
+  const nf = ramFx.funnels ?? 4, fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(ramFx.funnel_color || '#4a5056'), roughness: 0.6 });
+  for (let f = 0; f < nf; f++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 2.6, 16), fMat); c.position.set(L * 0.08 - f * L * 0.1, FB + 1.3, 0); c.castShadow = true; g.add(c); }
+  for (const x of [L * 0.3, -L * 0.3]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6), steelMat); m.position.set(x, FB + 3, 0); g.add(m); }
+  const ang = (ramFx.angle ?? -55) * Math.PI / 180, dir = new THREE.Vector3(Math.cos(ang), 0, -Math.sin(ang)); // travel direction
+  const HB = HS.b || 2.8, hit = new THREE.Vector3((ramFx.hit_x ?? 0.12) * (HS.l || 24), 0, dir.z > 0 ? -HB / 2 : HB / 2);
+  g.rotation.y = Math.atan2(-dir.z, dir.x);
+  const v = ramFx.speed || 5;
+  rammer = { g, L, B, FB, hit, update(s) {
+    const se = s - ramFx.at; // before: steaming in; after: bow pushes ~1.6 in and stops
+    const d = se < 0 ? v * se : 1.6 * (1 - Math.exp(-se * 3));
+    g.position.copy(hit).addScaledVector(dir, d - L / 2 + 0.3); g.position.y = 0.05 * Math.sin(s * 1.3);
+    g.visible = se > -30;
+  } };
+}
+
 // ---------- crowd: stylized faceless clay figures (no faces, no blood, no injuries) ----------
 // spec.crowd = { count, mode: flee | watch | sick | gather, react_at (story s), era: old | modern, where: street | deck | around }
 let IDLE_T = 0; // global clock for idle motion (set every frame)
@@ -586,7 +623,7 @@ const CR = spec.crowd || null;
 const crowd = { update: () => { }, people: [] };
 if (CR && (CR.count ?? 30) > 0) {
   const N0 = Math.min(70, CR.count ?? 30), MODE = CR.mode || 'flee';
-  const N = (CR.where || (HS.type === 'ship' ? 'deck' : 'street')) === 'deck' ? Math.min(N0, 14) : N0;
+  const N = ['deck', 'rammer'].includes(CR.where || (HS.type === 'ship' ? 'deck' : 'street')) ? Math.min(N0, 14) : N0;
   const reactAt = CR.react_at ?? ((EFFECTS[0]?.at || 0) + (EFFECTS[0]?.type === 'fire' ? 1.0 : 0.15));
   const ERA = CR.era || 'old';
   const CLOTH = ERA === 'old' ? ['#2b2b30', '#3d342c', '#4a3f35', '#26303a', '#5a4b3c', '#3b3b3b', '#6b5a48', '#2f3a2f', '#55443a', '#7a6a58']
@@ -597,7 +634,8 @@ if (CR && (CR.count ?? 30) > 0) {
   const gTorso = new THREE.CapsuleGeometry(0.2, 0.5, 4, 10), gHead = new THREE.SphereGeometry(0.14, 14, 12), gLimb = new THREE.CapsuleGeometry(0.07, 0.62, 3, 8);
   gLimb.translate(0, -0.38, 0); const gArm = new THREE.CapsuleGeometry(0.055, 0.5, 3, 8); gArm.translate(0, -0.3, 0);
   const gHat = new THREE.CylinderGeometry(0.13, 0.15, 0.12, 12), gBrim = new THREE.CylinderGeometry(0.24, 0.24, 0.02, 16), gSkirt = new THREE.ConeGeometry(0.32, 0.7, 12, 1, true);
-  const onDeck = (CR.where || (HS.type === 'ship' ? 'deck' : 'street')) === 'deck' && hero.group;
+  const onRam = CR.where === 'rammer' && !!rammer; // figures on the ramming ship's deck (e.g. its crew watching)
+  const onDeck = !onRam && (CR.where || (HS.type === 'ship' ? 'deck' : 'street')) === 'deck' && hero.group;
   const front = (hero.d || hero.R * 2) / 2;
   const cx0 = hero.center.x || 0, cz0 = hero.center.z || 0;
   for (let i = 0; i < N; i++) {
@@ -612,7 +650,8 @@ if (CR && (CR.count ?? 30) > 0) {
     const arms = [-1, 1].map(sd => { const a = new THREE.Mesh(gArm, cloth); a.position.set(sd * 0.27, 0.66, 0); hip.add(a); return a; });
     g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     let x, z, y = 0;
-    if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
+    if (onRam) { x = lerp(-0.4, 0.15, rnd()) * rammer.L; z = (rnd() - 0.5) * rammer.B * 0.55; y = rammer.FB; rammer.g.add(g); }
+    else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
       if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
       else if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + rnd() * 14; }
@@ -625,7 +664,7 @@ if (CR && (CR.count ?? 30) > 0) {
     let emerge = 0; if (escaper) { x = (rnd() - 0.5) * (hero.w || hero.R * 2) * 0.55; z = front + 0.4; emerge = reactAt + 0.2 + rnd() * 9; }
     const side = escaper ? (rnd() < 0.5 ? -1 : 1) : (Math.sign(x - cx0) || (rnd() < 0.5 ? -1 : 1));
     const fx = side * (escaper ? 0.55 + rnd() * 0.4 : 0.9), fz = escaper ? 0.8 + rnd() * 0.3 : 0.25 + rnd() * 0.35; const fl = Math.hypot(fx, fz);
-    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
+    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: !onRam && rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
       speed: Math.max(3.6 + rnd() * 1.6, (flood?.speed || 0) * 1.35), fdir: [fx / fl, fz / fl], armsUp: rnd() < 0.4, cough: 3 + rnd() * 4, dress, escaper, emerge });
   }
   const pose = (p, run, k, lean, armsUp) => {
@@ -651,7 +690,7 @@ if (CR && (CR.count ?? 30) > 0) {
           pose(p, T * 5.5, 0.55, 0.02, 0);
         } else { pose(p, 0, 0, 0.02 * Math.sin(T * 0.8), 0); p.arms[0].rotation.z = -0.08 + 0.03 * Math.sin(T); face = Math.atan2(-p.x, -p.z) + Math.sin(p.ph) * 1.2; }
       } else if (MODE === 'watch') {
-        const k = smooth(0, 0.5, r); face = Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
+        const k = smooth(0, 0.5, r); face = onRam ? Math.PI / 2 : Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
         pose(p, r * 9, 0.4 * (1 - smooth(0.5, 0.9, r)), -0.1 * k, 0); p.arms.forEach((a, j) => a.rotation.set(-2.5 * k, 0, (j ? 0.6 : -0.6) * k));
       } else { // flee (gather = flee too once it happens)
         const acc = Math.min(r, 0.5), dist = p.speed * (r - 0.25) + p.speed * 0.25 * (acc / 0.5) ** 2 * (r < 0.5 ? 1 : 0);
@@ -660,9 +699,10 @@ if (CR && (CR.count ?? 30) > 0) {
         else { x = p.x + p.fdir[0] * d; z = p.z + p.fdir[1] * d; face = Math.atan2(p.fdir[0], p.fdir[1]); }
         const k = smooth(0, 0.35, r); pose(p, r * 13 + p.ph, k, 0.25 * k, p.armsUp ? k * (r < 2.5 ? 1 : 0.4) : 0);
       }
+      if (onRam && MODE === 'watch' && r > 0) { const k = smooth(0, 0.5, r); x = p.x + k * 0.6; z = p.z; }
       p.g.position.set(x, p.y, z); p.g.rotation.y = face;
-      let hide = !onDeck && Math.hypot(x, z) > 95;
-      if (flood && !onDeck) { const fh = flood.h(x, z, s - floodFx.at); if (fh > 0.9) hide = true; }
+      let hide = !onDeck && !onRam && Math.hypot(x, z) > 95;
+      if (flood && !onDeck && !onRam) { const fh = flood.h(x, z, s - floodFx.at); if (fh > 0.9) hide = true; }
       p.g.visible = !hide;
     }
   };
@@ -760,7 +800,7 @@ function setWorld(s) {
         }
       }
     } else if (fx.type === 'sink' && hero.funnels) {
-      for (let i = 0; i < 400; i++) {
+      if (hero.funnels.length) for (let i = 0; i < 400; i++) {
         const f = hero.funnels[i % hero.funnels.length]; _v.copy(f); hero.group.localToWorld(_v); const L = 4, age = (((s + HR(i, 61) * 10 * L) % L) + L) % L, u = age / L;
         const g = 0.12;
         SMOKE.add(_v.x - u * 5, _v.y + u * 6, _v.z, 1.2 + u * 4, g, g, g, 0.45 * (1 - u) * smooth(0, 0.1, u) * (1 - smooth(fx.at, fx.at + 4, s) * 0.8));
@@ -768,6 +808,16 @@ function setWorld(s) {
       if (se > 0) for (let i = 0; i < 500; i++) {
         const L = 1.6, age = (((se + HR(i, 62) * 10 * L) % L) + L) % L, u = age / L, x = (HR(i, 63) - 0.3) * hero.R * 1.6;
         SMOKE.add(x, 0.3 + u * 1.5 * HR(i, 64), (HR(i, 65) - 0.5) * 6, 1 + u * 2.5, 0.8, 0.85, 0.88, 0.35 * (1 - u) * (1 - smooth(fx.duration || 9, (fx.duration || 9) + 2, se)));
+      }
+    } else if (fx.type === 'ram' && rammer) {
+      if (se >= 0) {
+        shake = Math.max(shake, 0.3 * Math.exp(-se * 1.5)); flash = Math.max(flash, 0.25 * Math.exp(-se * 12));
+        _v.copy(rammer.hit); hero.group.localToWorld(_v); const hx = _v.x, hz = _v.z;
+        for (let i = 0; i < 260; i++) { // white water thrown up at the point of impact
+          const born = HR(i, 91) * 0.5, age = se - born; if (age < 0 || age > 2.4) continue; const u = age / 2.4;
+          const th = HR(i, 92) * 6.283, vh = 2 + HR(i, 93) * 5, vy = 4 + HR(i, 94) * 7, y = Math.max(0.2, vy * age - 4.9 * age * age);
+          SMOKE.add(hx + Math.cos(th) * vh * age, y, hz + Math.sin(th) * vh * age, 0.5 + u * 1.6, 0.9, 0.93, 0.95, 0.45 * (1 - u));
+        }
       }
     } else if (fx.type === 'flood' && flood) {
       if (se > 0) {
@@ -781,7 +831,7 @@ function setWorld(s) {
       }
     }
   }
-  hero.update(s, F); crowd.update(s);
+  hero.update(s, F); if (rammer) rammer.update(s); crowd.update(s);
   if (flood) flood.update(s - floodFx.at);
   waterNormal.offset.set(s * 0.004, s * 0.006);
   // sea bob
@@ -884,7 +934,7 @@ function drawLines(name, t, y0, size = 96, gap = 150, opt = {}) {
 
 // ---------- audio cues ----------
 const cues = []; const cue = (name, t, type, extra = {}) => cues.push({ t: +(SD[name].start + t).toFixed(3), type, ...extra });
-const FX_CUE = { fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], sink: ['roar', 'creak'] };
+const FX_CUE = { fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
 function fxCues(name, s0, dur) {
   for (const fx of EFFECTS) {
     const tAt = fx.at - s0; const types = FX_CUE[fx.type] || [];
@@ -941,7 +991,7 @@ if (hero.bridge) { // bridge: cameras from the near (-x) bank, the collapse star
   });
 }
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
-const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
+const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
 function drawCover(t) {
   if (!COV || t < COV.t || t > COV.end) return;
@@ -1023,7 +1073,7 @@ function frame(si, t, fno) {
   } else if (sc === 'toll') {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, ACCENT_BG[0]); g.addColorStop(1, ACCENT_BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // drifting ash / bubbles
-    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (mainFx === 'flood' || mainFx === 'sink' ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (['flood', 'sink', 'ram'].includes(mainFx) ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
     const ctaT = D - CTA;
     if (t < ctaT) {
       const T = SC.toll; const n = Math.round((T.number || 0) * easeOut(clamp((t - 0.2) / 1.0)));

@@ -192,5 +192,18 @@
   "cover": "NEW YORK BURNED / THE WATER FROZE",
   "crowd": "flee, old",
   "sound": "murmur / gasps"
+ },
+ {
+  "event": "USS S-4 submarine disaster",
+  "event_date": "1927-12-17",
+  "slug": "2026-12-17-uss-s4",
+  "post_date": "2026-12-17",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "open loop",
+  "ending": "binary comment question",
+  "cover": "6 ALIVE / ON THE SEAFLOOR",
+  "crowd": "watch, old (destroyer crew on deck, no dresses)",
+  "sound": "none / gasps"
  }
 ]

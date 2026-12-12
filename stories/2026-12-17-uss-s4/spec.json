@@ -1,0 +1,244 @@
+{
+  "slug": "2026-12-17-uss-s4",
+  "event": "USS S-4 submarine disaster",
+  "event_date": "1927-12-17",
+  "theme": "One tiny mistake",
+  "hook_type": "open loop",
+  "ending": "binary comment question",
+  "hook_label": "CAPE COD, 1927",
+  "pin": {
+    "place": "PROVINCETOWN, MASS.",
+    "date": "DEC 17, 1927"
+  },
+  "date_label": "DECEMBER 17, 1927",
+  "cover": {
+    "text": "*6* ALIVE / ON THE SEAFLOOR",
+    "sub": "USS S-4, 1927",
+    "line": 0,
+    "offset": 0.45,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "sand",
+    "water": "all"
+  },
+  "hero": {
+    "type": "ship",
+    "sub": true,
+    "l": 24,
+    "b": 2.8,
+    "color": "#4d555c"
+  },
+  "effects": [
+    {
+      "type": "ram",
+      "at": 0,
+      "l": 22,
+      "funnels": 4,
+      "color": "#5b636b",
+      "angle": -55,
+      "speed": 5
+    },
+    {
+      "type": "sink",
+      "at": 0.5,
+      "duration": 5
+    }
+  ],
+  "hook_s0": -1.0,
+  "impact_s0": -1.2,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 10,
+    "mode": "watch",
+    "era": "old",
+    "dress": false,
+    "where": "rammer"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Six men survived this crash, deep underwater."
+      },
+      {
+        "say": "For nearly three days, they tapped for help.",
+        "cap": "TAPPING FOR HELP / FOR NEARLY *3 DAYS*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How did the Coast Guard sink a sub, and who got blamed?",
+        "cap": "HOW DID THE *COAST GUARD* / SINK A SUB?"
+      }
+    ],
+    "setup": {
+      "title": "THE *S-4* SUBMARINE",
+      "lines": [
+        {
+          "say": "The S-4, off Cape Cod, nineteen twenty-seven.",
+          "cap": "NAVY SUB *S-4* / OFF CAPE COD"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "It surfaced in the path of a destroyer hunting rum runners.",
+        "cap": "A DESTROYER HUNTING / *RUM RUNNERS*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "3:37 PM",
+        "top": "SATURDAY AFTERNOON"
+      },
+      "lines": [
+        {
+          "say": "Three thirty-seven. Seen too late.",
+          "cap": "SEEN *TOO LATE*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Rammed. Forty men went down.",
+        "cap": "*RAMMED* / 40 MEN GO DOWN"
+      }
+    ],
+    "toll": {
+      "number": 40,
+      "label": "MEN KILLED",
+      "sub": "EVERY MAN ABOARD",
+      "lines": [
+        {
+          "say": "A storm stopped the rescue. They asked: is there any hope?",
+          "cap": "A *STORM* HIT / \"IS THERE ANY HOPE?\""
+        },
+        {
+          "say": "The Navy blamed only the sub's dead captain.",
+          "cap": "BLAMED: THE SUB'S / *DEAD CAPTAIN*"
+        },
+        {
+          "say": "Fair, or not?",
+          "cap": "*FAIR* OR NOT?"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The S-4 submarine disaster, December 17, 1927: off Provincetown, Massachusetts, the Navy submarine S-4 was surfacing after a trial run when the Coast Guard destroyer Paulding, out hunting rum runners during Prohibition, rammed it at about 3:37 in the afternoon. The sub sank with 40 men aboard, but divers soon heard tapping on the hull: six men were still alive in the forward torpedo room. A storm stopped the rescue, and in one of their last messages the trapped men asked, \"Is there any hope?\" None of the 40 survived, and while a court of inquiry blamed both captains, the Navy in the end blamed only the S-4's commander, who died with his crew. Was that fair? Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #submarine #capecod"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 17, 1927, off Provincetown (Cape Cod), Massachusetts; Coast Guard destroyer Paulding rammed and sank Navy submarine S-4",
+      "sources": [
+        "history.navy.mil DANFS S-4 (17 Dec 1927, off Provincetown, rammed and sunk by Coast Guard Paulding)",
+        "wikiwand USS_S-4 (Wikipedia mirror)",
+        "ussnautilus.org the-loss-of-uss-s-4",
+        "massmoments.org coast-guard-cutter-collides-with-navy-submarine"
+      ]
+    },
+    {
+      "claim": "S-4 was surfacing after a submerged trial run (measured mile)",
+      "sources": [
+        "history.navy.mil DANFS (surfacing after a submerged run over the measured mile)",
+        "ussnautilus.org (testing speed between buoys, began to surface)",
+        "massmoments (on a deep-water trial course)"
+      ]
+    },
+    {
+      "claim": "Paulding was hunting rum runners (Prohibition rum patrol)",
+      "sources": [
+        "wikiwand USS_S-4 (Paulding on 'Rum Patrol')",
+        "ussnautilus.org (hunting rumrunners bound for Boston)",
+        "massmoments (used to police rum-running)",
+        "sethrolbein.substack (chasing rumrunners)"
+      ]
+    },
+    {
+      "claim": "Collision at 3:37 PM, Saturday afternoon",
+      "sources": [
+        "ussnautilus.org (3:37 PM)",
+        "sethrolbein.substack (3:37 on a Saturday afternoon)",
+        "massmoments (late afternoon, Saturday before Christmas)"
+      ]
+    },
+    {
+      "claim": "Paulding saw the sub too late (periscope spotted, hard astern too late)",
+      "sources": [
+        "ussnautilus.org (order came too late)",
+        "sethrolbein.substack (human error collision)"
+      ]
+    },
+    {
+      "claim": "About 100 feet down (sources give 90 to 110 ft)",
+      "sources": [
+        "wikiwand USS_S-4 (90 to 100 ft)",
+        "massmoments (about 100 to 102 ft)",
+        "ussnautilus.org (about 110 ft)"
+      ]
+    },
+    {
+      "claim": "40 men aboard, all 40 died",
+      "sources": [
+        "wikiwand USS_S-4 (all 40 lost)",
+        "ussnautilus.org (40 men aboard)",
+        "massmoments 1982 article (40 men)",
+        "gizmodo McCann chamber article (all forty crew died)"
+      ]
+    },
+    {
+      "claim": "Six men survived the sinking, trapped in the forward torpedo room, and tapped on the hull to divers",
+      "sources": [
+        "history.navy.mil DANFS (six men in forward torpedo room exchanged signals by tapping)",
+        "wikiwand USS_S-4",
+        "ussnautilus.org",
+        "sethrolbein.substack"
+      ]
+    },
+    {
+      "claim": "Tapping/messages continued for nearly three days (last message about 6 AM Tuesday, ~62-63 hours after the collision)",
+      "sources": [
+        "ussnautilus.org (6:20 AM Tuesday, about 63 hours in)",
+        "massmoments (around 6 AM Tuesday, about 62 hours after)"
+      ]
+    },
+    {
+      "claim": "A storm stopped the rescue",
+      "sources": [
+        "history.navy.mil DANFS (stopped by severe weather)",
+        "wikiwand USS_S-4 (severe weather thwarted the rescue)",
+        "massmoments (nor'easter, gale-force winds)"
+      ]
+    },
+    {
+      "claim": "Trapped men asked 'Is there any hope?'",
+      "sources": [
+        "wikiwand USS_S-4 ('Is there any hope?' Morse message)",
+        "ussnautilus.org (Fitch asked 'Is there any hope?')"
+      ]
+    },
+    {
+      "claim": "Court of inquiry blamed both captains; the Secretary of the Navy ultimately blamed only the dead S-4 commander",
+      "sources": [
+        "time.com archive 'Army & Navy: Again, S-4' (court found both commanding officers jointly responsible)",
+        "massmoments (Secretary of the Navy overturned it, clearing Paulding's captain, blaming the dead S-4 captain)",
+        "sethrolbein.substack (only one man was blamed, the only man who could not defend himself)"
+      ]
+    },
+    {
+      "claim": "Cut / softened: exact time of death of the six (sources conflict); 'sank in minutes' (one source); Squalus/McCann chamber legacy (left out for length); depth given as 'about a hundred feet'",
+      "sources": []
+    }
+  ],
+  "hook_cam": {
+    "dist": 0.9,
+    "look": 2.8,
+    "height": 1.6
+  }
+}
