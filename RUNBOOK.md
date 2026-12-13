@@ -76,7 +76,7 @@ Narration: `pipeline/voice.py` (run by make_video.py and the preview step) uses 
 
 ## 6. Send to Buffer
 - Organization: Dionte's Buffer. Channel: the @disaster.rewind Instagram channel (look up its ID with list_channels; never guess).
-- `create_post` with: video asset = the raw link (thumbnailOffset = the cover moment in ms: make_video.py prints `COVER_MS`; 1600 only for old specs without `cover`), `metadata.instagram = {type: "reel", shouldShareToFeed: true}`, `schedulingType: "automatic"`, text = caption + blank line + hashtags (max 5 hashtags, count them before posting).
+- `create_post` with: video asset = the raw link (thumbnailOffset = the cover moment in ms: make_video.py prints `COVER_MS`; 1600 only for old specs without `cover`), `metadata.instagram = {type: "reel", shouldShareToFeed: true}` (asset shape that works: `{"video": {"url": "<raw link>", "metadata": {"thumbnailOffset": COVER_MS}}}`; Buffer's upload_asset was refused for missing permissions on 2026-12-13), `schedulingType: "automatic"`, text = caption + blank line + hashtags (max 5 hashtags, count them before posting).
 - MODE: see `config.json` → `"review_mode": true` means `saveToDraft: true` (Dionte approves in Buffer). `false` means `mode: "customScheduled"` with `dueAt` = TARGET DATE at 12:00 PM America/Chicago. Before scheduling, use list_posts to check that no post is already scheduled for that date; if one is, do not create a duplicate (stop and report). If the target date is today and noon has already passed, use 7:00 PM today.
 
 ## 7. Report
