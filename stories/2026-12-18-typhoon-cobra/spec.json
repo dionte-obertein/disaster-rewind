@@ -1,0 +1,239 @@
+{
+ "slug": "2026-12-18-typhoon-cobra",
+ "event": "Typhoon Cobra (Halsey's Typhoon)",
+ "event_date": "1944-12-18",
+ "theme": "One tiny mistake",
+ "hook_type": "contradiction",
+ "ending": "haunting final fact",
+ "hook_label": "PHILIPPINE SEA, 1944",
+ "pin": {
+  "place": "PHILIPPINE SEA",
+  "date": "DEC 18, 1944"
+ },
+ "date_label": "DECEMBER 18, 1944",
+ "cover": {
+  "text": "NO ENEMY. / *790* DEAD",
+  "sub": "TYPHOON COBRA, 1944",
+  "line": 0,
+  "offset": 0.5,
+  "hold": 0.6
+ },
+ "world": {
+  "time": "storm",
+  "ground": "sand",
+  "water": "all",
+  "sea": "rough",
+  "rain": true,
+  "open_sea": true
+ },
+ "hero": {
+  "type": "ship",
+  "l": 24,
+  "b": 3.0,
+  "decks": 1,
+  "funnels": 2,
+  "color": "#5a6268",
+  "deck_color": "#7d858b",
+  "funnel_color": "#50575d",
+  "heading": 72
+ },
+ "effects": [
+  {
+   "type": "sink",
+   "at": 0,
+   "duration": 8,
+   "capsize": true
+  },
+  {
+   "type": "escort",
+   "x": 4.0,
+   "z": 10.5,
+   "l": 20,
+   "funnels": 2,
+   "color": "#5b636b",
+   "heading": 72
+  }
+ ],
+ "hook_s0": -0.4,
+ "impact_s0": -1.2,
+ "impact_speed": 1.0,
+ "crowd": {
+  "count": 10,
+  "mode": "watch",
+  "era": "old",
+  "dress": false,
+  "where": "rammer",
+  "hats": false
+ },
+ "sound": {
+  "calm": "none",
+  "panic": "gasps"
+ },
+ "scenes": {
+  "hook": [
+   {
+    "say": "No enemy fired. Seven hundred ninety dead."
+   },
+   {
+    "say": "Typhoon Cobra sank three destroyers.",
+    "cap": "*TYPHOON COBRA* / 3 DESTROYERS SUNK"
+   }
+  ],
+  "rewind": [
+   {
+    "say": "How does a storm beat the Navy? It had help.",
+    "cap": "HOW DOES A STORM / BEAT THE *NAVY*?"
+   }
+  ],
+  "setup": {
+   "title": "TYPHOON *COBRA*",
+   "lines": [
+    {
+     "say": "The Philippine Sea, nineteen forty-four.",
+     "cap": "THE *PHILIPPINE SEA* / WORLD WAR II"
+    }
+   ]
+  },
+  "detail": [
+   {
+    "say": "The fleet was refueling. Many destroyers were nearly empty.",
+    "cap": "FUEL TANKS / NEARLY *EMPTY*"
+   },
+   {
+    "say": "And the forecast put the storm in the wrong place.",
+    "cap": "THE FORECAST WAS / *WRONG*"
+   }
+  ],
+  "buildup": {
+   "big": {
+    "from": 0,
+    "to": 100,
+    "suffix": "+ KNOTS"
+   },
+   "lines": [
+    {
+     "say": "Winds topped a hundred knots.",
+     "cap": "WINDS OVER / *100 KNOTS*"
+    }
+   ]
+  },
+  "impact": [
+   {
+    "say": "Hull, Spence, Monaghan. All three rolled over.",
+    "cap": "*3 DESTROYERS* / CAPSIZED"
+   }
+  ],
+  "toll": {
+   "number": 790,
+   "label": "SAILORS KILLED",
+   "sub": "146 PLANES LOST",
+   "lines": [
+    {
+     "say": "A Navy court blamed Admiral Halsey's errors in judgment.",
+     "cap": "COURT: HALSEY'S / \"ERRORS IN *JUDGMENT*\""
+    },
+    {
+     "say": "From the Monaghan, only six men survived.",
+     "cap": "MONAGHAN: / ONLY *6* SURVIVED"
+    }
+   ]
+  }
+ },
+ "post": {
+  "caption": "Typhoon Cobra, December 18, 1944: in the Philippine Sea, about 300 miles east of the Philippines, Admiral William Halsey's Third Fleet was trying to refuel when it sailed into a compact typhoon that forecasters had placed in the wrong spot. Many destroyers were nearly out of fuel, which left them light and unstable, and in winds over 100 knots the destroyers Hull, Spence and Monaghan capsized and sank. 790 sailors were killed and 146 planes were wrecked or lost overboard; only six men from the Monaghan survived. A Navy court of inquiry blamed Halsey's \"errors in judgment\" made under the stress of war, and the storm showed the military how much typhoon forecasting mattered: today the Joint Typhoon Warning Center, set up in 1959, tracks Pacific storms. Theme week: One tiny mistake.",
+  "hashtags": "#history #onthisday #disaster #typhooncobra #ww2"
+ },
+ "fact_check": [
+  {
+   "claim": "Dec 18, 1944: destroyers Hull, Spence and Monaghan capsized/sank in Typhoon Cobra (Halsey's Third Fleet)",
+   "sources": [
+    "history.navy.mil H-Gram 039-2 (Spence, Hull, Monaghan sank 18 Dec 1944)",
+    "nationalww2museum.org Typhoon Cobra: Halsey Versus Mother Nature (lost Dec 18; Spence 1110, Monaghan ~1130)",
+    "en.wikipedia.org Typhoon_Cobra",
+    "aoml.noaa.gov 70th anniversary blog (three destroyers capsized and sank)"
+   ]
+  },
+  {
+   "claim": "Philippine Sea, about 300 miles east of the Philippines",
+   "sources": [
+    "aoml.noaa.gov (about 300 miles east of the Philippines)",
+    "en.wikipedia.org (about 480 km east of Luzon, Philippine Sea)"
+   ]
+  },
+  {
+   "claim": "790 killed; no enemy action (natural disaster)",
+   "sources": [
+    "history.navy.mil H-Gram (790 killed; worst natural disaster in US Navy history)",
+    "nationalww2museum.org (790 sailors)",
+    "en.wikipedia.org (790)",
+    "aoml.noaa.gov (790 men)"
+   ]
+  },
+  {
+   "claim": "Fleet was refueling when the storm hit; many destroyers nearly out of fuel (light, less stable)",
+   "sources": [
+    "history.navy.mil H-Gram (refueling; Spence, Hickox, Maddox low on fuel)",
+    "en.wikipedia.org (refueling aborted; tanks 10-15%, lacked stabilizing weight)",
+    "nationalww2museum.org (empty tanks, light and hard to handle)",
+    "aoml.noaa.gov (refueling)"
+   ]
+  },
+  {
+   "claim": "Forecast placed the storm in the wrong place",
+   "sources": [
+    "aoml.noaa.gov (Fleet Weather Center at Pearl placed it too far east)",
+    "history.navy.mil H-Gram (forecasters misdiagnosed the situation)",
+    "en.wikipedia.org (information Halsey received was incorrect)"
+   ]
+  },
+  {
+   "claim": "Winds over 100 knots",
+   "sources": [
+    "history.navy.mil H-Gram (100 knots by 1100, gust ~110)",
+    "aoml.noaa.gov (exceeded 100 knots)",
+    "nationalww2museum.org (Hull experienced 100 knots, gust 110)"
+   ]
+  },
+  {
+   "claim": "146 planes wrecked, blown/washed overboard or jettisoned",
+   "sources": [
+    "history.navy.mil H-Gram (146)",
+    "nationalww2museum.org (146)",
+    "en.wikipedia.org (146)"
+   ]
+  },
+  {
+   "claim": "Only six men from Monaghan survived",
+   "sources": [
+    "history.navy.mil H-Gram (6)",
+    "nationalww2museum.org (six survivors)",
+    "en.wikipedia.org (6 survived)"
+   ]
+  },
+  {
+   "claim": "Court of inquiry blamed Halsey's 'errors in judgment' under the stress of war operations",
+   "sources": [
+    "history.navy.mil H-Gram (responsibility on Halsey, 'errors in judgment committed under stress of war operations')",
+    "nationalww2museum.org (same quote)",
+    "en.wikipedia.org ('error of judgement')",
+    "aoml.noaa.gov (found Halsey had erred)"
+   ]
+  },
+  {
+   "claim": "Caption: military realized importance of typhoon forecasting after Cobra; JTWC established 1959",
+   "sources": [
+    "navy.mil JTWC 60th anniversary release",
+    "en.wikipedia.org Typhoon_Cobra (led to weather infrastructure that became JTWC)"
+   ]
+  },
+  {
+   "claim": "Cut / softened: storm wind-speed estimates (140 kt recon, 160 mph) left out; Nimitz quote (one source) left out; Hull 70-degree roll (one source) left out; per-ship death tolls vary slightly between sources, so only Monaghan's 6 survivors used; capsizing shown generically, crew shown only on a nearby ship",
+   "sources": []
+  }
+ ],
+ "hook_cam": {
+  "dist": 1.0,
+  "look": 1.7,
+  "height": 2.2
+ }
+}

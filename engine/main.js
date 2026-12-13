@@ -92,12 +92,18 @@ const WH = new Float32Array(256 * 256); { const WAVES = [[1, 2, 1.0, 0.3], [3, -
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { let v = 0; for (const [a, b, amp, ph] of WAVES) v += amp * Math.sin(2 * Math.PI * (a * x + b * y) / 256 + ph); WH[y * 256 + x] = 0.5 + v * 0.12; } }
 const waterNormal = heightToNormal(WH, 256, 256, 6); waterNormal.wrapS = waterNormal.wrapT = THREE.RepeatWrapping; waterNormal.repeat.set(40, 40);
 const waterMat = new THREE.MeshPhysicalMaterial({ color: TIME === 'night' ? 0x162633 : 0x2c4552, roughness: 0.12, metalness: 0.1, clearcoat: 0.8, normalMap: waterNormal, normalScale: new THREE.Vector2(0.6, 0.6), envMapIntensity: 1.4 });
+// world.sea: 'rough' (added 2026-12-18): typhoon/gale seas, big rolling swells (seaH), grey foamy water; ships ride and roll on them
+const ROUGH = spec.world?.sea === 'rough';
+const seaH = (x, z, s) => ROUGH ? 1.05 * Math.sin(x * 0.11 + z * 0.05 + s * 1.15) + 0.55 * Math.sin(-x * 0.07 + z * 0.13 + s * 1.6 + 1.3) + 0.18 * Math.sin(x * 0.4 + z * 0.33 + s * 2.6) : 0.12 * Math.sin(x * 0.3 + s * 1.3) + 0.08 * Math.sin(-z * 0.45 + s * 1.9);
+if (ROUGH) { waterMat.color.set(0x34444c); waterMat.roughness = 0.3; waterMat.normalScale.set(1.4, 1.4); }
 if (spec.world?.ice) { waterMat.color.set(TIME === 'night' ? 0x8a9aa8 : 0xc9d6df); waterMat.roughness = 0.45; waterMat.clearcoat = 0.3; waterMat.normalScale.set(0.15, 0.15); } // world.ice: frozen river/harbor
 if (WATER_MODE === 'all') {
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 400, 200, 200), waterMat); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true; scene.add(sea);
   scene.userData.sea = sea;
-  const shore = new THREE.Mesh(new THREE.PlaneGeometry(260, 40), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
-  shore.rotation.x = -Math.PI / 2; shore.position.set(0, 0.05, -78); scene.add(shore);
+  if (!spec.world?.open_sea) { // world.open_sea: true (added 2026-12-18) = no shore or harbor town, open ocean to the horizon
+    const shore = new THREE.Mesh(new THREE.PlaneGeometry(260, 40), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
+    shore.rotation.x = -Math.PI / 2; shore.position.set(0, 0.05, -78); scene.add(shore);
+  }
 } else {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ map: groundTex, normalMap: groundNormal, roughness: WET ? 0.45 : 0.92, envMapIntensity: WET ? 1.6 : 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -299,15 +305,22 @@ if (HS.type === 'tank') {
   const fTop = [];
   for (let f = 0; f < nf; f++) { const x = -L * 0.22 + f * (L * 0.44 / Math.max(1, nf - 1)) * (nf > 1 ? 1 : 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
   if (!SUB) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
+  if (HS.heading) { g.rotation.order = 'YXZ'; g.rotation.y = HS.heading * Math.PI / 180; } // hero.heading (deg, added 2026-12-18): turn the ship toward the camera so a roll/capsize reads
   Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
   for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * Math.max(1, decks) * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
   const sinkFx = has('sink');
   hero.update = (s) => {
     const surf = SUB ? -0.75 * (1 - smooth(-4, -0.6, s - (EFFECTS[0]?.at || 0))) : 0; // awash on the submerged run, surfacing just before
-    if (!sinkFx) { g.position.y = surf; return; } const ss = s - sinkFx.at, dur = sinkFx.duration || 9;
+    const swell = ROUGH ? seaH(0, 0, s) * 0.8 : 0, roll = ROUGH ? 0.2 * Math.sin(s * 1.05) + 0.07 * Math.sin(s * 2.3 + 1) : 0, pitch = ROUGH ? 0.06 * Math.sin(s * 0.9 + 0.7) : 0;
+    if (!sinkFx) { g.position.y = surf + swell; g.rotation.x = roll; g.rotation.z = pitch; return; } const ss = s - sinkFx.at, dur = sinkFx.duration || 9;
     const k = smooth(0, dur, ss), k2 = smooth(dur * 0.4, dur, ss);
-    g.rotation.z = -0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = (SUB ? 0.14 : 0.08) * k;
-    g.position.y = surf - (hero.Hh + 3) * Math.pow(k, 1.6);
+    if (sinkFx.capsize) { // sink.capsize (added 2026-12-18): heels over onto its side (away from camera), rolls past 90 degrees, then goes down
+      const kr = smooth(-0.6, dur * 0.35, ss), kd = smooth(dur * 0.3, dur, ss);
+      g.rotation.x = roll * (1 - kr) - 1.95 * kr; g.rotation.z = pitch * (1 - kr) - 0.12 * kd;
+      g.position.y = surf + swell * (1 - kd) - 0.4 * kr - (hero.Hh + 4) * Math.pow(kd, 1.5); return;
+    }
+    g.rotation.z = pitch - 0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = roll * (1 - k) + (SUB ? 0.14 : 0.08) * k;
+    g.position.y = surf + swell * (1 - k) - (hero.Hh + 3) * Math.pow(k, 1.6);
   };
 } else if (HS.type === 'bridge') {
   // eyebar-chain suspension bridge over a river (bridge runs along x, river flows along z, river banks at |x| = RIVER)
@@ -498,7 +511,7 @@ if (SETTING === 'mountain') {
     addBuilding(x, z, 3 + rnd() * 5, 3 + rnd() * 5, 3 + rnd() * 6);
   }
 } else if (WATER_MODE === 'all') {
-  for (let x = -110; x < 110;) { const w = 3 + rnd() * 5; addBuilding(x + w / 2, -72 - rnd() * 8, w, 4 + rnd() * 3, 3 + rnd() * 9); x += w + rnd() * 2; }
+  if (!spec.world?.open_sea) for (let x = -110; x < 110;) { const w = 3 + rnd() * 5; addBuilding(x + w / 2, -72 - rnd() * 8, w, 4 + rnd() * 3, 3 + rnd() * 9); x += w + rnd() * 2; }
 } else {
   for (const side of [-1, 1]) { let z = AV + 10; while (z < 75) { const dd = 3 + rnd() * 3; addBuilding(side * 6.8, z + dd / 2, 6, dd - 0.05, 3 + rnd() * 3.2); z += dd; } }
   for (let i = 0; i < 75; i++) {
@@ -616,6 +629,26 @@ if (ramFx && HS.type === 'ship') {
   } };
 }
 
+// effect { type: 'escort', x, z, l, b, funnels, color } (added 2026-12-18): a second warship keeping station near the hero
+// (no collision). With crowd.where 'rammer' its crew stands on its deck and watches the hero (e.g. a fleet in a typhoon).
+const escFx = has('escort');
+if (!rammer && escFx && HS.type === 'ship') {
+  const L = escFx.l || 20, B = escFx.b || 2.6, FB = 2.0, g = new THREE.Group(); scene.add(g);
+  const hMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(escFx.color || '#5b636b'), roughness: 0.55, metalness: 0.3 });
+  const hg = new THREE.BoxGeometry(L, FB + 1.5, B, 24, 2, 2); const hp = hg.attributes.position;
+  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 6 ? 1 - (x - (L / 2 - 6)) / 6 * 0.97 : 1; hp.setZ(i, hp.getZ(i) * k); }
+  hg.computeVertexNormals(); const hull = new THREE.Mesh(hg, hMat); hull.position.y = (FB + 1.5) / 2 - 1.5; hull.castShadow = true; g.add(hull);
+  const sup = new THREE.Mesh(new THREE.BoxGeometry(L * 0.2, 1.6, B * 0.7), new THREE.MeshStandardMaterial({ color: 0x8c949b, roughness: 0.7 })); sup.position.set(L * 0.22, FB + 0.8, 0); sup.castShadow = true; g.add(sup);
+  const nf = escFx.funnels ?? 2, fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(escFx.funnel_color || '#4a5056'), roughness: 0.6 });
+  for (let f = 0; f < nf; f++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 2.6, 16), fMat); c.position.set(L * 0.05 - f * L * 0.12, FB + 1.3, 0); c.castShadow = true; g.add(c); }
+  for (const x of [L * 0.3, -L * 0.3]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6), steelMat); m.position.set(x, FB + 3, 0); g.add(m); }
+  const ex = escFx.x ?? -16, ez = escFx.z ?? 16; g.rotation.order = 'YXZ'; g.rotation.y = (escFx.heading || 0) * Math.PI / 180;
+  rammer = { g, L, B, FB, escort: true, update(s) {
+    g.position.set(ex, ROUGH ? seaH(ex, ez, s) * 0.8 : 0.05 * Math.sin(s * 1.3), ez);
+    g.rotation.x = ROUGH ? 0.18 * Math.sin(s * 1.1 + 2) : 0; g.rotation.z = ROUGH ? 0.05 * Math.sin(s * 0.8 + 1.5) : 0;
+  } };
+}
+
 // ---------- crowd: stylized faceless clay figures (no faces, no blood, no injuries) ----------
 // spec.crowd = { count, mode: flee | watch | sick | gather, react_at (story s), era: old | modern, where: street | deck | around }
 let IDLE_T = 0; // global clock for idle motion (set every frame)
@@ -644,7 +677,7 @@ if (CR && (CR.count ?? 30) > 0) {
     const hip = new THREE.Group(); hip.position.y = 0.98; g.add(hip);
     const torso = new THREE.Mesh(gTorso, cloth); torso.position.y = 0.42; hip.add(torso);
     const head = new THREE.Mesh(gHead, clay); head.position.y = 0.95; hip.add(head);
-    if (ERA === 'old' && rnd() < 0.55) { const hat = new THREE.Mesh(gHat, darkMat); hat.position.y = 1.08; hip.add(hat); const br = new THREE.Mesh(gBrim, darkMat); br.position.y = 1.02; hip.add(br); }
+    if (ERA === 'old' && rnd() < 0.55 && CR.hats !== false) { const hat = new THREE.Mesh(gHat, darkMat); hat.position.y = 1.08; hip.add(hat); const br = new THREE.Mesh(gBrim, darkMat); br.position.y = 1.02; hip.add(br); }
     const legs = [-1, 1].map(sd => { const l = new THREE.Mesh(gLimb, legsMat); l.position.set(sd * 0.1, 0.02, 0); hip.add(l); return l; });
     if (dress) { const sk = new THREE.Mesh(gSkirt, cloth); sk.position.y = -0.25; hip.add(sk); }
     const arms = [-1, 1].map(sd => { const a = new THREE.Mesh(gArm, cloth); a.position.set(sd * 0.27, 0.66, 0); hip.add(a); return a; });
@@ -690,7 +723,7 @@ if (CR && (CR.count ?? 30) > 0) {
           pose(p, T * 5.5, 0.55, 0.02, 0);
         } else { pose(p, 0, 0, 0.02 * Math.sin(T * 0.8), 0); p.arms[0].rotation.z = -0.08 + 0.03 * Math.sin(T); face = Math.atan2(-p.x, -p.z) + Math.sin(p.ph) * 1.2; }
       } else if (MODE === 'watch') {
-        const k = smooth(0, 0.5, r); face = onRam ? Math.PI / 2 : Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
+        const k = smooth(0, 0.5, r); face = onRam ? (rammer.escort ? Math.atan2(-rammer.g.position.x, -rammer.g.position.z) - rammer.g.rotation.y : Math.PI / 2) : Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
         pose(p, r * 9, 0.4 * (1 - smooth(0.5, 0.9, r)), -0.1 * k, 0); p.arms.forEach((a, j) => a.rotation.set(-2.5 * k, 0, (j ? 0.6 : -0.6) * k));
       } else { // flee (gather = flee too once it happens)
         const acc = Math.min(r, 0.5), dist = p.speed * (r - 0.25) + p.speed * 0.25 * (acc / 0.5) ** 2 * (r < 0.5 ? 1 : 0);
@@ -699,7 +732,7 @@ if (CR && (CR.count ?? 30) > 0) {
         else { x = p.x + p.fdir[0] * d; z = p.z + p.fdir[1] * d; face = Math.atan2(p.fdir[0], p.fdir[1]); }
         const k = smooth(0, 0.35, r); pose(p, r * 13 + p.ph, k, 0.25 * k, p.armsUp ? k * (r < 2.5 ? 1 : 0.4) : 0);
       }
-      if (onRam && MODE === 'watch' && r > 0) { const k = smooth(0, 0.5, r); x = p.x + k * 0.6; z = p.z; }
+      if (onRam && MODE === 'watch' && r > 0) { const k = smooth(0, 0.5, r); x = p.x + (rammer.escort ? 0 : k * 0.6); z = p.z - (rammer.escort ? k * 0.4 : 0); }
       p.g.position.set(x, p.y, z); p.g.rotation.y = face;
       let hide = !onDeck && !onRam && Math.hypot(x, z) > 95;
       if (flood && !onDeck && !onRam) { const fh = flood.h(x, z, s - floodFx.at); if (fh > 0.9) hide = true; }
@@ -807,7 +840,8 @@ function setWorld(s) {
       }
       if (se > 0) for (let i = 0; i < 500; i++) {
         const L = 1.6, age = (((se + HR(i, 62) * 10 * L) % L) + L) % L, u = age / L, x = (HR(i, 63) - 0.3) * hero.R * 1.6;
-        SMOKE.add(x, 0.3 + u * 1.5 * HR(i, 64), (HR(i, 65) - 0.5) * 6, 1 + u * 2.5, 0.8, 0.85, 0.88, 0.35 * (1 - u) * (1 - smooth(fx.duration || 9, (fx.duration || 9) + 2, se)));
+        const zz = (HR(i, 65) - 0.5) * 6, hy = (HS.heading || 0) * Math.PI / 180, cx = Math.cos(hy), sx = Math.sin(hy);
+        SMOKE.add(x * cx + zz * sx, 0.3 + u * 1.5 * HR(i, 64), -x * sx + zz * cx, 1 + u * 2.5, 0.8, 0.85, 0.88, 0.35 * (1 - u) * (1 - smooth(fx.duration || 9, (fx.duration || 9) + 2, se)));
       }
     } else if (fx.type === 'ram' && rammer) {
       if (se >= 0) {
@@ -835,7 +869,12 @@ function setWorld(s) {
   if (flood) flood.update(s - floodFx.at);
   waterNormal.offset.set(s * 0.004, s * 0.006);
   // sea bob
-  if (scene.userData.sea) { const sg = scene.userData.sea.geometry, a = sg.attributes.position.array; for (let i = 0; i < a.length; i += 3) a[i + 2] = 0.12 * Math.sin(a[i] * 0.3 + s * 1.3) + 0.08 * Math.sin(a[i + 1] * 0.45 + s * 1.9); sg.attributes.position.needsUpdate = true; }
+  if (scene.userData.sea) { const sg = scene.userData.sea.geometry, a = sg.attributes.position.array; for (let i = 0; i < a.length; i += 3) a[i + 2] = seaH(a[i], -a[i + 1], s); sg.attributes.position.needsUpdate = true; sg.computeVertexNormals(); }
+  if (ROUGH) for (let i = 0; i < 420; i++) { // wind-blown spray and whitecaps on the swell crests
+    const L = 2.2, age = (((s + HR(i, 141) * 10 * L) % L) + L) % L, u = age / L; const x0 = (HR(i, 142) - 0.5) * 120, z0 = (HR(i, 143) - 0.5) * 110 - 10;
+    const x = x0 + u * 9, z = z0 + u * 2, h = seaH(x, z, s); if (h < 0.5) continue;
+    SMOKE.add(x, h + 0.2 + u * 1.2, z, 0.8 + u * 2.2, 0.86, 0.9, 0.92, 0.32 * Math.sin(Math.PI * u));
+  }
   fireLights.forEach((l, i) => {
     const c = lightPos[0] || hero.center; l.position.set(c.x + (i - 1) * hero.R * 0.7, hero.Hh * 0.9 + 1, c.z + hero.R * 0.6 + 2);
     l.intensity = lightI * (0.8 + 0.2 * Math.sin(s * (17 + i * 5) + i)) / 3;
@@ -864,7 +903,13 @@ const composer = new EffectComposer(renderer); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), TIME === 'day' ? 0.22 : 0.38, 0.4, 1.05));
 composer.addPass(new OutputPass());
-function render3D(filter) { composer.render(); ctx.save(); if (filter) ctx.filter = filter; ctx.drawImage(renderer.domElement, 0, 0); ctx.restore(); }
+function render3D(filter) { composer.render(); ctx.save(); if (filter) ctx.filter = filter; ctx.drawImage(renderer.domElement, 0, 0); ctx.restore(); if (spec.world?.rain) rain(); }
+// world.rain: true (added 2026-12-18): wind-driven rain streaks over the 3D view
+function rain() {
+  ctx.save(); ctx.strokeStyle = 'rgba(210,222,230,0.28)'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let i = 0; i < 260; i++) { const sp = 1900 + HR(i, 151) * 900, len = 40 + HR(i, 152) * 60; const y = ((HR(i, 153) * H + sp * IDLE_T) % (H + 200)) - 100, x = ((HR(i, 154) * (W + 600) - y * 0.35) % (W + 600) + W + 600) % (W + 600) - 300; ctx.moveTo(x, y); ctx.lineTo(x - len * 0.35, y + len); }
+  ctx.stroke(); ctx.restore();
+}
 
 function caption(text, y, size, t, t0, opts = {}) {
   const dt = t - t0; if (dt < 0) return; if (opts.until !== undefined && t > opts.until) return;

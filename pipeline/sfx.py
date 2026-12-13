@@ -138,6 +138,21 @@ for c in tl['cues']:
         g = {'murmur': 0.16, 'cough': 0.3, 'screams': 0.34, 'gasps': 0.3}.get(c.get('kind'), 0.25)
         y = crowd(c.get('kind', 'murmur'), L, c.get('quiet', False)); add(t, y, g * 0.75, -0.3); add(t + 0.013, y[::-1] if c.get('kind') == 'murmur' else y, g * 0.45, 0.3)
 
+# storm bed (added 2026-12-18): spec world.rain or world.sea 'rough' -> howling wind + rain hiss under everything before the toll card
+try: SPEC = json.load(open(os.path.join(ROOT, 'stories', sys.argv[1], 'spec.json')))
+except Exception: SPEC = {}
+if SPEC.get('world', {}).get('rain') or SPEC.get('world', {}).get('sea') == 'rough':
+    st = 0.0; tend = dur
+    for sc in tl['scenes']:
+        if sc['name'] == 'toll': tend = st; break
+        st += sc['dur']
+    n = int(tend * SR); tw = np.arange(n) / SR; src = rng.standard_normal(n)
+    gust = 0.55 + 0.45 * np.sin(tw * 0.9) * np.sin(tw * 0.37 + 1.0)
+    howl = norm(bp(src, 300, 900)) * gust + 0.6 * norm(lp(src, 0.02)) * gust
+    hiss = norm(bp(rng.standard_normal(n), 2500, 7000)) * 0.35
+    bed = (howl + hiss) * np.minimum(1, tw / 0.3) * np.clip((tend - tw) / 0.5, 0, 1)
+    add(0, norm(bed), 0.2, -0.2); add(0.02, norm(bed[::-1]), 0.14, 0.2)
+
 t = np.arange(N) / SR
 drone = (np.sin(2 * np.pi * 41.2 * t) * 0.5 + np.sin(2 * np.pi * 61.7 * t) * 0.3 + np.sin(2 * np.pi * 82.4 * t) * 0.15) * (0.6 + 0.4 * np.sin(t * 0.7))
 pad = norm(lp(rng.standard_normal(N), 0.004))
