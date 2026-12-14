@@ -1,0 +1,219 @@
+{
+  "slug": "2026-12-19-uss-constellation-fire",
+  "event": "USS Constellation fire (Brooklyn Navy Yard)",
+  "event_date": "1960-12-19",
+  "theme": "One tiny mistake",
+  "hook_type": "shocking number",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "BROOKLYN, 1960",
+  "pin": {
+    "place": "BROOKLYN, NEW YORK",
+    "date": "DEC 19, 1960"
+  },
+  "date_label": "DECEMBER 19, 1960",
+  "cover": {
+    "text": "ONE *FORKLIFT* / 50 DEAD",
+    "sub": "USS CONSTELLATION, 1960",
+    "line": 0,
+    "offset": 0.45,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "day",
+    "ground": "asphalt",
+    "water": "all"
+  },
+  "hero": {
+    "type": "ship",
+    "carrier": true,
+    "l": 28,
+    "b": 4.4,
+    "freeboard": 3.0,
+    "color": "#5c6369",
+    "deck_color": "#3e4246"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 4,
+      "origin": "center",
+      "size": 0.55
+    }
+  ],
+  "hook_s0": 2.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 14,
+    "mode": "flee",
+    "era": "old",
+    "dress": false
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "screams"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "A forklift bumped a steel plate. Fifty men died."
+      },
+      {
+        "say": "And the worst part was hiding all over the ship.",
+        "cap": "THE WORST PART / WAS *ALL OVER* THE SHIP"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a forklift burn an aircraft carrier?",
+        "cap": "HOW DOES A *FORKLIFT* / BURN A CARRIER?"
+      }
+    ],
+    "setup": {
+      "title": "USS *CONSTELLATION*",
+      "lines": [
+        {
+          "say": "The USS Constellation fire. Brooklyn, nineteen sixty.",
+          "cap": "BROOKLYN NAVY YARD / *1960*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A forklift knocked a steel plate into a diesel tank.",
+        "cap": "STEEL PLATE HITS / A *DIESEL TANK*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "10:30 AM",
+        "top": "MONDAY MORNING"
+      },
+      "lines": [
+        {
+          "say": "Fuel poured below. It's believed a torch lit it.",
+          "cap": "FUEL POURS BELOW / *A TORCH* LIGHTS IT"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The unfinished ship was full of wooden scaffolding.",
+        "cap": "*WOODEN* SCAFFOLDING / EVERYWHERE"
+      }
+    ],
+    "toll": {
+      "number": 50,
+      "label": "WORKERS KILLED",
+      "sub": "IT BURNED 17 HOURS",
+      "lines": [
+        {
+          "say": "Could it happen today? In twenty twenty, a warship burned four days.",
+          "cap": "COULD IT HAPPEN *TODAY*? / 2020: *4 DAYS* ON FIRE"
+        },
+        {
+          "say": "It had to be scrapped.",
+          "cap": "THE SHIP WAS *SCRAPPED*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The USS Constellation fire, December 19, 1960: at about 10:30 on a Monday morning, the aircraft carrier Constellation was nearly finished at the Brooklyn Navy Yard, with more than 3,000 workers aboard. A forklift on the hangar deck pushed a steel plate into a diesel fuel tank and broke it open, and the fuel poured to the decks below, where it's believed a cutting torch set it alight. The unfinished ship was full of wooden scaffolding, smoke filled the passageways, and the fire took about 17 hours to put out. Fifty workers were killed, and the carrier's commissioning was delayed by seven months. Could it happen today? In 2020, the USS Bonhomme Richard burned for four days at its pier in San Diego and was scrapped. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #brooklyn #aircraftcarrier"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 19, 1960, USS Constellation (CVA-64) under construction at the Brooklyn Navy Yard (New York Naval Shipyard), Brooklyn",
+      "sources": [
+        "en.wikipedia.org USS_Constellation_(CV-64)",
+        "usdeadlyevents.com ?p=6151 (citing NFPA Quarterly, Ward and Casey, April 1961)",
+        "nycfire.net forum '50 years ago today part 2'",
+        "turnstiletours.com Constellation fire"
+      ]
+    },
+    {
+      "claim": "Started about 10:30 AM, a Monday",
+      "sources": [
+        "usdeadlyevents.com (shortly before 10:30 a.m., Ward and Casey/NFPA)",
+        "nycfire.net (first alarm received at 1030)",
+        "calendar: 19 Dec 1960 was a Monday (python datetime)"
+      ]
+    },
+    {
+      "claim": "A forklift pushed/knocked a steel plate that broke open (sheared the plug of) a diesel fuel tank",
+      "sources": [
+        "en.wikipedia.org (forklift pushed cargo into steel plate, plate broke the plug of a diesel tank)",
+        "usdeadlyevents.com (forklift pushed trash bin into steel plate, plate struck tank valve)",
+        "nycfire.net (fork lift truck hit a steel plate which ruptured a tank of diesel fuel)",
+        "militaryminute.blogspot.com 2014-12 (forklift, steel plate sheared off plug of 500 gal diesel tank)"
+      ]
+    },
+    {
+      "claim": "Fuel spilled to the lower levels; believed ignited by a cutting torch / hot work",
+      "sources": [
+        "en.wikipedia.org (spilled to lower levels, ignited perhaps by a cutting torch of a fitter)",
+        "militaryminute.blogspot.com (leaked to lower decks, ignited near hot work)",
+        "usdeadlyevents.com (fuel flowed aft and ignited)"
+      ]
+    },
+    {
+      "claim": "Ship full of wooden scaffolding which fed the fire",
+      "sources": [
+        "en.wikipedia.org (spread to wooden scaffolding)",
+        "militaryminute.blogspot.com (set wooden scaffolding on fire)",
+        "nycfire.net ('a floating lumber yard', wooden sheds and lumber on hangar deck)"
+      ]
+    },
+    {
+      "claim": "More than 3,000 workers aboard (sources: 3,200 to 4,200)",
+      "sources": [
+        "usdeadlyevents.com (Ward and Casey: more than 3,200; Navysite: 4,200)",
+        "nycfire.net (between 3200 and 4200 construction workers on board)"
+      ]
+    },
+    {
+      "claim": "50 workers killed (Navy casualty list gives 46; 50 is the most widely cited)",
+      "sources": [
+        "en.wikipedia.org (50 shipyard workers killed)",
+        "usdeadlyevents.com (50 per Navysite and NFPA's Ward and Casey)",
+        "nycfire.net (50 deaths)",
+        "turnstiletours.com (killed 50 workers)",
+        "militaryminute.blogspot.com (fifty men died)"
+      ]
+    },
+    {
+      "claim": "Fire took about 17 hours to put out",
+      "sources": [
+        "en.wikipedia.org (17 hours to extinguish)",
+        "usdeadlyevents.com (Ward and Casey: during the next 17 hours)",
+        "militaryminute.blogspot.com (almost 17 hours)"
+      ]
+    },
+    {
+      "claim": "Commissioning delayed seven months (caption only)",
+      "sources": [
+        "en.wikipedia.org (delayed by seven months)",
+        "militaryminute.blogspot.com (delayed completion by seven months)"
+      ]
+    },
+    {
+      "claim": "Modern tie-in: USS Bonhomme Richard caught fire July 12, 2020 at its pier at Naval Base San Diego, burned four days, and was scrapped",
+      "sources": [
+        "cpf.navy.mil 'Fires aboard USS Bonhomme Richard extinguished' (July 12 start, after four days all fires out, moored at Naval Base San Diego)",
+        "nbcnews.com 'Navy will scrap assault ship damaged in massive fire' (four days to put out, will be scrapped)",
+        "news.usni.org / militarytimes (Navy will scrap / decommissioned Bonhomme Richard)"
+      ]
+    },
+    {
+      "claim": "Cut / softened: injury count (sources conflict: 150 vs 336, and whether firefighters were among them); damage cost ($47.9M Navy estimate vs $75M repair); ignition source said as 'it's believed'; Navy Yard closure link left out (only 'many believe'); Bonhomme Richard cause (arson charge, acquittal) left out",
+      "sources": []
+    }
+  ],
+  "hook_cam": {
+    "dist": 1.5,
+    "look": 1.0,
+    "height": 2.2
+  }
+}

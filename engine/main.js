@@ -292,7 +292,23 @@ if (HS.type === 'tank') {
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(L * 0.92, 0.25, B * 1.01), new THREE.MeshStandardMaterial({ color: 0x8a1d18 })); stripe.position.y = -0.6; g.add(stripe);
   const supTex = facadeTex('plaster', HS.deck_color || '#e8e2d4', '#1d2226', 3); const supMat = new THREE.MeshStandardMaterial({ map: repTex(supTex.map, 2, 0.35), normalMap: repTex(supTex.normal, 2, 0.35), roughness: 0.75 });
   if (TIME === 'night') { supMat.emissiveMap = townTex[0].emi; supMat.emissive = new THREE.Color(0xffd08a); supMat.emissiveIntensity = 0.5; }
-  const decks = SUB ? 0 : (HS.decks || 2);
+  const CARRIER = !SUB && !!HS.carrier;
+  const decks = SUB || CARRIER ? 0 : (HS.decks || 2);
+  if (CARRIER) { // hero.carrier (added 2026-12-19): 1960s aircraft carrier fitting out: flat overhanging flight deck, island on the far side, wooden scaffolding on the near hull
+    const fdMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.deck_color || '#3e4246'), roughness: 0.85 });
+    const fd = new THREE.Mesh(new THREE.BoxGeometry(L * 1.06, 0.4, B * 1.55), fdMat); fd.position.set(-L * 0.01, FB - 0.2, -B * 0.08); fd.castShadow = true; fd.receiveShadow = true; g.add(fd);
+    const lineMat = new THREE.MeshStandardMaterial({ color: 0xd8d4c8, roughness: 0.8 });
+    const cl = new THREE.Mesh(new THREE.BoxGeometry(L * 0.9, 0.02, 0.08), lineMat); cl.position.set(0, FB + 0.01, -B * 0.08); g.add(cl);
+    const hMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#5c6369'), roughness: 0.55, metalness: 0.3 });
+    const isl = new THREE.Mesh(new THREE.BoxGeometry(L * 0.12, 3.0, B * 0.26), hMat); isl.position.set(L * 0.06, FB + 1.5, -B * 0.72); isl.castShadow = true; g.add(isl);
+    const isl2 = new THREE.Mesh(new THREE.BoxGeometry(L * 0.07, 1.2, B * 0.2), hMat); isl2.position.set(L * 0.04, FB + 3.6, -B * 0.72); isl2.castShadow = true; g.add(isl2);
+    const im = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 3.2), steelMat); im.position.set(L * 0.04, FB + 5.6, -B * 0.72); g.add(im);
+    const scMat = new THREE.MeshStandardMaterial({ color: 0x5e4a33, roughness: 0.95 }), zS = B * 0.52;
+    for (let x = -L * 0.38; x <= L * 0.3; x += 1.1) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, FB + 1.3, 0.08), scMat); p.position.set(x, (FB + 1.3) / 2 - 1.3, zS); g.add(p); }
+    for (let yy = -0.6; yy < FB - 0.3; yy += 0.9) { const r = new THREE.Mesh(new THREE.BoxGeometry(L * 0.7, 0.06, 0.32), scMat); r.position.set(-L * 0.04, yy, zS); g.add(r); }
+    for (let i = 0; i < 10; i++) { const op = new THREE.Mesh(new THREE.BoxGeometry(L * 0.05, 0.7, 0.05), new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.9 })); op.position.set(-L * 0.36 + i * L * 0.075, FB - 1.0, B * 0.5 + 0.01); g.add(op); }
+    stripe.visible = false;
+  }
   if (SUB) { // conning tower (sail), periscope, thin deck rail
     const hMat = hull.material, tw = new THREE.Mesh(new THREE.BoxGeometry(L * 0.13, 2.0, B * 0.42, 4, 1, 1), hMat); tw.position.set(L * 0.06, FB + 0.75, 0); tw.castShadow = true; g.add(tw);
     const tp = tw.geometry.attributes.position; for (let i = 0; i < tp.count; i++) if (tp.getX(i) > 0) tp.setX(i, tp.getX(i) * (tp.getY(i) > 0 ? 0.6 : 1)); tw.geometry.computeVertexNormals();
@@ -301,13 +317,16 @@ if (HS.type === 'tank') {
     hull.material.color.set(HS.color || '#2f3337'); stripe.visible = false;
   }
   for (let d = 0; d < decks; d++) { const sw = L * (0.62 - d * 0.12); const s = new THREE.Mesh(new THREE.BoxGeometry(sw, 1.3, B * 0.8), supMat); s.position.set(-L * 0.04, FB + 0.65 + d * 1.3, 0); s.castShadow = true; g.add(s); }
-  const nf = SUB ? 0 : (HS.funnels ?? 2), fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
+  const nf = SUB || CARRIER ? 0 : (HS.funnels ?? 2), fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
   const fTop = [];
   for (let f = 0; f < nf; f++) { const x = -L * 0.22 + f * (L * 0.44 / Math.max(1, nf - 1)) * (nf > 1 ? 1 : 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
-  if (!SUB) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
+  if (!SUB && !CARRIER) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
   if (HS.heading) { g.rotation.order = 'YXZ'; g.rotation.y = HS.heading * Math.PI / 180; } // hero.heading (deg, added 2026-12-18): turn the ship toward the camera so a roll/capsize reads
-  Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
-  for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * Math.max(1, decks) * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
+  Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : CARRIER ? FB + 3.5 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
+  if (CARRIER) { // fire comes out of the hangar openings on the near side and up through the flight deck
+    for (let i = 0; i < 22; i++) hero.emitters.push({ p: new THREE.Vector3((rnd() - 0.6) * L * 0.5, FB - 1.0 + rnd() * 0.6, B * 0.56), n: new THREE.Vector3(0, 0, 1), local: true });
+    for (let i = 0; i < 14; i++) hero.emitters.push({ p: new THREE.Vector3((rnd() - 0.55) * L * 0.45, FB + 0.1, (rnd() - 0.3) * B * 0.9), n: new THREE.Vector3(0, 1, 0), local: true, roof: true });
+  } else for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * L * 0.7; hero.emitters.push({ p: new THREE.Vector3(x, FB + rnd() * Math.max(1, decks) * 1.3, (rnd() < 0.5 ? -1 : 1) * B * 0.42), n: new THREE.Vector3(0, 0, 1), local: true }); }
   const sinkFx = has('sink');
   hero.update = (s) => {
     const surf = SUB ? -0.75 * (1 - smooth(-4, -0.6, s - (EFFECTS[0]?.at || 0))) : 0; // awash on the submerged run, surfacing just before

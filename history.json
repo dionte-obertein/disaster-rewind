@@ -77,7 +77,7 @@
   "sound": "none / gasps"
  },
  {
-  "event": "Church of the Company fire (Iglesia de la Compa\u00f1\u00eda, Santiago)",
+  "event": "Church of the Company fire (Iglesia de la Compañía, Santiago)",
   "event_date": "1863-12-08",
   "slug": "2026-12-08-church-of-the-company",
   "post_date": "2026-12-08",
@@ -218,5 +218,18 @@
   "cover": "NO ENEMY. / 790 DEAD",
   "crowd": "watch, old (escort destroyer crew on deck, no dresses, no hats)",
   "sound": "none / gasps + storm wind and rain"
+ },
+ {
+  "event": "USS Constellation fire (Brooklyn Navy Yard)",
+  "event_date": "1960-12-19",
+  "slug": "2026-12-19-uss-constellation-fire",
+  "post_date": "2026-12-19",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "shocking number",
+  "ending": "could it happen today (modern tie-in)",
+  "cover": "ONE FORKLIFT / 50 DEAD",
+  "crowd": "flee, old (workers on the flight deck, no dresses)",
+  "sound": "murmur / screams"
  }
 ]
