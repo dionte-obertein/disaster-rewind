@@ -1,0 +1,259 @@
+{
+  "slug": "2026-12-20-dona-paz",
+  "event": "MV Doña Paz and MT Vector collision",
+  "event_date": "1987-12-20",
+  "theme": "One tiny mistake",
+  "hook_type": "contradiction",
+  "ending": "haunting final fact",
+  "hook_label": "TABLAS STRAIT, 1987",
+  "pin": {
+    "place": "TABLAS STRAIT, PHILIPPINES",
+    "date": "DEC 20, 1987"
+  },
+  "date_label": "DECEMBER 20, 1987",
+  "cover": {
+    "text": "DEADLIER THAN / THE *TITANIC*",
+    "sub": "DOÑA PAZ, 1987",
+    "line": 0,
+    "offset": 0.45,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "sand",
+    "water": "all",
+    "open_sea": true
+  },
+  "hero": {
+    "type": "ship",
+    "l": 26,
+    "b": 3.6,
+    "decks": 3,
+    "funnels": 1,
+    "color": "#e4e1da",
+    "deck_color": "#ece8de",
+    "funnel_color": "#2b3a55"
+  },
+  "effects": [
+    {
+      "type": "ram",
+      "at": 0,
+      "l": 16,
+      "b": 2.4,
+      "funnels": 1,
+      "color": "#3a3330",
+      "funnel_color": "#2a2a2a",
+      "angle": -55,
+      "speed": 4
+    },
+    {
+      "type": "explosion",
+      "at": 0.05,
+      "size": 0.45
+    },
+    {
+      "type": "fire",
+      "at": 0.2,
+      "spread": 3,
+      "origin": "right",
+      "size": 0.6
+    }
+  ],
+  "hook_s0": 2.5,
+  "impact_s0": -1.0,
+  "impact_speed": 1.1,
+  "crowd": {
+    "count": 12,
+    "mode": "flee",
+    "era": "modern",
+    "dress": false
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.3,
+    "look": 1.2,
+    "height": 2.0
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "The deadliest peacetime shipwreck wasn't the Titanic."
+      },
+      {
+        "say": "And most of its dead were never on the record.",
+        "cap": "MOST OF THE DEAD / WERE *NEVER LISTED*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one ferry crash kill over four thousand people?",
+        "cap": "HOW DOES ONE CRASH / KILL *4,000*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *DOÑA PAZ*",
+      "lines": [
+        {
+          "say": "The Doña Paz, Philippines. Five days before Christmas.",
+          "cap": "FERRY *DOÑA PAZ* / 5 DAYS BEFORE CHRISTMAS"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Built for about fifteen hundred. Over four thousand aboard.",
+        "cap": "BUILT FOR *1,518* / OVER *4,000* ABOARD"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "10:30 PM",
+        "top": "SUNDAY NIGHT"
+      },
+      "lines": [
+        {
+          "say": "Reportedly, an apprentice was alone on the bridge.",
+          "cap": "AN *APPRENTICE* / ALONE ON THE BRIDGE"
+        },
+        {
+          "say": "The captain was said to be watching a movie.",
+          "cap": "THE CAPTAIN: / WATCHING A *MOVIE*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "It hit a tanker full of fuel.",
+        "cap": "IT HIT A / *FUEL TANKER*"
+      },
+      {
+        "say": "The sea itself caught fire.",
+        "cap": "THE *SEA* / CAUGHT FIRE"
+      }
+    ],
+    "toll": {
+      "number": 4300,
+      "suffix": "+",
+      "label": "ESTIMATED DEAD",
+      "sub": "FEWER THAN 30 SURVIVED",
+      "lines": [
+        {
+          "say": "The passenger list had about fifteen hundred names.",
+          "cap": "THE LIST: ABOUT / *1,500* NAMES"
+        },
+        {
+          "say": "Thousands of the dead were never on it.",
+          "cap": "THOUSANDS *NEVER* / ON THE LIST"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Doña Paz ferry disaster, December 20, 1987: five days before Christmas, the Philippine ferry Doña Paz was sailing overnight from Tacloban to Manila, rated for about 1,518 passengers but packed with over 4,000 people heading home for the holidays. At about 10:30 PM in the Tablas Strait it collided with the tanker MT Vector, carrying nearly 9,000 barrels of gasoline and other fuel, and the cargo ignited: survivors said the sea itself was on fire. Reportedly only an apprentice was on the ferry's bridge, while the captain was said to be watching a movie; inquiries later found the Vector sailing without a license or a proper lookout. Both ships sank, an estimated 4,300 or more people died, fewer than 30 survived, and thousands of the dead were never on the passenger list. Guinness lists it as the deadliest peacetime maritime disaster. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #donapaz #philippines"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 20, 1987, Tablas Strait (near Marinduque), Philippines; ferry Doña Paz collided with tanker MT Vector",
+      "sources": [
+        "en.wikipedia.org MV_Doña_Paz",
+        "guinnessworldrecords.com deadliest-maritime-disaster-peacetime",
+        "maritime-executive.com asias-titanic",
+        "marineinsight.com biggest-ship-collision"
+      ]
+    },
+    {
+      "claim": "Deadliest peacetime maritime disaster (deadlier than Titanic, ~1,500 dead)",
+      "sources": [
+        "guinnessworldrecords.com (deadliest maritime disaster, peacetime)",
+        "maritime-executive.com ('Asia's Titanic')",
+        "marineinsight.com"
+      ]
+    },
+    {
+      "claim": "Rated for 1,518 passengers; over 4,000 aboard",
+      "sources": [
+        "maritime-executive.com (rated 1,518 passengers)",
+        "guinnessworldrecords.com (registered 1,518)",
+        "newsinfo.inquirer.net (declared capacity 1,518; survivors put count above 4,000)",
+        "marineinsight.com (over 4,000)",
+        "wikipedia (1999 task force: 4,342 passengers)"
+      ]
+    },
+    {
+      "claim": "Christmas travel, five days before Christmas",
+      "sources": [
+        "newsinfo.inquirer.net (going home for the Christmas holidays)",
+        "wikipedia (Christmas season ticket sales)",
+        "time.com 1988 (approaching holidays)"
+      ]
+    },
+    {
+      "claim": "About 10:30 PM, Sunday night (Dec 20, 1987 was a Sunday)",
+      "sources": [
+        "guinnessworldrecords.com (about 10:30 p.m.)",
+        "marineinsight.com (around 10:30 p.m.)",
+        "wikipedia (22:40)",
+        "time.com (about 10 p.m.)"
+      ]
+    },
+    {
+      "claim": "Reportedly only an apprentice on the bridge; captain reportedly watching a movie",
+      "sources": [
+        "wikipedia (initial PCG investigation: one apprentice; captain watching a film on Betamax)",
+        "marineinsight.com (only an apprentice on the bridge; captain watching a movie)",
+        "time.com 1988 (survivor alleged captain watching a video, apprentice in charge of bridge)"
+      ]
+    },
+    {
+      "claim": "Vector carried ~8,800-9,000 barrels of gasoline/petroleum products; cargo ignited, sea on fire",
+      "sources": [
+        "wikipedia (8,800 bbl; survivor: the sea was afire)",
+        "newsinfo.inquirer.net (9,000 barrels of fuel)",
+        "marineinsight.com (water ablaze)",
+        "time.com (set the sea aflame)"
+      ]
+    },
+    {
+      "claim": "Vector operated without a license or proper lookout",
+      "sources": [
+        "wikipedia (without a license, lookout or properly qualified master)",
+        "marineinsight.com (without a license, no proper lookout)"
+      ]
+    },
+    {
+      "claim": "Estimated 4,300+ dead (estimates 4,341-4,386)",
+      "sources": [
+        "guinnessworldrecords.com (4,385, 1999 report)",
+        "maritime-executive.com (4,386)",
+        "marineinsight.com (4,386)",
+        "wikipedia (4,363 lead / 4,385 body)"
+      ]
+    },
+    {
+      "claim": "Fewer than 30 survived (24-26)",
+      "sources": [
+        "guinnessworldrecords.com (24)",
+        "marineinsight.com (26)",
+        "time.com (26 rescued)",
+        "wikipedia (25)"
+      ]
+    },
+    {
+      "claim": "Passenger list had about 1,500 names (1,493 initial; 1,583 revised); thousands of the dead not on it",
+      "sources": [
+        "wikipedia (manifest 1,493, revised 1,583)",
+        "newsinfo.inquirer.net (manifest 1,493)",
+        "maritime-executive.com (thousands more not on the register)",
+        "time.com (late-boarding passengers not on manifest)"
+      ]
+    },
+    {
+      "claim": "Softened/cut: exact death toll shown as 4,300+; time given as about 10:30; bridge/captain claims marked 'reportedly'; sharks and law changes left out (not confirmed by 2 sources)",
+      "sources": []
+    }
+  ]
+}

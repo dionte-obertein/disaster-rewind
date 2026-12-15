@@ -231,5 +231,18 @@
   "cover": "ONE FORKLIFT / 50 DEAD",
   "crowd": "flee, old (workers on the flight deck, no dresses)",
   "sound": "murmur / screams"
+ },
+ {
+  "event": "MV Doña Paz and MT Vector collision",
+  "event_date": "1987-12-20",
+  "slug": "2026-12-20-dona-paz",
+  "post_date": "2026-12-20",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "contradiction",
+  "ending": "haunting final fact",
+  "cover": "DEADLIER THAN / THE TITANIC",
+  "crowd": "flee, modern (passengers on the ferry deck, no dresses)",
+  "sound": "murmur / screams"
  }
 ]
