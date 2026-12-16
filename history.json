@@ -244,5 +244,18 @@
   "cover": "DEADLIER THAN / THE TITANIC",
   "crowd": "flee, modern (passengers on the ferry deck, no dresses)",
   "sound": "murmur / screams"
+ },
+ {
+  "event": "1946 Nankai earthquake and tsunami",
+  "event_date": "1946-12-21",
+  "slug": "2026-12-21-nankai-earthquake",
+  "post_date": "2026-12-21",
+  "status": "scheduled",
+  "theme": "Nature's fury",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "cover": "SURVIVED THE WAR. / THEN THE SEA",
+  "crowd": "flee, old",
+  "sound": "none / screams"
  }
 ]

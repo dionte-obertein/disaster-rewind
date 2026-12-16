@@ -1,0 +1,222 @@
+{
+  "slug": "2026-12-21-nankai-earthquake",
+  "event": "1946 Nankai earthquake and tsunami",
+  "event_date": "1946-12-21",
+  "theme": "Nature's fury",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "SOUTHERN JAPAN, 1946",
+  "pin": {
+    "place": "SOUTHERN JAPAN",
+    "date": "DEC 21, 1946"
+  },
+  "date_label": "DECEMBER 21, 1946",
+  "cover": {
+    "text": "SURVIVED THE WAR. / THEN *THE SEA*",
+    "sub": "JAPAN, 1946",
+    "line": 0,
+    "offset": 0.8,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "dirt",
+    "water": "back"
+  },
+  "hero": {
+    "type": "building",
+    "w": 9,
+    "d": 7,
+    "h": 3.5,
+    "color": "#6b5038",
+    "style": "wood"
+  },
+  "effects": [
+    {
+      "type": "collapse",
+      "at": 0.9
+    },
+    {
+      "type": "flood",
+      "at": 0.0,
+      "liquid": "water",
+      "source": "far",
+      "height": 3.5,
+      "speed": 9
+    }
+  ],
+  "hook_s0": 0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.2,
+  "crowd": {
+    "count": 30,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 0.55,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "You survived the war. Then the sea came."
+      },
+      {
+        "say": "At four in the morning.",
+        "cap": "AT *4 AM*, / IN THE DARK"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How did the Nankai earthquake kill over thirteen hundred people?",
+        "cap": "HOW DID IT KILL / *1,300+*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *NANKAI* EARTHQUAKE",
+      "lines": [
+        {
+          "say": "Southern Japan, nineteen forty-six.",
+          "cap": "DEC 21, 1946 / *SOUTHERN JAPAN*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Japan was still rebuilding from the war.",
+        "cap": "STILL REBUILDING / *AFTER THE WAR*"
+      },
+      {
+        "say": "But the scariest part? It isn't over.",
+        "cap": "THE SCARIEST PART: / *IT ISN'T OVER*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "4:19 AM",
+        "top": "SATURDAY, BEFORE DAWN"
+      },
+      "lines": [
+        {
+          "say": "A magnitude eight quake rips the seafloor.",
+          "cap": "MAGNITUDE *8* / UNDER THE SEA"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Houses fall. Then waves up to twenty feet.",
+        "cap": "HOUSES FALL. THEN / WAVES UP TO *20 FEET*"
+      }
+    ],
+    "toll": {
+      "number": 1300,
+      "suffix": "+",
+      "label": "PEOPLE KILLED",
+      "sub": "SOUTHERN JAPAN, 1946",
+      "lines": [
+        {
+          "say": "This trench breaks every century or two.",
+          "cap": "IT BREAKS EVERY / *CENTURY OR TWO*"
+        },
+        {
+          "say": "In twenty twenty-four, Japan issued its first megaquake advisory.",
+          "cap": "2024: FIRST EVER / *MEGAQUAKE ADVISORY*"
+        },
+        {
+          "say": "Could it happen today?",
+          "cap": "COULD IT / *HAPPEN TODAY?*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The 1946 Nankai earthquake, December 21, 1946: at 4:19 in the morning, about a year and a half after World War Two ended, a magnitude 8 earthquake ruptured the Nankai Trough off southern Japan, just two years after the 1944 Tonankai quake broke the section next to it. Thousands of houses collapsed, and a tsunami with waves up to about 20 feet struck the Pacific coast, with Wakayama Prefecture among the hardest hit. Over 1,300 people were killed. Big quakes hit the Nankai Trough roughly every century or two, and in August 2024 Japan issued its first-ever \"megaquake advisory\" for it. Could it happen today? Japan is already preparing. Theme week: Nature's fury.",
+    "hashtags": "#history #onthisday #disaster #tsunami #japan"
+  },
+  "fact_check": [
+    {
+      "claim": "Struck December 21, 1946 at 4:19 AM local time (Saturday) off southern Japan (Kii Peninsula / Shikoku)",
+      "sources": [
+        "Wikipedia 1946 Nankai earthquake (04:19 JST Dec 21; Dec 20 19:19 UTC)",
+        "JMA Okayama observatory report showanankai.pdf (main shock 午前四時19分)",
+        "JMA Hiroshima showa_nankai.pdf and nippon.com (Dec 21, 1946; source area off Kii Peninsula to Shikoku)"
+      ]
+    },
+    {
+      "claim": "Magnitude 8 (JMA M8.0; Mw 8.1)",
+      "sources": [
+        "JMA Hiroshima/Osaka/Okayama PDFs (M8.0)",
+        "HERP jishin.go.jp (M8.0)",
+        "Wikipedia (Mw 8.1)",
+        "nippon.com (M8.0)"
+      ]
+    },
+    {
+      "claim": "Over 1,300 killed",
+      "sources": [
+        "Wikipedia (at least 1,362 dead, 100 missing)",
+        "JMA Okayama report (more than 1,300 killed nationwide)",
+        "HERP / JMA Osaka (1,443 dead and missing)"
+      ]
+    },
+    {
+      "claim": "Tsunami waves up to about 20 feet (5-6 m)",
+      "sources": [
+        "Wikipedia (5-6 m / 16-20 ft)",
+        "HERP (4-6 m on Mie and Wakayama coasts)",
+        "JMA Hiroshima (5 m or more, mainly Wakayama to Kochi)"
+      ]
+    },
+    {
+      "claim": "Houses collapsed in the thousands; Wakayama among hardest hit",
+      "sources": [
+        "HERP (11,591 houses completely collapsed; damage particularly severe in Wakayama)",
+        "JMA Osaka (9,070 houses totally destroyed)",
+        "Wikipedia (36,000 homes destroyed; exact count not used because sources differ)"
+      ]
+    },
+    {
+      "claim": "Two years after the 1944 Tonankai quake on the adjacent part of the same trough",
+      "sources": [
+        "Wikipedia (two years after 1944 Tonankai, adjacent part of the Nankai megathrust)",
+        "nippon.com (came two years after the 1944 Tonankai quake)",
+        "NBC News (twin 1944 and 1946 quakes)"
+      ]
+    },
+    {
+      "claim": "Japan still rebuilding after WWII (war ended Aug/Sep 1945, about 16 months earlier)",
+      "sources": [
+        "Historical fact: Japan surrendered Aug 15 / Sep 2, 1945",
+        "Al Arabiya (quake hit a year after the world war)"
+      ]
+    },
+    {
+      "claim": "Nankai Trough big quakes recur roughly every century or two",
+      "sources": [
+        "army.mil (roughly every century or two)",
+        "Wikipedia (recurrence 100 to 200 years)",
+        "NBC News (roughly every 100 to 150 years)"
+      ]
+    },
+    {
+      "claim": "August 2024: Japan issued its first-ever Nankai Trough megaquake advisory",
+      "sources": [
+        "NBC News (first-ever megaquake advisory after M7.1 quake)",
+        "army.mil (Aug 9 alert first of its kind)",
+        "nippon.com (Aug 8, 2024 first-ever megaquake alert)",
+        "Boston Globe / Fox News (first-ever megaquake advisory)"
+      ]
+    },
+    {
+      "claim": "Cut/softened: exact house counts (9,070 / 11,591 / 36,000 differ), 30-year probability (revised over time), worst-hit town details, 'not if but when' wording; ending kept to 'Japan is already preparing'",
+      "sources": []
+    }
+  ]
+}
