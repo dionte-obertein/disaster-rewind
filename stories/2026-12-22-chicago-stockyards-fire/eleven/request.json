@@ -1,0 +1,48 @@
+{
+ "voice_id": "6F5Zhi321D3Oq7v1oNT4",
+ "model_id": "eleven_v3",
+ "voice_settings": {},
+ "lines": [
+  {
+   "id": "c59c8952b3bc80a1",
+   "text": "Twenty-one firefighters died at this fire."
+  },
+  {
+   "id": "ccbe9b04c06372f6",
+   "text": "And the hydrants were shut off. On purpose."
+  },
+  {
+   "id": "dfa9f8ab7de11326",
+   "text": "Why would a city turn off its water?"
+  },
+  {
+   "id": "b9fa247512228996",
+   "text": "The Chicago stockyards fire. December twenty-second, nineteen ten."
+  },
+  {
+   "id": "c64054358fda086a",
+   "text": "Warehouse Seven. Packed with meat, soaked in grease and fat."
+  },
+  {
+   "id": "39c84d7e6264d9fb",
+   "text": "The hydrants were shut off so they wouldn't freeze."
+  },
+  {
+   "id": "f9f4e4b766c6c47b",
+   "text": "Fifty engine companies fought it. Then the building collapsed."
+  },
+  {
+   "id": "5d3091baa7ee2910",
+   "text": "Fire Chief James Horan was among the dead."
+  },
+  {
+   "id": "06dca6eda5ec1807",
+   "text": "No building collapse killed more American firefighters until nine-eleven."
+  },
+  {
+   "id": "d83810a9ce4cbbb7",
+   "text": "Had you ever heard this story? Yes or no."
+  }
+ ],
+ "requested_at": 1797504973.470419
+}
