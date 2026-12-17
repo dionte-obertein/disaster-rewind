@@ -1,0 +1,210 @@
+{
+  "slug": "2026-12-22-chicago-stockyards-fire",
+  "event": "Chicago Union Stock Yards fire (1910)",
+  "event_date": "1910-12-22",
+  "theme": "Nature's fury",
+  "theme_note": "Off-theme: no strong, verifiable Dec 22 natural disaster found (Sunda Strait 2018 is too recent); best Dec 22 story, so the theme is not mentioned in the caption",
+  "hook_type": "shocking number",
+  "ending": "binary comment question",
+  "hook_label": "CHICAGO, 1910",
+  "pin": {
+    "place": "CHICAGO, ILLINOIS",
+    "date": "DEC 22, 1910"
+  },
+  "date_label": "DECEMBER 22, 1910",
+  "cover": {
+    "text": "THE HYDRANTS / WERE *OFF*",
+    "sub": "21 FIREFIGHTERS KILLED",
+    "line": 0,
+    "offset": 0.3,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "cobble",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 14,
+    "d": 8,
+    "h": 12,
+    "color": "#6e3a2c",
+    "style": "brick",
+    "sign": "WAREHOUSE 7"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 3,
+      "origin": "left",
+      "size": 1.0
+    },
+    {
+      "type": "collapse",
+      "at": 3.5
+    }
+  ],
+  "hook_s0": 2.9,
+  "impact_s0": 0.3,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 30,
+    "mode": "watch",
+    "era": "old",
+    "gap": 6
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.8,
+    "look": 0.5,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Twenty-one firefighters died at this fire."
+      },
+      {
+        "say": "And the hydrants? Shut off on purpose.",
+        "cap": "THE HYDRANTS WERE / SHUT OFF *ON PURPOSE*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "Why would a city turn off its water?",
+        "cap": "WHY TURN OFF / *THE WATER*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *STOCKYARDS* FIRE",
+      "lines": [
+        {
+          "say": "The Chicago stockyards fire, nineteen ten.",
+          "cap": "CHICAGO STOCKYARDS / DECEMBER *1910*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A meat warehouse, soaked in grease and fat.",
+        "cap": "SOAKED IN / *GREASE AND FAT*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "4 AM",
+        "top": "BEFORE DAWN"
+      },
+      "lines": [
+        {
+          "say": "The hydrants were shut off so they wouldn't freeze.",
+          "cap": "SHUT OFF SO THEY / *WOULDN'T FREEZE*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Fifty engine companies fought it. Then the building collapsed.",
+        "cap": "*50* ENGINE COMPANIES / THEN IT *COLLAPSES*"
+      },
+      {
+        "say": "Fire Chief James Horan was among the dead.",
+        "cap": "FIRE CHIEF *JAMES HORAN* / AMONG THE DEAD"
+      }
+    ],
+    "toll": {
+      "number": 21,
+      "label": "FIREFIGHTERS KILLED",
+      "sub": "AND 3 CIVILIANS",
+      "lines": [
+        {
+          "say": "No building collapse killed more American firefighters until nine-eleven.",
+          "cap": "NO DEADLIER COLLAPSE FOR / FIREFIGHTERS *UNTIL 9/11*"
+        },
+        {
+          "say": "Heard this story before? Yes or no.",
+          "cap": "HEARD THIS STORY? / *YES OR NO*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Chicago stockyards fire, December 22, 1910: before dawn, a fire believed to be electrical broke out in Warehouse 7 of Nelson Morris and Company at the Union Stock Yards, a meat warehouse soaked in grease and animal fat. About fifty engine companies responded, but the hydrants nearby had been shut off to keep them from freezing, which hampered the fight. Then one of the burning buildings collapsed with firefighters inside. Twenty-one firefighters, including Fire Chief James Horan, and three civilians were killed. Until September 11, 2001, no building collapse in American history had killed more firefighters. Had you ever heard this story? Yes or no in the comments.",
+    "hashtags": "#history #onthisday #disaster #chicago #firefighters"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 22, 1910, Union Stock Yards, Chicago; Warehouse 7 of Nelson Morris & Co.; before dawn, about 4 AM",
+      "sources": [
+        "en.wikipedia.org/wiki/Chicago_Union_Stock_Yards_fire_(1910) (Dec 22, Warehouse 7, Nelson Morris Company, first reported 4:09 a.m.)",
+        "dnainfo.com 2016-12-22 (Dec 22, 1910, Warehouse 7 of Nelson Morris and Co., firefighters arrived around 4 a.m.)",
+        "firehero.org NFFF memorial page (Dec 22, 1910, Warehouse 7, Nelson Morris & Company, early morning)",
+        "will.illinois.edu Illinois History Minute (before dawn Dec 22, 1910)"
+      ]
+    },
+    {
+      "claim": "21 firefighters and 3 civilians killed, including Fire Chief James Horan",
+      "sources": [
+        "wikipedia (21 firemen incl. Fire Chief James J. Horan + 3 civilians)",
+        "dnainfo (21 firefighters and 3 civilians; Horan died)",
+        "will.illinois.edu (21 firefighters incl. Chief James Horan, 3 civilians)",
+        "NFFF says 23 firefighters: outnumbered, 21 used"
+      ]
+    },
+    {
+      "claim": "Hydrants had been shut off to prevent freezing, hampering the firefighting",
+      "sources": [
+        "wikipedia",
+        "firehero.org NFFF",
+        "will.illinois.edu"
+      ]
+    },
+    {
+      "claim": "About 50 engine companies (and 7 hook and ladder companies) responded",
+      "sources": [
+        "wikipedia (fifty engine companies)",
+        "firehero.org (over fifty engine companies)",
+        "will.illinois.edu (fifty fire engine companies)"
+      ]
+    },
+    {
+      "claim": "Meat warehouse soaked in grease / animal fat",
+      "sources": [
+        "firehero.org (cured meat; wooden building soaked with animal fat)",
+        "dnainfo (meatpacking plant with flammables like grease and wood)"
+      ]
+    },
+    {
+      "claim": "Cause believed electrical (caption only, softened)",
+      "sources": [
+        "dnainfo (shorted electrical socket)",
+        "firehero.org (an electrical fire broke out)"
+      ]
+    },
+    {
+      "claim": "A burning building collapsed on the firefighters",
+      "sources": [
+        "wikipedia (one of the burning buildings collapsed with firefighters inside)",
+        "will.illinois.edu (a blazing building collapsed)",
+        "dnainfo (wall collapse)"
+      ]
+    },
+    {
+      "claim": "Deadliest building collapse for US firefighters until 9/11",
+      "sources": [
+        "wikipedia (deadliest building collapse until 9/11; Texas City 1947 killed more firefighters overall)",
+        "dnainfo (deadliest building collapse involving firefighters before 9/11)",
+        "firehero.org (deadliest building collapse for firefighter fatalities until 9/11)"
+      ]
+    },
+    {
+      "claim": "Cut: wall vs canopy detail (sources differ, so 'the building collapsed'); 'deep groan' and boxcars (single source); Horan pushing for high-pressure water mains (single source); 26.5 hours burning (single source); exact 4:09 time (only Wikipedia, so '4 AM')",
+      "sources": []
+    }
+  ]
+}

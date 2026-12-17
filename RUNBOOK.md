@@ -47,6 +47,7 @@ Copy the shape of `stories/2026-11-28-cocoanut-grove/spec.json`. For the `world`
     - `watch`: crowd stands and reacts (hands on heads) without running. Disasters watched from a distance (a launch, a stadium, a far explosion).
     - `sick`: slow hunched shuffle with coughing fits. Plagues, gas leaks, smog, poisonings.
     - `era`: "old" (hats, long coats, dresses) before about 1960, "modern" after.
+    - `gap` (added 2026-12-22, default 0): extra distance (units) between the hero and the crowd. Use ~6 with a building `collapse` so the debris never lands among the figures (a w14 d8 building's blocks spread ~3 to 5 units out). See `stories/2026-12-22-chicago-stockyards-fire/spec.json` (fire at 0, collapse at 3.5, `hook_s0` 2.9 so the collapse hits 0.6 s into the hook, `impact_s0` 0.3, crowd `watch` + `gap` 6).
     - `dress: false`: no dresses (soldiers, miners, sailors, work crews). Figures right in front of a camera are now hidden automatically so none fills the lens.
     - Ships: figures stand on the deck and run along it.
   - `sound` (optional): `{"calm": "murmur" | "cough" | "none", "panic": "screams" | "gasps" | "cough" | "none"}`. Defaults: flee = murmur then screams, watch = murmur then gasps, sick = coughs throughout. Pick what fits the real event: screams for panic and fires, gasps for something watched, coughing for disease or smoke or gas, none when silence is more respectful.

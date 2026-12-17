@@ -706,8 +706,9 @@ if (CR && (CR.count ?? 30) > 0) {
     else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
       if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
-      else if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + rnd() * 14; }
-      else { const a = rnd() * Math.PI * 2; const r = hero.R + 2.5 + rnd() * 4; x = Math.cos(a) * r; z = Math.sin(a) * r; }
+      // crowd.gap (added 2026-12-22, default 0): extra distance between the hero and the crowd, e.g. so a collapsing building's debris never lands among figures
+      else if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + (CR.gap || 0) + rnd() * 14; }
+      else { const a = rnd() * Math.PI * 2; const r = hero.R + 2.5 + (CR.gap || 0) + rnd() * 4; x = Math.cos(a) * r; z = Math.sin(a) * r; }
       scene.add(g);
     }
     const sc = 0.92 + rnd() * 0.16; g.scale.setScalar(sc);
