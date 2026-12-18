@@ -270,5 +270,18 @@
     "cover": "THE HYDRANTS / WERE OFF",
     "crowd": "watch, old (gap 6, clear of the collapse)",
     "sound": "none / gasps"
+  },
+  {
+    "event": "1972 Managua (Nicaragua) earthquake",
+    "event_date": "1972-12-23",
+    "slug": "2026-12-23-managua-earthquake",
+    "post_date": "2026-12-23",
+    "status": "scheduled",
+    "theme": "Nature's fury",
+    "hook_type": "open loop",
+    "ending": "seamless loop",
+    "cover": "A CAPITAL CITY / FELL AT MIDNIGHT",
+    "crowd": "flee, modern (gap 6, clear of the collapse)",
+    "sound": "none / screams"
   }
 ]
