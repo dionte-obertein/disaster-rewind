@@ -33,7 +33,7 @@ for (const k of ['hook', 'rewind', 'setup', 'detail', 'buildup', 'impact', 'toll
 const EFFECTS = (spec.effects || [{ type: 'fire', at: 0 }]).map(e => ({ at: 0, ...e }));
 const has = t => EFFECTS.find(e => e.type === t);
 const mainFx = EFFECTS[0].type;
-const DEF_HOOK_S0 = { fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
+const DEF_HOOK_S0 = { lahar: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
 const hookS0 = spec.hook_s0 ?? DEF_HOOK_S0[mainFx] ?? -0.6;
 const impactS0 = spec.impact_s0 ?? -0.8, impactSpeed = spec.impact_speed ?? 1;
 
@@ -341,6 +341,148 @@ if (HS.type === 'tank') {
     g.rotation.z = pitch - 0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = roll * (1 - k) + (SUB ? 0.14 : 0.08) * k;
     g.position.y = surf + swell * (1 - k) - (hero.Hh + 3) * Math.pow(k, 1.6);
   };
+} else if (HS.type === 'bridge' && HS.rail) {
+  // hero.rail (added 2026-12-24): low railway girder bridge on concrete piers over a river, a steam night express crossing it,
+  // and effect { type: 'lahar', at } = a volcanic mudflow surging down the river (upstream = -z) that knocks out one pier;
+  // the two spans beside it hinge down into the mud and the train runs off the edge down them. Cars sink out of sight in the mud
+  // (no people shown on the train). HS = { type: 'bridge', rail: true, river: 30, deck_y: 5, pier_gap: 10, cars: 9, speed: 16, stop: 59 }
+  const RIVER = HS.river || 30, DY = HS.deck_y || 5, PG = HS.pier_gap || 10, AX = RIVER + 6, BW = 3.2;
+  const lah = has('lahar'), LAT = lah ? lah.at : 1e9, LV = lah?.speed || 8, LH = lah?.height || 3.4;
+  const concrete = new THREE.MeshStandardMaterial({ color: 0x8a8780, roughness: 0.95 });
+  const girderMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#3c3f42'), roughness: 0.6, metalness: 0.5 });
+  const railMat = new THREE.MeshStandardMaterial({ color: 0x9a9ea2, roughness: 0.3, metalness: 0.9 });
+  const sleeperMat = new THREE.MeshStandardMaterial({ color: 0x3a2c22, roughness: 1 });
+  const ballastMat = new THREE.MeshStandardMaterial({ color: 0x4d4944, roughness: 1 });
+  // river (normal water) + banks
+  const river = new THREE.Mesh(new THREE.PlaneGeometry(RIVER * 2, 300), waterMat); river.rotation.x = -Math.PI / 2; river.position.y = 0.06; river.receiveShadow = true; scene.add(river);
+  for (const sd of [-1, 1]) { const bank = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.2, 300), new THREE.MeshStandardMaterial({ color: 0x4a3e30, roughness: 1 })); bank.position.set(sd * (RIVER + 0.6), 0.2, 0); bank.rotation.z = sd * 0.5; scene.add(bank); }
+  // track segment builder (deck + sleepers + rails), length L, centred on the group origin, top of the rails at y = 0.42
+  const trackSeg = (g, L, girders) => {
+    if (girders) for (const z of [-BW / 2 + 0.2, BW / 2 - 0.2]) { const gd = new THREE.Mesh(new THREE.BoxGeometry(L * 0.995, 1.5, 0.3), girderMat); gd.position.set(0, -0.6, z); gd.castShadow = true; g.add(gd);
+      for (let x = -L / 2 + 1; x < L / 2; x += 2) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.42), girderMat); st.position.set(x, -0.6, z + Math.sign(z) * 0.08); g.add(st); } }
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(L * 0.995, 0.25, BW - 0.4), girders ? girderMat : ballastMat); bed.position.y = 0.02; bed.receiveShadow = true; g.add(bed);
+    for (let x = -L / 2 + 0.35; x < L / 2; x += 0.7) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 2.3), sleeperMat); sl.position.set(x, 0.2, 0); g.add(sl); }
+    for (const z of [-0.6, 0.6]) { const r = new THREE.Mesh(new THREE.BoxGeometry(L, 0.14, 0.1), railMat); r.position.set(0, 0.34, z); g.add(r); }
+  };
+  // piers (the one at pier_x is knocked out by the lahar)
+  const PX = HS.pier_x ?? 0, piers = [];
+  for (let x = -AX + PG / 2 + 1; x < AX - 1; x += PG) {
+    const g = new THREE.Group(); g.position.set(x, 0, 0); scene.add(g);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, DY - 0.9, BW + 0.6), concrete); p.position.y = (DY - 0.9) / 2 - 0.4; p.castShadow = p.receiveShadow = true; g.add(p);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.4, BW + 1.0), concrete); cap.position.y = DY - 1.45; g.add(cap);
+    piers.push({ g, x, hit: Math.abs(x - PX) < 0.1 });
+  }
+  const pierXs = piers.map(p => p.x);
+  // spans between piers (and to the abutments); the two touching the lost pier hinge down
+  const spans = [], edges = [-AX, ...pierXs, AX];
+  for (let i = 0; i < edges.length - 1; i++) {
+    const a = edges[i], b = edges[i + 1], L = b - a, g = new THREE.Group(), inner = new THREE.Group(); scene.add(g); g.add(inner);
+    const leftOfPier = Math.abs(b - PX) < 0.1, rightOfPier = Math.abs(a - PX) < 0.1;
+    // pivot at the far end from the lost pier
+    const pv = leftOfPier ? a : rightOfPier ? b : (a + b) / 2; g.position.set(pv, DY, 0); inner.position.x = (a + b) / 2 - pv;
+    trackSeg(inner, L, true); spans.push({ g, drop: leftOfPier ? -1 : rightOfPier ? 1 : 0, L });
+  }
+  // abutments + approach embankments with track
+  for (const sd of [-1, 1]) {
+    const ab = new THREE.Mesh(new THREE.BoxGeometry(3, DY, BW + 2), concrete); ab.position.set(sd * (AX + 1.5), DY / 2 - 0.6, 0); ab.castShadow = true; scene.add(ab);
+    const len = 90, emb = new THREE.Mesh(new THREE.BoxGeometry(len, DY + 0.6, BW + 3), new THREE.MeshStandardMaterial({ color: 0x3f4a2c, roughness: 1 })); emb.position.set(sd * (AX + len / 2), (DY + 0.6) / 2 - 0.6, 0); emb.receiveShadow = true; scene.add(emb);
+    const tg = new THREE.Group(); tg.position.set(sd * (AX + len / 2), DY, 0); trackSeg(tg, len, false); scene.add(tg);
+  }
+  // ramp the train runs down once the span on its side has dropped (train comes from +x, moving toward -x)
+  const E = Math.min(...edges.filter(x => x > PX)), theta = Math.asin(clamp((DY - 0.2) / (E - PX), 0, 0.9));
+  // ---- the train: locomotive, tender, carriages (+ vans). car 0 = locomotive (front, facing -x)
+  const nCars = HS.cars ?? 9, cars = [], V0 = HS.speed || 16, QSTOP = HS.stop ?? 59;
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.5, metalness: 0.5 });
+  const redMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.car_color || '#6e2a22'), roughness: 0.7 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: 0.8 });
+  const winMat = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: new THREE.Color(0xffc77a), emissiveIntensity: TIME === 'night' ? 2.2 : 0.2 });
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6, metalness: 0.6 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xfff2cc), emissiveIntensity: 9 });
+  let off = 0;
+  const mk = (L, build) => { const g = new THREE.Group(); scene.add(g); build(g, L); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); cars.push({ g, L, off }); off += L + 0.35; };
+  const wheels = (g, L, r = 0.32) => { for (const x of [-L / 2 + 0.9, -L / 2 + 1.6, L / 2 - 1.6, L / 2 - 0.9]) for (const z of [-0.62, 0.62]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.12, 12), wheelMat); w.rotation.x = Math.PI / 2; w.position.set(x, r + 0.34, z); g.add(w); } };
+  mk(7.2, (g, L) => { // KA-style steam locomotive, front at -x
+    const boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, L * 0.62, 16), bodyMat); boiler.rotation.z = Math.PI / 2; boiler.position.set(-L * 0.12, 1.85, 0); g.add(boiler);
+    const smk = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.7, 16), bodyMat); smk.rotation.z = Math.PI / 2; smk.position.set(-L / 2 + 0.55, 1.85, 0); g.add(smk);
+    const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.7, 10), bodyMat); ch.position.set(-L / 2 + 0.75, 2.85, 0); g.add(ch);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), bodyMat); dome.position.set(-L * 0.1, 2.7, 0); g.add(dome);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.1, 2.1), bodyMat); cab.position.set(L / 2 - 1.0, 2.15, 0); g.add(cab);
+    const cr = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.15, 2.4), roofMat); cr.position.set(L / 2 - 1.0, 3.25, 0); g.add(cr);
+    const cw = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 2.12), winMat); cw.position.set(L / 2 - 1.2, 2.55, 0); g.add(cw);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(L, 0.35, 1.9), bodyMat); fr.position.set(0, 0.95, 0); g.add(fr);
+    const cow = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 1.8), bodyMat); cow.position.set(-L / 2 - 0.1, 0.75, 0); cow.rotation.z = -0.5; g.add(cow);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), lampMat); lamp.position.set(-L / 2 + 0.15, 2.75, 0); g.add(lamp);
+    wheels(g, L, 0.5);
+  });
+  mk(4.2, (g, L) => { const b = new THREE.Mesh(new THREE.BoxGeometry(L, 1.8, 2.1), bodyMat); b.position.y = 1.75; g.add(b); wheels(g, L); }); // oil tender
+  for (let i = 2; i < nCars; i++) mk(8.4, (g, L) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(L, 1.75, 2.2), redMat); b.position.y = 1.8; g.add(b);
+    const rf = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, L, 12, 1, false, -0.75, 1.5), roofMat); rf.rotation.z = Math.PI / 2; rf.rotation.y = 0; rf.position.y = 1.85; g.add(rf);
+    if (i < nCars - 1) for (const z of [-1.11, 1.11]) { const w = new THREE.Mesh(new THREE.BoxGeometry(L * 0.82, 0.48, 0.02), winMat); w.position.set(0, 2.15, z); g.add(w); }
+    wheels(g, L);
+  });
+  // path: d = distance travelled past the bridge edge E (negative = still on the far approach / bridge)
+  const dropK = s => smooth(LAT + 0.35, LAT + 1.1, s);
+  const pathAt = (d, s) => { const th = theta * dropK(s);
+    if (d <= 0 || th < 0.02) return [E - d, DY + 0.07, 0];
+    const L1 = E - PX; if (d <= L1) return [E - d * Math.cos(th), DY + 0.07 - d * Math.sin(th), 0];
+    const e1 = [E - L1 * Math.cos(th), DY + 0.07 - L1 * Math.sin(th)], th2 = 0.95, u = d - L1; return [e1[0] - u * Math.cos(th2), e1[1] - u * Math.sin(th2), 0]; };
+  // front travel q(s): brakes on at brake_at (the torch), stops at QSTOP past the edge
+  const A = V0 * V0 / (2 * (QSTOP + (HS.brake_lead ?? 20))), SB = LAT + 1.55 - ((HS.brake_lead ?? 20) / V0);
+  const qOf = s => { if (s < -10) return -(HS.static_q ?? 70) + Math.sin(IDLE_T * 0.15) * 1.5; // calm scenes: waiting far out on the approach
+    if (s < SB) return -(HS.brake_lead ?? 20) - V0 * (SB - s); const t = Math.min(s - SB, V0 / A); return -(HS.brake_lead ?? 20) + V0 * t - 0.5 * A * t * t; };
+  const smokeLocal = new THREE.Vector3(-7.2 / 2 + 0.75, 3.3, 0);
+  // the volcano far upstream (silhouette with a snow cap) + pine plantations on the banks
+  const volMat = new THREE.MeshStandardMaterial({ color: 0x2b2d33, roughness: 1, fog: false, flatShading: true, emissive: new THREE.Color(0x0d0f14), emissiveIntensity: 1 });
+  const snowM = new THREE.MeshStandardMaterial({ color: 0xb8c0cc, roughness: 0.9, fog: false, flatShading: true, emissive: new THREE.Color(0x2a3040), emissiveIntensity: 1 });
+  const jag = (geo, k) => { const pa = geo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), r = Math.hypot(x, z); if (r < 1) continue; const f = 1 + k * (Math.sin(Math.atan2(z, x) * 7) * 0.5 + HR(i % 29, 201) - 0.5); pa.setX(i, x * f); pa.setZ(i, z * f); } geo.computeVertexNormals(); return geo; };
+  const VZ = HS.volcano_z ?? -330, VX = HS.volcano_x ?? -60;
+  const vol = new THREE.Mesh(jag(new THREE.CylinderGeometry(22, 170, 120, 28, 3), 0.12), volMat); vol.position.set(VX, 55, VZ); scene.add(vol);
+  const cap = new THREE.Mesh(jag(new THREE.CylinderGeometry(22.5, 62, 44, 28, 1), 0.12), snowM); cap.position.set(VX, 93.5, VZ); scene.add(cap); const VS = HS.volcano_scale ?? 1; for (const m of [vol, cap]) { m.scale.setScalar(VS); m.position.y *= VS; }
+  const treeMat = new THREE.MeshStandardMaterial({ color: 0x1d2a1c, roughness: 1 });
+  for (let i = 0; i < 160; i++) { const sd = rnd() < 0.5 ? -1 : 1, x = sd * (RIVER + 8 + rnd() * 50), z = (rnd() - 0.5) * 220; if (Math.abs(z) < BW + 6) continue; if (sd < 0 && z > 0 && z < 60 && Math.abs(x) < RIVER + 30) continue;
+    const h = 3 + rnd() * 4, t = new THREE.Mesh(new THREE.ConeGeometry(0.9 + rnd() * 0.7, h, 7), treeMat); t.position.set(x, h / 2, z); t.castShadow = true; scene.add(t); }
+  // the lahar surface (mud), confined to the river, front travelling +z, reaching the bridge (z = 0) at the effect time
+  const LG = new THREE.PlaneGeometry(RIVER * 2 - 0.4, 280, 40, 220); LG.rotateX(-Math.PI / 2); LG.translate(0, 0, -100);
+  const lbase = Float32Array.from(LG.attributes.position.array);
+  const mud = new THREE.Mesh(LG, new THREE.MeshPhysicalMaterial({ color: 0x4a3c2c, roughness: 0.35, clearcoat: 0.4, clearcoatRoughness: 0.4, envMapIntensity: 0.6 })); mud.receiveShadow = true; scene.add(mud);
+  const lh = (x, z, s) => { const zf = LV * (s - LAT), dd = z - zf; if (dd > 3) return -1;
+    const edge = 1 - 0.55 * Math.pow(Math.abs(x) / RIVER, 4); let h = dd < 0 ? LH * (0.8 + 0.2 * Math.exp(dd / 8)) : LH * 1.25 * Math.exp(-((dd / 1.3) ** 2));
+    return h * edge + 0.22 * Math.sin(x * 0.7 + s * 3.1 + z * 0.2) * Math.sin(z * 0.5 - s * 4) + 0.1 * Math.sin(x * 2.3 - z * 1.9 + s * 7); };
+  Object.assign(hero, { R: 14, Hh: DY + 2, center: new THREE.Vector3(0, DY, 0), bridge: { TX: RIVER - 6, AX, DY, TH: 4, BW, RIVER, startSide: 1, rail: true, PX, E }, w: 2 * AX, d: BW, lahar: lh });
+  const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+  hero.update = (s) => {
+    // mud
+    mud.visible = s > LAT - 25; if (mud.visible) { const a = LG.attributes.position.array; for (let i = 0; i < a.length; i += 3) { const h = lh(lbase[i], lbase[i + 2], s); a[i + 1] = h > 0.05 ? h : -0.6; } LG.attributes.position.needsUpdate = true; LG.computeVertexNormals(); }
+    // spray: the churning front + around the piers once the mud is through
+    if (s > LAT - 6) { const zf = LV * (s - LAT); for (let i = 0; i < 300; i++) { const L = 1.1, age = (((s + HR(i, 171) * 10 * L) % L) + L) % L, u = age / L, x = (HR(i, 172) - 0.5) * RIVER * 1.9;
+      if (zf < -150 || zf > 90) break; const g = 0.32 + 0.18 * HR(i, 175); SMOKE.add(x, LH * 1.1 + u * 3.2 * HR(i, 173), zf + u * 2.5 - 1, 1.4 + u * 3, g * 1.15, g, g * 0.8, 0.4 * (1 - u)); } }
+    if (s > LAT) for (let i = 0; i < 140; i++) { const px = pierXs[i % pierXs.length], L = 0.9, age = (((s + HR(i, 181) * 10 * L) % L) + L) % L, u = age / L;
+      if (Math.abs(px - PX) < 0.1 && s > LAT + 1.5) continue; const g = 0.36; SMOKE.add(px + (HR(i, 182) - 0.5) * 2.5, LH + u * 1.8, 1.8 + u * 3, 0.8 + u * 1.8, g * 1.1, g, g * 0.8, 0.35 * (1 - u) * smooth(LAT, LAT + 0.5, s)); }
+    // pier knocked over downstream, spans hinge down
+    for (const p of piers) if (p.hit) { const k = smooth(LAT + 0.1, LAT + 1.3, s); p.g.rotation.x = 1.35 * k; p.g.position.set(p.x, -2.5 * k, 3 * k); p.g.visible = k < 0.98; }
+    const dk = dropK(s);
+    for (const sp of spans) if (sp.drop) sp.g.rotation.z = sp.drop * theta * dk * (sp.drop > 0 ? 1 : 0.9);
+    // train
+    const q = qOf(s);
+    for (const c of cars) {
+      const df = q - c.off, dr = df - c.L, pf = pathAt(df, s), pr = pathAt(dr, s);
+      _a.set(...pf); _b.set(...pr); c.g.position.copy(_a).add(_b).multiplyScalar(0.5);
+      c.g.rotation.set(0, 0, Math.atan2(pr[1] - pf[1], pr[0] - pf[0]));
+      const sunk = c.g.position.y < -1.2; c.g.visible = !sunk;
+      // brown splash where a car meets the mud
+      if (!sunk && Math.min(pf[1], pr[1]) < LH + 0.6 && s > LAT) for (let i = 0; i < 26; i++) { const L = 0.8, age = (((s + HR(i, 191 + c.off) * 10 * L) % L) + L) % L, u = age / L, ex = pf[1] < pr[1] ? pf[0] : pr[0];
+        SMOKE.add(ex + (HR(i, 192) - 0.5) * 3, LH + u * 3, (HR(i, 193) - 0.5) * 3, 1 + u * 2, 0.5, 0.44, 0.36, 0.4 * (1 - u)); }
+    }
+    // locomotive smoke + steam
+    if (cars[0].g.visible) for (let i = 0; i < 120; i++) { const L = 3, age = (((s + HR(i, 161) * 10 * L) % L) + L) % L, u = age / L; _a.copy(smokeLocal); cars[0].g.localToWorld(_a);
+      const g = 0.16 + 0.1 * HR(i, 162); SMOKE.add(_a.x + u * 4, _a.y + u * 3.5, _a.z - u * 1.5, 0.6 + u * 2.6, g, g, g, 0.45 * (1 - u)); }
+    // headlamp pool on the track
+    headLight.position.copy(cars[0].g.position).add(new THREE.Vector3(-4.5, 2.4, 0)); headLight.visible = cars[0].g.visible;
+  };
+  const headLight = new THREE.PointLight(0xfff0c8, TIME === 'night' ? 35 : 10, 22, 1.6); scene.add(headLight);
+  scene.fog.near *= 1.3; scene.fog.far *= 1.4;
+  if (TIME === 'night') { const moon = new THREE.DirectionalLight(0xa8b8e0, 1.1); moon.position.set(-40, 60, 50); scene.add(moon); scene.add(new THREE.AmbientLight(0x8090b0, 0.35)); }
 } else if (HS.type === 'bridge') {
   // eyebar-chain suspension bridge over a river (bridge runs along x, river flows along z, river banks at |x| = RIVER)
   // HS = { type: 'bridge', span, side, deck_y, tower_h, width, color, cars, start: 'right' | 'left' }
@@ -524,7 +666,7 @@ if (SETTING === 'mountain') {
 } else if (HS.type === 'bridge') {
   // two riverside towns on the banks, nothing in the river or on the approach roads
   const BR = hero.bridge;
-  for (let i = 0; i < 130; i++) {
+  if (!BR.rail) for (let i = 0; i < 130; i++) {
     const sd = rnd() < 0.5 ? -1 : 1, x = sd * (BR.RIVER + 6 + rnd() * 60), z = (rnd() - 0.5) * 200;
     if (Math.abs(z) < BR.BW + 3 || (sd === -1 && z > 0 && z < 70 && Math.abs(x) < BR.RIVER + 30)) continue;
     addBuilding(x, z, 3 + rnd() * 5, 3 + rnd() * 5, 3 + rnd() * 6);
@@ -705,7 +847,8 @@ if (CR && (CR.count ?? 30) > 0) {
     if (onRam) { x = lerp(-0.4, 0.15, rnd()) * rammer.L; z = (rnd() - 0.5) * rammer.B * 0.55; y = rammer.FB; rammer.g.add(g); }
     else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
-      if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
+      if (hero.bridge?.rail) { const d = 16 + rnd() * 9; x = -hero.bridge.RIVER - 26 + 0.87 * d + (rnd() - 0.5) * 2; z = 31 - 0.49 * d + (rnd() - 0.5) * 5; x = Math.min(x, -hero.bridge.RIVER - 1.5); } // rail bridge: a few people on the near bank by the line
+      else if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
       // crowd.gap (added 2026-12-22, default 0): extra distance between the hero and the crowd, e.g. so a collapsing building's debris never lands among figures
       else if (rnd() < 0.72) { x = (rnd() - 0.5) * Math.min(2 * hero.R + 4, 11); z = front + 2.5 + (CR.gap || 0) + rnd() * 14; }
       else { const a = rnd() * Math.PI * 2; const r = hero.R + 2.5 + (CR.gap || 0) + rnd() * 4; x = Math.cos(a) * r; z = Math.sin(a) * r; }
@@ -873,6 +1016,8 @@ function setWorld(s) {
           SMOKE.add(hx + Math.cos(th) * vh * age, y, hz + Math.sin(th) * vh * age, 0.5 + u * 1.6, 0.9, 0.93, 0.95, 0.45 * (1 - u));
         }
       }
+    } else if (fx.type === 'lahar') {
+      if (se > -0.3) shake = Math.max(shake, 0.1 * smooth(-0.3, 0.2, se) * Math.exp(-Math.max(0, se) * 0.35));
     } else if (fx.type === 'flood' && flood) {
       if (se > 0) {
         shake = Math.max(shake, 0.12 * Math.exp(-se * 0.6));
@@ -999,7 +1144,7 @@ function drawLines(name, t, y0, size = 96, gap = 150, opt = {}) {
 
 // ---------- audio cues ----------
 const cues = []; const cue = (name, t, type, extra = {}) => cues.push({ t: +(SD[name].start + t).toFixed(3), type, ...extra });
-const FX_CUE = { fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
+const FX_CUE = { fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
 function fxCues(name, s0, dur) {
   for (const fx of EFFECTS) {
     const tAt = fx.at - s0; const types = FX_CUE[fx.type] || [];
@@ -1055,8 +1200,18 @@ if (hero.bridge) { // bridge: cameras from the near (-x) bank, the collapse star
     impact: (t, sh) => ({ pos: [-B.RIVER - 22 + sh * Math.sin(t * 50), 7 - t * 0.15, 46 - t * 0.5], look: [2, 12, 0], fov: 50 }),
   });
 }
+if (hero.bridge?.rail) { // rail bridge (lahar): cameras from the near (-x) bank downstream, a volcano shot for the detail
+  const B = hero.bridge;
+  Object.assign(CAM, {
+    hook: (t, sh) => { const HC = spec.hook_cam || {}; return { pos: [-B.RIVER - 26 + t * 0.5 + sh * Math.sin(t * 61), 4.5 * (HC.height ?? 1) + sh * Math.sin(t * 47), 31 * (HC.dist ?? 1) - t * 0.3], look: [2, 8 * (HC.look ?? 1) + sh * 2 * Math.sin(t * 37), -2], fov: 36 }; },
+    setup: t => ({ pos: [-75 + t * 1.2, 32 - t * 0.3, 70], look: [0, 12, -40], fov: 50 }),
+    detail: t => ({ pos: [-20 + t * 0.3, 6, 40 - t * 0.6], look: [spec.hero.volcano_x ?? -60, 120 * (spec.hero.volcano_scale ?? 1), spec.hero.volcano_z ?? -330], fov: 46 }),
+    buildup: t => ({ pos: [-B.AX - 6 + t * 1.0, B.DY + 2.2, 2.4], look: [30, B.DY + 1.5, 0], fov: 48 }),
+    impact: (t, sh) => ({ pos: [-58 + t * 0.6 + sh * Math.sin(t * 50), 10 - t * 0.2, 26 - t * 0.3], look: [4, 2, -2], fov: 44 }),
+  });
+}
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
-const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
+const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
 function drawCover(t) {
   if (!COV || t < COV.t || t > COV.end) return;
@@ -1138,7 +1293,7 @@ function frame(si, t, fno) {
   } else if (sc === 'toll') {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, ACCENT_BG[0]); g.addColorStop(1, ACCENT_BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // drifting ash / bubbles
-    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (['flood', 'sink', 'ram'].includes(mainFx) ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (['flood', 'lahar', 'sink', 'ram'].includes(mainFx) ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
     const ctaT = D - CTA;
     if (t < ctaT) {
       const T = SC.toll; const n = Math.round((T.number || 0) * easeOut(clamp((t - 0.2) / 1.0)));

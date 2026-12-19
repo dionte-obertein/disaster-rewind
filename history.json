@@ -283,5 +283,18 @@
     "cover": "A CAPITAL CITY / FELL AT MIDNIGHT",
     "crowd": "flee, modern (gap 6, clear of the collapse)",
     "sound": "none / screams"
+  },
+  {
+    "event": "Tangiwai disaster (lahar and rail bridge collapse)",
+    "event_date": "1953-12-24",
+    "slug": "2026-12-24-tangiwai",
+    "post_date": "2026-12-24",
+    "status": "scheduled",
+    "theme": "Nature's fury",
+    "hook_type": "contradiction",
+    "ending": "haunting final fact",
+    "cover": "A CRATER LAKE / BURST",
+    "crowd": "watch, old (10 on the near bank, no dresses)",
+    "sound": "none / gasps + lahar roar"
   }
 ]
