@@ -296,5 +296,18 @@
     "cover": "A CRATER LAKE / BURST",
     "crowd": "watch, old (10 on the near bank, no dresses)",
     "sound": "none / gasps + lahar roar"
+  },
+  {
+    "event": "Cyclone Tracy destroys Darwin",
+    "event_date": "1974-12-25",
+    "slug": "2026-12-25-cyclone-tracy",
+    "post_date": "2026-12-25",
+    "status": "scheduled",
+    "theme": "Nature's fury",
+    "hook_type": "this really happened",
+    "ending": "could it happen today (modern tie-in)",
+    "cover": "CHRISTMAS / BLOWN AWAY",
+    "crowd": "flee, modern (hide_dist 7.5)",
+    "sound": "none / screams + storm wind and rain"
   }
 ]

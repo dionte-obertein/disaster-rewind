@@ -1,0 +1,208 @@
+{
+  "slug": "2026-12-25-cyclone-tracy",
+  "event": "Cyclone Tracy destroys Darwin",
+  "event_date": "1974-12-25",
+  "theme": "Nature's fury",
+  "hook_type": "this really happened",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "DARWIN, 1974",
+  "pin": {
+    "place": "DARWIN, AUSTRALIA",
+    "date": "DEC 25, 1974"
+  },
+  "date_label": "CHRISTMAS EVE, 1974",
+  "cover": {
+    "text": "CHRISTMAS / *BLOWN AWAY*",
+    "sub": "DARWIN, 1974",
+    "line": 0,
+    "offset": 1.4,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "asphalt",
+    "water": "none",
+    "rain": true
+  },
+  "hero": {
+    "type": "building",
+    "w": 12,
+    "d": 8,
+    "h": 5.5,
+    "color": "#d8d0bd",
+    "style": "plaster"
+  },
+  "effects": [
+    {
+      "type": "cyclone",
+      "at": 0,
+      "pre": 0.3,
+      "walls": 0.55
+    }
+  ],
+  "hook_s0": 0.9,
+  "impact_s0": 0.6,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 24,
+    "mode": "flee",
+    "era": "modern",
+    "gap": 2,
+    "hide_dist": 7.5
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.3,
+    "look": 2.6,
+    "height": 1.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "On Christmas, a whole city was torn apart."
+      },
+      {
+        "say": "Seven in ten homes wrecked. This really happened.",
+        "cap": "7 IN 10 HOMES / *WRECKED*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one storm erase a city?",
+        "cap": "HOW DOES ONE STORM / ERASE *A CITY*?"
+      }
+    ],
+    "setup": {
+      "title": "CYCLONE *TRACY*",
+      "lines": [
+        {
+          "say": "Darwin, Christmas Eve, nineteen seventy-four.",
+          "cap": "DEC 24, 1974 / *DARWIN, AUSTRALIA*"
+        },
+        {
+          "say": "But this city had been fooled once.",
+          "cap": "THIS CITY HAD BEEN / *FOOLED ONCE*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Weeks earlier, Cyclone Selma veered away.",
+        "cap": "WEEKS EARLIER, *SELMA* / VEERED AWAY"
+      },
+      {
+        "say": "So when Tracy came, many shrugged it off.",
+        "cap": "MANY *SHRUGGED IT OFF*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "from": 0,
+        "to": 217,
+        "suffix": " KM/H",
+        "top": "DARWIN AIRPORT GAUGE",
+        "size": 240
+      },
+      "lines": [
+        {
+          "say": "The airport gauge hit two hundred seventeen, then debris destroyed it.",
+          "cap": "THEN DEBRIS / *DESTROYED IT*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Roofs peeled away. Whole streets were flattened.",
+        "cap": "ROOFS PEELED AWAY. / *STREETS FLATTENED*"
+      }
+    ],
+    "toll": {
+      "number": 66,
+      "label": "PEOPLE KILLED",
+      "sub": "30,000+ EVACUATED",
+      "lines": [
+        {
+          "say": "Could it happen today?",
+          "cap": "COULD IT HAPPEN *TODAY*?"
+        },
+        {
+          "say": "Darwin rebuilt, with roofs tied down.",
+          "cap": "REBUILT WITH ROOFS / *TIED DOWN*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "Cyclone Tracy, December 25, 1974: in the early hours of Christmas Day, a small but violent cyclone hit Darwin, in Australia's Northern Territory. Weeks earlier, Cyclone Selma had been forecast to hit the city and turned away, and on Christmas Eve many people didn't take the warnings seriously. The airport's anemometer recorded a gust of 217 km/h before flying debris destroyed it, and around 70 percent of Darwin's homes were destroyed or badly damaged. 66 people were killed (some counts say 71), and more than 30,000 people were evacuated, much of it by airlift. Darwin was rebuilt to tougher cyclone building rules, with roofs tied down and walls built to resist flying debris. Theme week: Nature's fury.",
+    "hashtags": "#history #onthisday #disaster #darwin #cyclonetracy"
+  },
+  "fact_check": [
+    {
+      "claim": "Cyclone Tracy struck Darwin in the early hours of Christmas Day, 25 December 1974 (Christmas Eve night into Christmas morning)",
+      "sources": [
+        "Bureau of Meteorology bom.gov.au/cyclone/history/tracy.shtml (early on Christmas Day)",
+        "National Archives of Australia fact sheet (eye passed over Darwin between midnight and 7am on Christmas morning)",
+        "National Museum of Australia defining moments (early hours of Christmas Day 1974)",
+        "BoM blog 'Remembering cyclone Tracy' (eye passed over around 4 am)"
+      ]
+    },
+    {
+      "claim": "About 70% (seven in ten) of homes destroyed or badly damaged",
+      "sources": [
+        "National Archives of Australia (70% of Darwin's homes destroyed or severely damaged)",
+        "Wikipedia Cyclone Tracy (more than 70% of buildings and 80% of houses destroyed, citing ABC News and BoM)",
+        "UNSW Newsroom 2025 (about 70% of the city's buildings flattened)",
+        "NMA (80 per cent of the city devastated)"
+      ]
+    },
+    {
+      "claim": "Cyclone Selma, weeks earlier, was forecast to hit Darwin and turned away; this made residents slack about Tracy's warnings",
+      "sources": [
+        "BoM blog 'Remembering cyclone Tracy: lessons from a perfect storm' (Selma about three weeks before, predicted to hit Darwin, turned back out to sea; false sense of security; 'slack attitude to the warnings')",
+        "Wikipedia Cyclone Tracy (Selma predicted to hit Darwin earlier in December, turned away; residents slow to take Tracy seriously, many at Christmas parties)",
+        "BoM tracy.shtml (many caught unprepared, possibly because it was Christmas Eve)"
+      ]
+    },
+    {
+      "claim": "Darwin Airport anemometer recorded 217 km/h before flying debris destroyed it",
+      "sources": [
+        "BoM tracy.shtml (217 km/h before the instrument was destroyed)",
+        "BoM blog (recorded 217 km/h 'before it was wrecked by flying debris')",
+        "NAA (217 km/h before the anemometer was destroyed)",
+        "NMA (217 km/h before the anemometer was destroyed)"
+      ]
+    },
+    {
+      "claim": "66 people killed",
+      "sources": [
+        "BoM tracy.shtml (45 in the city and 21 at sea, 66)",
+        "NAA fact sheet (66 people)",
+        "NMA (66 people killed)",
+        "Wikipedia (66 per MAGNT 2023; a 2005 figure of 71 included double counts) - caption notes some counts say 71 (UNSW, BoM blog)"
+      ]
+    },
+    {
+      "claim": "More than 30,000 people evacuated, much of it by airlift",
+      "sources": [
+        "Wikipedia (35,362 evacuated 26 to 31 December, 25,628 by air)",
+        "NMA (more than 36,000 people left Darwin)",
+        "UNSW (more than 30,000 evacuated; largest airlift in Australia's history)"
+      ]
+    },
+    {
+      "claim": "Rebuilt to cyclone code: roofs tied down, walls clad against flying debris",
+      "sources": [
+        "NMA (new national standards: buildings clad against flying debris, roofs tied to their foundations)",
+        "UNSW (rebuilding followed cyclone-resistant standards: roofing iron screwed not nailed, cladding to resist airborne debris)",
+        "Wikipedia (city rebuilt 'to cyclone code', citing The Canberra Times 1975)"
+      ]
+    },
+    {
+      "claim": "Cut/softened: exact gust time (3:05 am, one source) not used ('overnight'); peak estimated gusts of 240 to 300 km/h not used; death toll kept at the official 66 with 71 noted in caption; 'by sunrise' avoided, said 'in one night'; Selma said 'veered away' (forecast to hit, turned back out to sea)",
+      "sources": []
+    }
+  ]
+}

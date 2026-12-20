@@ -33,7 +33,7 @@ for (const k of ['hook', 'rewind', 'setup', 'detail', 'buildup', 'impact', 'toll
 const EFFECTS = (spec.effects || [{ type: 'fire', at: 0 }]).map(e => ({ at: 0, ...e }));
 const has = t => EFFECTS.find(e => e.type === t);
 const mainFx = EFFECTS[0].type;
-const DEF_HOOK_S0 = { lahar: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
+const DEF_HOOK_S0 = { cyclone: 1.2, lahar: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
 const hookS0 = spec.hook_s0 ?? DEF_HOOK_S0[mainFx] ?? -0.6;
 const impactS0 = spec.impact_s0 ?? -0.8, impactSpeed = spec.impact_speed ?? 1;
 
@@ -189,6 +189,20 @@ const repTex = (t, rx, ry) => { const c = t.clone(); c.wrapS = c.wrapT = THREE.R
 const roofMat = new THREE.MeshStandardMaterial({ color: 0x2e2a27, roughness: 0.95 });
 const corniceMat = new THREE.MeshStandardMaterial({ color: ERA_OLD ? 0x6b6258 : 0x8a8680, roughness: 0.8 });
 const chimMat = new THREE.MeshStandardMaterial({ color: 0x5a3a2c, roughness: 0.9 });
+// effect 'cyclone' (added 2026-12-20): every roof gets a corrugated-iron sheet roof that the wind tears off and carries away (+x = downwind)
+const CYC = EFFECTS.find(e => e.type === 'cyclone');
+const tinTex = canvasTex(256, 64, (g, w, h) => { for (let x = 0; x < w; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, '#6d7377'); gr.addColorStop(0.5, '#c4c9cc'); gr.addColorStop(1, '#6d7377'); g.fillStyle = gr; g.fillRect(x, 0, 8, h); } g.fillStyle = 'rgba(120,70,40,0.18)'; for (let i = 0; i < 40; i++) g.fillRect(rnd() * w, rnd() * h, 6 + rnd() * 20, 2 + rnd() * 6); });
+const tinMat = new THREE.MeshStandardMaterial({ map: tinTex, color: 0xb8bcbe, roughness: 0.45, metalness: 0.55, side: THREE.DoubleSide });
+if (TIME === 'night') { tinMat.emissive = new THREE.Color(0x3a4046); tinMat.emissiveMap = tinTex; tinMat.emissiveIntensity = 0.8; }
+const cycRoofs = []; // { m, x, y, z, rz, delay, r1, r2, r3 }
+function addTinRoof(x, z, w, d, h, delay) {
+  const n = Math.max(1, Math.round(w / 2.2)), sw = (w + 0.4) / n;
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sw * 0.98, 0.07, d + 0.4), tinMat); m.castShadow = true;
+    const xx = x - (w + 0.4) / 2 + sw * (i + 0.5); m.position.set(xx, h + 0.32, z); scene.add(m);
+    cycRoofs.push({ m, x: xx, y: h + 0.32, z, delay: delay + i * (0.12 + rnd() * 0.2), r1: rnd(), r2: rnd(), r3: rnd() });
+  }
+}
 function addBuilding(x, z, w, d, h) {
   const tt = townTex[(rnd() * townTex.length) | 0]; const lit = TIME === 'night' || TIME === 'dusk';
   const rx = Math.max(1, Math.round(Math.max(w, d) / 6 * 2) / 2), ry = Math.max(0.5, Math.round(h / 6.4 * 2) / 2);
@@ -198,9 +212,10 @@ function addBuilding(x, z, w, d, h) {
   const c = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.3, d + 0.35), corniceMat); c.position.set(x, h + 0.05, z); c.castShadow = true; scene.add(c);
   const c2 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.12, d + 0.18), corniceMat); c2.position.set(x, h - 0.25, z); scene.add(c2);
   const top = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.05, d - 0.1), roofMat); top.position.set(x, h + 0.22, z); scene.add(top);
-  const nc = rnd() < 0.7 ? 1 + (rnd() * 2 | 0) : 0;
+  const nc = CYC ? 0 : rnd() < 0.7 ? 1 + (rnd() * 2 | 0) : 0;
   for (let k = 0; k < nc; k++) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1 + rnd() * 0.8, 0.45), chimMat); ch.position.set(x + (rnd() - 0.5) * (w - 1), h + 0.6, z + (rnd() - 0.5) * (d - 1)); ch.castShadow = true; scene.add(ch); }
-  if (!ERA_OLD && rnd() < 0.25 && h > 4) { const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.2, 12), new THREE.MeshStandardMaterial({ color: 0x6b5340, roughness: 0.9 })); tk.position.set(x + (rnd() - 0.5) * (w - 2), h + 1.4, z); tk.castShadow = true; scene.add(tk); }
+  if (!ERA_OLD && rnd() < 0.25 && h > 4 && !CYC) { const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.2, 12), new THREE.MeshStandardMaterial({ color: 0x6b5340, roughness: 0.9 })); tk.position.set(x + (rnd() - 0.5) * (w - 2), h + 1.4, z); tk.castShadow = true; scene.add(tk); }
+  if (CYC && Math.hypot(x, z) < 70 && rnd() < 0.85) addTinRoof(x, z, w, d, h, 0.3 + rnd() * 7 + Math.max(0, x + 40) * 0.02);
 }
 
 // ---------- particles (stateless, driven by time) ----------
@@ -601,6 +616,9 @@ if (HS.type === 'tank') {
   }
   const trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.4, d + 0.4), new THREE.MeshStandardMaterial({ color: 0x2e2622, roughness: 0.8 }));
   trim.position.y = ht + 0.2; trim.castShadow = true; scene.add(trim);
+  if (CYC) addTinRoof(0, 0, w, d, ht, 0);
+  // cyclone: after the roof goes, some top-row wall blocks are torn off and carried downwind (+x)
+  const cycWall = CYC ? blocks.filter(b => b.iy === ny - 1 && ny > 1 && b.r3 < (CYC.walls ?? 0.55)) : [];
   let sign = null, awning = null;
   if (HS.sign) {
     const sw = Math.min(w * 0.75, 2 + HS.sign.length * 0.55), sh = 1.3;
@@ -624,6 +642,17 @@ if (HS.type === 'tank') {
     mat.emissive.setRGB(1, 0.72 - 0.35 * char, 0.4 - 0.3 * char);
     mat.emissiveIntensity = (TIME === 'night' ? 0.55 : 0) + F * 4.0 * (0.85 + 0.15 * Math.sin(s * 23));
     if (sign) { sign.material.emissiveIntensity = (TIME === 'night' ? 0.9 : 0.15) * (1 - char * 0.9); }
+    if (CYC) {
+      const cs = s - CYC.at;
+      for (const b of cycWall) {
+        const t = cs - 2.2 - b.r1 * 3.5;
+        if (t <= 0) { b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(0, 0, 0); b.m.visible = true; continue; }
+        const k = Math.min(t, 0.4) / 0.4; const tt = Math.max(0, t - 0.4);
+        b.m.position.set(b.x + 0.4 * k + 14 * tt * tt + 6 * tt, b.y + 0.6 * k + 3 * tt * (0.5 + b.r2) - 1.2 * tt * tt * b.r3, b.z + (b.r2 - 0.5) * 6 * tt);
+        b.m.rotation.set(tt * 4 * b.r2, tt * 2 * b.r3, -0.5 * k - tt * 5 * b.r1); b.m.visible = b.m.position.x < 140;
+      }
+      { const t = Math.max(0, cs - 1.8); trim.position.set(10 * t * t + 3 * t, ht + 0.2 + 4 * t, 0); trim.rotation.set(t * 0.8, 0, -t * 1.5); trim.visible = trim.position.x < 140; }
+    }
     if (!col) return;
     const cs = s - col.at;
     for (const b of blocks) {
@@ -904,6 +933,62 @@ if (CR && (CR.count ?? 30) > 0) {
   };
 }
 
+// ---------- cyclone (added 2026-12-20): palms bending, flying roof sheets, wind-driven mist, lightning ----------
+const cyc = { update: () => ({ flash: 0, shake: 0 }), palms: [] };
+if (CYC) {
+  cyc.light = new THREE.DirectionalLight(0xcfe0ff, 0); cyc.light.position.set(-20, 60, 30); scene.add(cyc.light); // lightning
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5b4a3a, roughness: 1 });
+  const frondMat = new THREE.MeshStandardMaterial({ color: 0x2f5a2a, roughness: 0.9, side: THREE.DoubleSide });
+  const fGeo = new THREE.PlaneGeometry(0.55, 2.4); fGeo.translate(0, 1.2, 0);
+  const addPalm = (x, z) => {
+    const root = new THREE.Group(); root.position.set(x, 0, z); scene.add(root);
+    const segs = []; let parent = root; const n = 5, L = 1.0 + rnd() * 0.35;
+    for (let i = 0; i < n; i++) { const g = new THREE.Group(); g.position.y = i ? L : 0; parent.add(g); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.13 - i * 0.012, 0.16 - i * 0.012, L, 7), trunkMat); m.position.y = L / 2; m.castShadow = true; g.add(m); segs.push(g); parent = g; }
+    const crown = new THREE.Group(); crown.position.y = L; parent.add(crown);
+    const fronds = []; for (let k = 0; k < 9; k++) { const a = new THREE.Group(); a.rotation.y = k / 9 * 6.283 + rnd() * 0.3; crown.add(a); const f = new THREE.Mesh(fGeo, frondMat); f.rotation.x = 1.0 + rnd() * 0.3; f.castShadow = true; a.add(f); fronds.push({ a, f, base: f.rotation.x, ay: a.rotation.y }); }
+    cyc.palms.push({ root, segs, crown, fronds, ph: rnd() * 6.283 });
+  };
+  const AVc = hero.R + 4;
+  for (let z = AVc + 1; z < 72; z += 7 + rnd() * 3) for (const sd of [-1, 1]) if (rnd() < 0.8) addPalm(sd * (4.3 + rnd() * 0.3), z + rnd() * 2);
+  for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = hero.R + 6 + rnd() * 34, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > AVc - 2 && Math.abs(x) < 10) continue; addPalm(x, z); }
+  const SN = 150, sheets = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.05, 0.85), tinMat, SN); sheets.castShadow = true; scene.add(sheets);
+  const dm = new THREE.Object3D();
+  cyc.update = (s) => {
+    const se = s - CYC.at, k = smooth(-0.5, 1.5, se), pre = CYC.pre ?? 0.3, wind = Math.max(pre, k);
+    const gust = 0.5 + 0.5 * Math.sin(IDLE_T * 2.3) * Math.sin(IDLE_T * 0.9 + 1);
+    for (const p of cyc.palms) {
+      const bend = 0.06 + wind * (0.45 + 0.2 * gust) + 0.05 * Math.sin(IDLE_T * 3 + p.ph);
+      p.segs.forEach((g, i) => { g.rotation.z = -bend / p.segs.length * (0.6 + i * 0.25); });
+      for (const f of p.fronds) { const toward = Math.cos(f.ay - Math.PI / 2); // fronds facing upwind fold over the crown, all stream downwind
+        f.f.rotation.x = f.base + wind * (0.4 - 0.9 * toward) + 0.12 * Math.sin(IDLE_T * 9 + f.ay * 3 + p.ph) * (0.3 + wind); }
+    }
+    for (const r of cycRoofs) {
+      const t = se - r.delay;
+      if (t <= 0) { r.m.position.set(r.x, r.y, r.z); r.m.rotation.set(0, 0, se > -3 ? 0.03 * Math.sin(IDLE_T * 31 + r.r1 * 20) * smooth(-3, 0, se) : 0); r.m.visible = true; continue; }
+      const kk = Math.min(t, 0.35) / 0.35, tt = Math.max(0, t - 0.35);
+      r.m.position.set(r.x + 0.3 * kk + (7 + 4 * r.r1) * tt + 9 * tt * tt, r.y + 0.5 * kk + (4 + 6 * r.r2) * tt - 0.6 * tt * tt, r.z + (r.r3 - 0.5) * 9 * tt);
+      r.m.rotation.set(tt * (2 + 4 * r.r2), tt * 3 * r.r3, -0.9 * kk - tt * (4 + 5 * r.r1));
+      r.m.visible = r.m.position.x < 150 && r.m.position.y < 70;
+    }
+    for (let i = 0; i < SN; i++) { // sheets of roofing iron hurled across the town, well above head height
+      const L = 2.0 + HR(i, 161) * 1.4, age = (((se + HR(i, 162) * 10 * L) % L) + L) % L, u = age / L;
+      const on = se > 0.2 && HR(i, 163) < smooth(0.2, 3.5, se) * (CYC.debris ?? 1);
+      if (!on) { dm.scale.setScalar(0); }
+      else { dm.position.set(-90 + u * 190, 3.2 + HR(i, 164) * 18 + Math.sin(u * 7 + i) * 1.6, -55 + HR(i, 165) * 75); dm.rotation.set(age * 5 * HR(i, 166) + i, age * 3, age * 7 * HR(i, 167)); dm.scale.setScalar(0.6 + HR(i, 168) * 0.9); }
+      dm.updateMatrix(); sheets.setMatrixAt(i, dm.matrix);
+    }
+    sheets.instanceMatrix.needsUpdate = true;
+    const g = TIME === 'night' ? 0.32 : 0.7;
+    for (let i = 0; i < 420; i++) { // wind-driven spray and mist streaming downwind
+      const L = 1.1 + HR(i, 171) * 0.8, age = (((s + HR(i, 172) * 10 * L) % L) + L) % L, u = age / L;
+      SMOKE.add(-60 + (HR(i, 173) * 60 + u * 60), 0.4 + HR(i, 174) * 9, -45 + HR(i, 175) * 70, 2.2 + u * 3, g, g * 1.03, g * 1.08, 0.13 * wind * Math.sin(Math.PI * u));
+    }
+    let flash = 0; // lightning
+    if (se > -4) for (let j = 0; j < 40; j++) { const tk = CYC.at - 3.4 + j * 1.55 + HR(j, 177) * 0.7; const d = s - tk; if (d >= 0 && d < 0.5) flash = Math.max(flash, (HR(j, 178) < 0.4 ? 0.5 : 0.28) * Math.exp(-d * 10) * (d > 0.08 && d < 0.14 ? 0.3 : 1)); }
+    return { flash, shake: 0.06 * k * (0.6 + 0.6 * gust) };
+  };
+}
+
 // ---------- effects update ----------
 function fireColor(u) { // u 0..1 along life
   if (u < 0.25) return [1, lerp(0.95, 0.62, u / 0.25), lerp(0.7, 0.2, u / 0.25)];
@@ -1031,6 +1116,7 @@ function setWorld(s) {
     }
   }
   hero.update(s, F); if (rammer) rammer.update(s); crowd.update(s);
+  if (CYC) { const c = cyc.update(s); flash = Math.max(flash, c.flash); shake = Math.max(shake, c.shake); cyc.light.intensity = c.flash * 9; }
   if (flood) flood.update(s - floodFx.at);
   waterNormal.offset.set(s * 0.004, s * 0.006);
   // sea bob
@@ -1062,7 +1148,8 @@ function setCam(c) {
   camera.fov = c.fov || 52; camera.updateProjectionMatrix(); ptsScale.value = H / (2 * Math.tan(camera.fov * Math.PI / 360));
   camera.position.set(...c.pos); camera.lookAt(...c.look);
   // never let a crowd figure fill the lens: hide figures right in front of the camera
-  const wp = new THREE.Vector3(); for (const p of crowd.people) { if (!p.g.visible) continue; p.g.getWorldPosition(wp); wp.y += 1; if (wp.distanceTo(camera.position) < 4.5) p.g.visible = false; }
+  const wp = new THREE.Vector3(); for (const p of crowd.people) { if (!p.g.visible) continue; p.g.getWorldPosition(wp); wp.y += 1; if (wp.distanceTo(camera.position) < (spec.crowd?.hide_dist ?? 4.5)) p.g.visible = false; }
+  for (const p of cyc.palms) { const d = Math.hypot(p.root.position.x - camera.position.x, p.root.position.z - camera.position.z); p.root.visible = d > 7; }
 }
 const composer = new EffectComposer(renderer); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
@@ -1144,7 +1231,7 @@ function drawLines(name, t, y0, size = 96, gap = 150, opt = {}) {
 
 // ---------- audio cues ----------
 const cues = []; const cue = (name, t, type, extra = {}) => cues.push({ t: +(SD[name].start + t).toFixed(3), type, ...extra });
-const FX_CUE = { fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
+const FX_CUE = { cyclone: ['roar', 'creak'], fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
 function fxCues(name, s0, dur) {
   for (const fx of EFFECTS) {
     const tAt = fx.at - s0; const types = FX_CUE[fx.type] || [];
@@ -1211,7 +1298,7 @@ if (hero.bridge?.rail) { // rail bridge (lahar): cameras from the near (-x) bank
   });
 }
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
-const ACCENT_BG = { fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
+const ACCENT_BG = { cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
 function drawCover(t) {
   if (!COV || t < COV.t || t > COV.end) return;
