@@ -4,53 +4,37 @@
  "voice_settings": {},
  "lines": [
   {
-   "id": "52cfa12ad4e57cb3",
-   "text": "This really happened. On Christmas morning, a city was torn apart."
+   "id": "ad8c19bef1ab6425",
+   "text": "This really happened: on Christmas, a whole city was torn apart."
   },
   {
-   "id": "8417fae23c632991",
-   "text": "Seven in ten homes, wrecked in one night."
+   "id": "d5fb705e07d2d7f3",
+   "text": "How does one storm erase a city?"
   },
   {
-   "id": "89cfab084480d2a4",
-   "text": "How does one storm erase a city overnight?"
+   "id": "ead11bc4b6a079b4",
+   "text": "Darwin, Christmas Eve, nineteen seventy-four."
   },
   {
-   "id": "01a34f4d0b123c4d",
-   "text": "Darwin, Australia. Christmas Eve, nineteen seventy-four."
+   "id": "4674b477a9a05ac1",
+   "text": "But this city had been fooled once."
   },
   {
-   "id": "84b8003fa07888ad",
-   "text": "And this city had already been fooled once."
+   "id": "78e85d2a3a922ad6",
+   "text": "Weeks earlier, Cyclone Selma veered away."
   },
   {
-   "id": "2c43505a2dc79619",
-   "text": "Weeks earlier, Cyclone Selma was forecast to hit. It turned away."
+   "id": "7c5ce05121e464da",
+   "text": "So when Tracy came, many shrugged it off."
   },
   {
-   "id": "3dca1a0134bdae96",
-   "text": "So on Christmas Eve, many shrugged off the warnings."
+   "id": "0a7d3ee4e0c6cb24",
+   "text": "The airport gauge hit two hundred seventeen, then debris destroyed it."
   },
   {
-   "id": "28a825f82e3a8dd7",
-   "text": "Overnight, the airport gauge hit two hundred seventeen kilometers an hour."
-  },
-  {
-   "id": "0ca4fc141e0b0a35",
-   "text": "Then flying debris destroyed it."
-  },
-  {
-   "id": "77b769e744b9bd74",
-   "text": "Roofs peeled away. Whole streets were flattened."
-  },
-  {
-   "id": "87186a80401bf723",
-   "text": "Could it happen today?"
-  },
-  {
-   "id": "9a84087628dadb70",
-   "text": "Darwin rebuilt to cyclone code, with roofs tied down."
+   "id": "3b02e222c8d613c0",
+   "text": "Darwin rebuilt, with roofs tied down."
   }
  ],
- "requested_at": 1797763919.1695917
+ "requested_at": 1797763998.2310987
 }
