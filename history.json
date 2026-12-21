@@ -309,5 +309,18 @@
     "cover": "CHRISTMAS / BLOWN AWAY",
     "crowd": "flee, modern (hide_dist 7.5)",
     "sound": "none / screams + storm wind and rain"
+  },
+  {
+    "event": "Richmond Theatre fire (1811)",
+    "event_date": "1811-12-26",
+    "slug": "2026-12-26-richmond-theatre",
+    "post_date": "2026-12-26",
+    "status": "scheduled",
+    "theme": "Nature's fury (off-theme pick)",
+    "hook_type": "shocking number",
+    "ending": "binary comment question",
+    "cover": "ONE LIT / CHANDELIER",
+    "crowd": "flee, old (44)",
+    "sound": "none / screams"
   }
 ]

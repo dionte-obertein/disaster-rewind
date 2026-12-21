@@ -1,0 +1,208 @@
+{
+  "slug": "2026-12-26-richmond-theatre",
+  "event": "Richmond Theatre fire (1811)",
+  "event_date": "1811-12-26",
+  "theme": "Nature's fury",
+  "theme_note": "Off-theme: Dec 26's big natural disasters (2004 Indian Ocean tsunami, 2003 Bam earthquake) are under 25 years old; five Nature's fury videos already ran this week, so the strongest Dec 26 story wins and the theme is not mentioned in the caption",
+  "hook_type": "shocking number",
+  "ending": "binary comment question",
+  "hook_label": "RICHMOND, 1811",
+  "pin": {
+    "place": "RICHMOND, VIRGINIA",
+    "date": "DEC 26, 1811"
+  },
+  "date_label": "DECEMBER 26, 1811",
+  "cover": {
+    "text": "ONE LIT / *CHANDELIER*",
+    "sub": "72 DEAD",
+    "line": 0,
+    "offset": 0.3,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "cobble",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 16,
+    "d": 14,
+    "h": 9,
+    "color": "#7a4a36",
+    "style": "brick",
+    "sign": "THEATRE"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 3,
+      "origin": "center",
+      "size": 0.9
+    }
+  ],
+  "hook_s0": 2.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "crowd": {
+    "count": 44,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.35,
+    "look": 0.6,
+    "height": 1.2
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "One lit chandelier. Seventy-two people dead."
+      },
+      {
+        "say": "One of them was the governor of Virginia.",
+        "cap": "ONE WAS THE / *GOVERNOR OF VIRGINIA*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a chandelier burn down a theater?",
+        "cap": "HOW DOES A CHANDELIER / *BURN A THEATER*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *RICHMOND THEATRE* FIRE",
+      "lines": [
+        {
+          "say": "Richmond, eighteen eleven. About six hundred inside.",
+          "cap": "ABOUT *600* PEOPLE / INSIDE"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "But the real trap was the way out.",
+        "cap": "THE REAL TRAP WAS / *THE WAY OUT*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "STILL LIT",
+        "top": "THE CHANDELIER"
+      },
+      "lines": [
+        {
+          "say": "Between acts, the chandelier was raised, still lit.",
+          "cap": "RAISED TO / *THE CEILING*"
+        },
+        {
+          "say": "Its ropes tangled. It hit the scenery.",
+          "cap": "ROPES TANGLED. / FLAME *HITS THE SCENERY*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The box seats had one narrow staircase.",
+        "cap": "THE BOX SEATS HAD / *ONE NARROW STAIRCASE*"
+      },
+      {
+        "say": "It collapsed under the crowd.",
+        "cap": "IT *COLLAPSED* / UNDER THE CROWD"
+      }
+    ],
+    "toll": {
+      "number": 72,
+      "label": "PEOPLE KILLED",
+      "sub": "54 OF THEM WOMEN",
+      "lines": [
+        {
+          "say": "A church now stands over their remains.",
+          "cap": "A CHURCH NOW STANDS / *OVER THEIR REMAINS*"
+        },
+        {
+          "say": "Do you check for exits? Yes or no.",
+          "cap": "DO YOU CHECK FOR EXITS? / *YES OR NO*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Richmond Theatre fire, December 26, 1811: the day after Christmas, about 600 people packed a theater in Richmond, Virginia. Between acts, a chandelier was raised toward the ceiling while still lit; its ropes tangled and the flame caught the painted scenery. The box seats had one narrow, winding staircase, and it collapsed under the crowd. 72 people were killed, 54 of them women, including Virginia Governor George William Smith, who reportedly went back in for his child. Monumental Church was built on the site, over a crypt that holds their remains. Do you check for exits? Yes or no in the comments.",
+    "hashtags": "#history #onthisday #disaster #richmond #virginia"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 26, 1811, Richmond Theatre, Richmond, Virginia; evening performance (The Father, then pantomime Raymond and Agnes)",
+      "sources": [
+        "en.wikipedia.org/wiki/Richmond_Theatre_fire",
+        "encyclopediavirginia.org/entries/fire-richmond-theatre-1811/",
+        "firehouse.com 'Va. Theater Fire That Killed 72 Marks 200 Years'"
+      ]
+    },
+    {
+      "claim": "About 600 people inside",
+      "sources": [
+        "wikipedia (598 tickets: 518 adults + 80 children, plus ~50 gallery)",
+        "encyclopediavirginia (more than 600)",
+        "firehouse (nearly 600) -> softened to 'about six hundred'"
+      ]
+    },
+    {
+      "claim": "Between acts (end of pantomime's first act) a chandelier was raised while still lit; ropes tangled when ordered lowered; flame ignited scenery",
+      "sources": [
+        "wikipedia",
+        "encyclopediavirginia",
+        "firehouse (candle on chandelier brushed hemp-backed scenery)"
+      ]
+    },
+    {
+      "claim": "Fire spread through scenery to the roof",
+      "sources": [
+        "wikipedia (35 hanging oil-painted scenes, unplastered rafters)",
+        "encyclopediavirginia (backdrops caught fire, then the roof)"
+      ]
+    },
+    {
+      "claim": "Box seats had one narrow (winding) staircase, which collapsed under the crowd",
+      "sources": [
+        "wikipedia",
+        "encyclopediavirginia",
+        "firehouse (single narrow staircase to the box seats)"
+      ]
+    },
+    {
+      "claim": "72 killed, 54 women",
+      "sources": [
+        "wikipedia (72 per monument: 54 women, 18 men; at least 76 known)",
+        "encyclopediavirginia (72; at least 54 women and girls; historian Baker: 76)",
+        "firehouse (72 confirmed, 54 women)"
+      ]
+    },
+    {
+      "claim": "Governor George William Smith killed, reportedly going back for his child",
+      "sources": [
+        "wikipedia (reportedly tried to save his child)",
+        "firehouse (went back inside to save his daughter)",
+        "encyclopediavirginia (Governor Smith among dead)"
+      ]
+    },
+    {
+      "claim": "Monumental Church built on the site over a crypt holding the remains",
+      "sources": [
+        "wikipedia",
+        "encyclopediavirginia (completed 1814 over a crypt holding the remains)",
+        "firehouse (holds victims' remains in a crypt)"
+      ]
+    },
+    {
+      "claim": "Cut: 10:30 PM start time and 'roof caught in 4-5 minutes' (single source each); Gilbert Hunt rescue (sources differ on his status at the time and count); Peter Francisco 30 rescues (disputed); 4-month entertainment ban (true per 2 sources, no room)",
+      "sources": []
+    }
+  ]
+}
