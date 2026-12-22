@@ -322,5 +322,18 @@
     "cover": "ONE LIT / CHANDELIER",
     "crowd": "flee, old (44)",
     "sound": "none / screams"
+  },
+  {
+    "event": "1939 Erzincan (Turkey) earthquake",
+    "event_date": "1939-12-27",
+    "slug": "2026-12-27-erzincan-earthquake",
+    "post_date": "2026-12-27",
+    "status": "scheduled",
+    "theme": "Nature's fury",
+    "hook_type": "open loop",
+    "ending": "haunting final fact",
+    "cover": "THEN CAME / THE COLD",
+    "crowd": "flee, old (26, gap 8)",
+    "sound": "none / screams + snowfall wind bed"
   }
 ]

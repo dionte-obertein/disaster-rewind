@@ -1155,12 +1155,19 @@ const composer = new EffectComposer(renderer); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), TIME === 'day' ? 0.22 : 0.38, 0.4, 1.05));
 composer.addPass(new OutputPass());
-function render3D(filter) { composer.render(); ctx.save(); if (filter) ctx.filter = filter; ctx.drawImage(renderer.domElement, 0, 0); ctx.restore(); if (spec.world?.rain) rain(); }
+function render3D(filter) { composer.render(); ctx.save(); if (filter) ctx.filter = filter; ctx.drawImage(renderer.domElement, 0, 0); ctx.restore(); if (spec.world?.rain) rain(); if (spec.world?.snowfall) snowfall(); }
 // world.rain: true (added 2026-12-18): wind-driven rain streaks over the 3D view
 function rain() {
   ctx.save(); ctx.strokeStyle = 'rgba(210,222,230,0.28)'; ctx.lineWidth = 2; ctx.beginPath();
   for (let i = 0; i < 260; i++) { const sp = 1900 + HR(i, 151) * 900, len = 40 + HR(i, 152) * 60; const y = ((HR(i, 153) * H + sp * IDLE_T) % (H + 200)) - 100, x = ((HR(i, 154) * (W + 600) - y * 0.35) % (W + 600) + W + 600) % (W + 600) - 300; ctx.moveTo(x, y); ctx.lineTo(x - len * 0.35, y + len); }
   ctx.stroke(); ctx.restore();
+}
+
+// world.snowfall: true (added 2026-12-22): wind-driven snowflakes over the 3D view (winter nights, blizzards). Pairs with ground: snow.
+function snowfall() {
+  ctx.save(); ctx.fillStyle = 'rgba(236,242,248,0.75)';
+  for (let i = 0; i < 320; i++) { const sp = 140 + HR(i, 161) * 160, r = 1.6 + HR(i, 162) * 3.2; const y = ((HR(i, 163) * (H + 100) + sp * IDLE_T) % (H + 100)) - 50; const x = ((HR(i, 164) * (W + 400) + IDLE_T * (90 + 60 * HR(i, 165)) + Math.sin(IDLE_T * 1.3 + i) * 14) % (W + 400)) - 200; ctx.globalAlpha = 0.45 + 0.55 * HR(i, 166); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+  ctx.restore();
 }
 
 function caption(text, y, size, t, t0, opts = {}) {

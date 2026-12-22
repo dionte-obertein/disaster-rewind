@@ -1,0 +1,204 @@
+{
+  "slug": "2026-12-27-erzincan-earthquake",
+  "event": "1939 Erzincan (Turkey) earthquake",
+  "event_date": "1939-12-27",
+  "theme": "Nature's fury",
+  "hook_type": "open loop",
+  "ending": "haunting final fact",
+  "hook_label": "ERZINCAN, 1939",
+  "pin": {
+    "place": "ERZINCAN, TURKEY",
+    "date": "DEC 27, 1939"
+  },
+  "date_label": "DECEMBER 27, 1939",
+  "cover": {
+    "text": "THEN CAME / THE *COLD*",
+    "sub": "ERZINCAN, 1939",
+    "line": 0,
+    "offset": 0.15,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "snow",
+    "water": "none",
+    "snowfall": true
+  },
+  "hero": {
+    "type": "building",
+    "w": 13,
+    "d": 8,
+    "h": 8,
+    "color": "#b9a888",
+    "style": "stone"
+  },
+  "effects": [
+    {
+      "type": "collapse",
+      "at": 0
+    }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.1,
+  "crowd": {
+    "count": 26,
+    "mode": "flee",
+    "era": "old",
+    "gap": 8
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.3,
+    "look": 0.55,
+    "height": 1.5
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Just before two in the morning, a whole city fell."
+      },
+      {
+        "say": "But the shaking was only the beginning.",
+        "cap": "THE SHAKING WAS / ONLY *THE BEGINNING*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How did one winter night kill nearly thirty-three thousand?",
+        "cap": "HOW DID ONE NIGHT / KILL *33,000*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *ERZINCAN* EARTHQUAKE",
+      "lines": [
+        {
+          "say": "Eastern Turkey, nineteen thirty-nine.",
+          "cap": "DEC 27, 1939 / *ERZINCAN, TURKEY*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Most of the city was asleep.",
+        "cap": "MOST OF THE CITY / WAS *ASLEEP*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "1:57 AM",
+        "top": "DECEMBER 27"
+      },
+      "lines": [
+        {
+          "say": "A magnitude seven point eight quake.",
+          "cap": "MAGNITUDE / *7.8*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "More than a hundred thousand buildings were wrecked.",
+        "cap": "*100,000+* BUILDINGS / WRECKED"
+      },
+      {
+        "say": "Then blizzards. Thirty below zero, Celsius.",
+        "cap": "THEN BLIZZARDS. / *-30°C* (-22°F)"
+      }
+    ],
+    "toll": {
+      "number": 33000,
+      "prefix": "~",
+      "label": "PEOPLE KILLED",
+      "sub": "ABOUT 100,000 INJURED",
+      "lines": [
+        {
+          "say": "Some who survived the quake froze before help arrived.",
+          "cap": "SOME SURVIVORS / *FROZE* BEFORE HELP CAME"
+        },
+        {
+          "say": "The old city was abandoned. It was rebuilt to the north.",
+          "cap": "THE OLD CITY WAS / *ABANDONED*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Erzincan earthquake, December 27, 1939: at 1:57 in the morning, while most of the city slept, a magnitude 7.8 earthquake struck eastern Turkey. More than 100,000 buildings were damaged or destroyed, and about 100,000 people were injured. Then the winter made it worse: blizzards and temperatures near -30°C (-22°F) slowed rescuers, and some survivors froze in the ruins. Nearly 33,000 people died. The old city was abandoned and Erzincan was rebuilt on new ground to the north, and Turkey went on to adopt earthquake building rules. Theme week: Nature's fury.",
+    "hashtags": "#history #onthisday #disaster #erzincan #turkey"
+  },
+  "fact_check": [
+    {
+      "claim": "Struck at 1:57 AM local time on December 27, 1939 (23:57 UTC Dec 26), while most people were asleep",
+      "sources": [
+        "Wikipedia 1939 Erzincan earthquake (27 December 1939, 01:57:23 local; 23:57:23 UTC 26 Dec)",
+        "TRT World, Timeline: major earthquakes that hit Turkiye (Dec 27, 1939, 1:57 am while most of its inhabitants were sleeping)",
+        "HistoryCollection, abysmal Christmases (1:57 a.m. local time)"
+      ]
+    },
+    {
+      "claim": "Magnitude 7.8",
+      "sources": [
+        "Wikipedia (Mw 7.8)",
+        "TRT World (7.8)",
+        "CNN Prima News, 7 Feb 2023 (7.8)",
+        "USGS event page iscgem902291 (M 7.8, 20 km NNE of Erzincan)"
+      ]
+    },
+    {
+      "claim": "Nearly 33,000 killed (~33,000 on the toll card)",
+      "sources": [
+        "Wikipedia (32,700 to 32,968)",
+        "TRT World (almost 33,000)",
+        "CNN Prima News (about 33,000; scientific estimate about 32,800)",
+        "HistoryCollection (about 33,000)"
+      ]
+    },
+    {
+      "claim": "About 100,000 injured",
+      "sources": [
+        "Wikipedia (about 100,000 injured)",
+        "CNN Prima News (over 100,000 injured)"
+      ]
+    },
+    {
+      "claim": "More than 100,000 buildings wrecked (damaged or destroyed)",
+      "sources": [
+        "Wikipedia (116,720 buildings seriously damaged)",
+        "HistoryCollection (116,720 damaged buildings)",
+        "CNN Prima News (about 116,000 buildings destroyed)"
+      ]
+    },
+    {
+      "claim": "Blizzards and about -30 C (-22 F) followed; snowstorms hampered rescue and some survivors froze",
+      "sources": [
+        "Wikipedia (on 28 Dec the temperature fell to -30 C; deaths from the quake, low temperatures, blizzard conditions and floods; winter made aid hard to deliver)",
+        "CNN Prima News (frosts around -30 C; CTK 31 Dec 1939: frost and snowstorms hamper rescue; some victims froze to death)",
+        "TRT World (blizzard made the city uninhabitable, many died for this reason)"
+      ]
+    },
+    {
+      "claim": "The old city was abandoned and Erzincan rebuilt on a new site to the north",
+      "sources": [
+        "Wikipedia (old site abandoned, new settlement founded slightly north)",
+        "TRT World (city abandoned, new one built to the north)",
+        "CNN Prima News (rebuilt in a different location)",
+        "HistoryCollection (abandoned, new city founded nearby)"
+      ]
+    },
+    {
+      "claim": "Caption: Turkey went on to adopt earthquake building rules",
+      "sources": [
+        "Wikipedia (North Anatolian Fault, strike-slip; Turkey adopted seismic building regulations afterward)",
+        "TRT World (Turkiye began adopting building regulations)"
+      ]
+    },
+    {
+      "claim": "Cut/softened: 52-second shaking (single source) and tsunami heights (sources disagree) not used; Black Sea tsunami, floods and the early 8,000 report left out; temperature given as 'about -30 C' because it was recorded on Dec 28; snowfall on screen is atmosphere for the blizzards the narration describes",
+      "sources": []
+    }
+  ]
+}
