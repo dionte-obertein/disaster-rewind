@@ -1,0 +1,206 @@
+{
+  "slug": "2026-12-28-tay-bridge",
+  "event": "Tay Bridge disaster (1879)",
+  "event_date": "1879-12-28",
+  "theme": "Engineering failures",
+  "hook_type": "contradiction",
+  "ending": "binary comment question",
+  "pin": {
+    "place": "DUNDEE, SCOTLAND",
+    "date": "DEC 28, 1879"
+  },
+  "date_label": "DECEMBER 28, 1879",
+  "cover": {
+    "text": "BLOWN DOWN / WITH A *TRAIN*",
+    "line": 0,
+    "offset": 0.1,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "grass",
+    "water": "none",
+    "rain": true
+  },
+  "hero": {
+    "type": "bridge",
+    "girders": true,
+    "deck_y": 11,
+    "high_spans": 6,
+    "north_spans": 2,
+    "south_spans": 8,
+    "cars": 8,
+    "speed": 9,
+    "color": "#70757a"
+  },
+  "effects": [
+    {
+      "type": "gale",
+      "at": 0,
+      "duration": 2.0
+    }
+  ],
+  "hook_s0": 0.2,
+  "impact_s0": -2.5,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 10,
+    "mode": "watch",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Queen Victoria crossed this bridge. Its builder was knighted."
+      },
+      {
+        "say": "Months later, a gale blew it down.",
+        "cap": "MONTHS LATER, A *GALE* / BLEW IT DOWN"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a bridge blow away?",
+        "cap": "HOW DOES A BRIDGE / *BLOW AWAY*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *TAY BRIDGE* DISASTER",
+      "lines": [
+        {
+          "say": "The Tay Bridge, Scotland. December twenty-eighth, eighteen seventy-nine.",
+          "cap": "THE *TAY BRIDGE*, / SCOTLAND"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Its designer made no allowance for wind. Remember the engine.",
+        "cap": "NO ALLOWANCE / FOR *WIND*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "7:15 PM",
+        "top": "SUNDAY NIGHT"
+      },
+      "lines": [
+        {
+          "say": "A violent gale. The train rolls into the high girders.",
+          "cap": "INTO THE / *HIGH GIRDERS*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The middle gave way. The train went down with it.",
+        "cap": "THE TRAIN WENT / *DOWN WITH IT*"
+      }
+    ],
+    "toll": {
+      "number": 75,
+      "label": "PEOPLE KILLED",
+      "sub": "ESTIMATED · NO SURVIVORS",
+      "lines": [
+        {
+          "say": "No one survived. But the engine ran nearly forty more years.",
+          "cap": "THE ENGINE RAN / NEARLY *40* MORE YEARS"
+        },
+        {
+          "say": "Crews called it The Diver. Would you ride it?",
+          "cap": "\"THE *DIVER*\" / WOULD YOU RIDE IT?"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Tay Bridge disaster, December 28, 1879: the Tay Bridge at Dundee, Scotland, opened in 1878, and after Queen Victoria crossed it in June 1879 its designer, Thomas Bouch, was knighted. On a Sunday night about six months later, at around 7:15 PM, a violent gale blew down the bridge's central 'high girders' while a train from Burntisland to Dundee was crossing inside them. About 75 people are believed to have been on board (59 are known by name), and there were no survivors. The inquiry found the bracing too weak for the wind, and Bouch had made no explicit allowance for wind loading. The locomotive was salvaged and ran for about 40 more years; crews nicknamed it 'The Diver.' Would you have ridden it? Yes or no in the comments. Theme week: Engineering failures.",
+    "hashtags": "#history #onthisday #disaster #taybridge #scotland"
+  },
+  "fact_check": [
+    {
+      "claim": "Sunday 28 December 1879, Tay Bridge at Dundee, Scotland; collapse about 7:15 PM during a violent gale",
+      "sources": [
+        "Wikipedia Tay Bridge disaster (Sunday 28 Dec 1879, 7:16 pm, Beaufort 10-12)",
+        "ScotlandsPeople (about 7:15pm, gale-force winds)",
+        "Linda Hall Library (Dec 28 1879, intense windstorm)",
+        "BCcampus Engineering in Society (Sunday 28 Dec 1879, violent storm)"
+      ]
+    },
+    {
+      "claim": "Queen Victoria crossed the bridge in June 1879; Bouch knighted soon after",
+      "sources": [
+        "Wikipedia (knighted June 1879 soon after Queen Victoria used the bridge)",
+        "Linda Hall Library (Queen crossed June 1879, knighted him)",
+        "BCcampus"
+      ]
+    },
+    {
+      "claim": "Bridge opened to passengers 1 June 1878 (caption: opened 1878)",
+      "sources": [
+        "Wikipedia",
+        "Linda Hall Library",
+        "BCcampus",
+        "Network Rail (31 May 1878)"
+      ]
+    },
+    {
+      "claim": "Bouch made no (explicit) allowance for wind loading",
+      "sources": [
+        "Wikipedia",
+        "Linda Hall Library",
+        "BCcampus"
+      ]
+    },
+    {
+      "claim": "The central 'high girders' fell with the train crossing inside them (engine found in a fallen span)",
+      "sources": [
+        "Wikipedia (high girders in the river, engine found in the fifth span)",
+        "Network Rail (central high girders fell)",
+        "Linda Hall (train on the central span fell into the firth)"
+      ]
+    },
+    {
+      "claim": "Train from Burntisland/Wormit to Dundee",
+      "sources": [
+        "Wikipedia (Burntisland to Dundee)",
+        "ScotlandsPeople (Wormit to Dundee)",
+        "BCcampus (Wormit to Dundee)"
+      ]
+    },
+    {
+      "claim": "About 75 aboard/killed, 59 known victims, no survivors",
+      "sources": [
+        "Wikipedia (75 max estimate, 59 known, no survivors)",
+        "ScotlandsPeople (59 known, 74 or 75 aboard, no survivors)",
+        "Linda Hall (approximately 75 died)",
+        "BCcampus (killing all aboard)"
+      ]
+    },
+    {
+      "claim": "Inquiry: cross-bracing and fastenings too weak for the wind",
+      "sources": [
+        "Wikipedia (Yolland and Barlow report)",
+        "ScotlandsPeople (Court of Inquiry)"
+      ]
+    },
+    {
+      "claim": "Locomotive salvaged, repaired, ran about 40 more years (to 1919), nicknamed 'The Diver'",
+      "sources": [
+        "Wikipedia (NBR 224 salvaged, in service until 1919, 'The Diver')",
+        "Newport-on-Tay History Society (raised, repaired, ran about 40 more years, drivers called it 'The Diver')"
+      ]
+    },
+    {
+      "claim": "Cut/softened: 'longest bridge in the world' (not confirmed by 2 sources), number of high-girder spans that fell (13: one clear source), exact months between knighthood and collapse ('months later' / 'about six months' after the June crossing), 46 bodies recovered, wind speeds, Bouch's death",
+      "sources": []
+    }
+  ],
+  "hook_cam": {
+    "look": 1.22
+  }
+}

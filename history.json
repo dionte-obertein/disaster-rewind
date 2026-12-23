@@ -335,5 +335,18 @@
     "cover": "THEN CAME / THE COLD",
     "crowd": "flee, old (26, gap 8)",
     "sound": "none / screams + snowfall wind bed"
+  },
+  {
+    "event": "Tay Bridge disaster (1879)",
+    "event_date": "1879-12-28",
+    "slug": "2026-12-28-tay-bridge",
+    "post_date": "2026-12-28",
+    "status": "scheduled",
+    "theme": "Engineering failures",
+    "hook_type": "contradiction",
+    "ending": "binary comment question",
+    "cover": "BLOWN DOWN / WITH A TRAIN",
+    "crowd": "watch, old (10)",
+    "sound": "none / gasps + rain and wind bed"
   }
 ]
