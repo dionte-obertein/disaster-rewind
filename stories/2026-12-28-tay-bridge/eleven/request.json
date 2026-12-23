@@ -1,0 +1,48 @@
+{
+ "voice_id": "6F5Zhi321D3Oq7v1oNT4",
+ "model_id": "eleven_v3",
+ "voice_settings": {},
+ "lines": [
+  {
+   "id": "a7e20ae7a51f0804",
+   "text": "Queen Victoria crossed the Tay Bridge. Its builder was knighted."
+  },
+  {
+   "id": "491f2cf7ddd47b58",
+   "text": "Months later, the wind blew it down. With a train inside."
+  },
+  {
+   "id": "47c49bb95df6cc94",
+   "text": "How does a bridge blow away?"
+  },
+  {
+   "id": "e802c6cd4ebf66da",
+   "text": "Dundee, Scotland. December twenty-eighth, eighteen seventy-nine."
+  },
+  {
+   "id": "12253a0352922e3f",
+   "text": "Its designer made no allowance for wind. Remember the engine."
+  },
+  {
+   "id": "90d450b9dc093ac6",
+   "text": "A violent gale. The train rolls into the high girders."
+  },
+  {
+   "id": "2d18c79a3cddcf81",
+   "text": "The middle gave way. The train went down with it."
+  },
+  {
+   "id": "3684d37da9a99e65",
+   "text": "About seventy-five died. No one survived."
+  },
+  {
+   "id": "1deec0ef1cefedbc",
+   "text": "They pulled the engine out. It ran nearly forty more years."
+  },
+  {
+   "id": "65cc7615c9ef399c",
+   "text": "Crews called it The Diver. Would you ride it?"
+  }
+ ],
+ "requested_at": 1798023235.714898
+}
