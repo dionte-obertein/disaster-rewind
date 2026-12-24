@@ -1,0 +1,48 @@
+{
+ "voice_id": "6F5Zhi321D3Oq7v1oNT4",
+ "model_id": "eleven_v3",
+ "voice_settings": {},
+ "lines": [
+  {
+   "id": "d9d595de47a6305a",
+   "text": "You'd never think a light bulb could bring down a jetliner."
+  },
+  {
+   "id": "63bcd3cb14563146",
+   "text": "On Flight four-oh-one, it did."
+  },
+  {
+   "id": "d0f965b56bc688b1",
+   "text": "How does one bulb bring down a plane?"
+  },
+  {
+   "id": "716cf142be8e6073",
+   "text": "A brand-new jet, almost home to Miami, near midnight."
+  },
+  {
+   "id": "006ddf58c319f81e",
+   "text": "A landing gear light stayed dark. But the bulb wasn't the danger."
+  },
+  {
+   "id": "b4a9de1d364e639c",
+   "text": "While the crew worked on it, the autopilot let go."
+  },
+  {
+   "id": "66f897df515e3d10",
+   "text": "A warning chimed. No one reacted."
+  },
+  {
+   "id": "e3ca036e499e61c2",
+   "text": "At eleven forty-two, it flew into the Everglades."
+  },
+  {
+   "id": "58f324b439926408",
+   "text": "A frog hunter on an airboat was first to reach them."
+  },
+  {
+   "id": "9093f4d44f658c03",
+   "text": "Today, crews train so one pilot always watches the instruments."
+  }
+ ],
+ "requested_at": 1798109852.62438
+}
