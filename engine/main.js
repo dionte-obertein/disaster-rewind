@@ -33,7 +33,7 @@ for (const k of ['hook', 'rewind', 'setup', 'detail', 'buildup', 'impact', 'toll
 const EFFECTS = (spec.effects || [{ type: 'fire', at: 0 }]).map(e => ({ at: 0, ...e }));
 const has = t => EFFECTS.find(e => e.type === t);
 const mainFx = EFFECTS[0].type;
-const DEF_HOOK_S0 = { cyclone: 1.2, lahar: 1.0, gale: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
+const DEF_HOOK_S0 = { crash: -0.8, cyclone: 1.2, lahar: 1.0, gale: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
 const hookS0 = spec.hook_s0 ?? DEF_HOOK_S0[mainFx] ?? -0.6;
 const impactS0 = spec.impact_s0 ?? -0.8, impactSpeed = spec.impact_speed ?? 1;
 
@@ -355,6 +355,146 @@ if (HS.type === 'tank') {
     }
     g.rotation.z = pitch - 0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = roll * (1 - k) + (SUB ? 0.14 : 0.08) * k;
     g.position.y = surf + swell * (1 - k) - (hero.Hh + 3) * Math.pow(k, 1.6);
+  };
+} else if (HS.type === 'plane') {
+  // hero.type 'plane' (added 2026-12-29, Eastern Air Lines Flight 401, 1972): a 1970s wide-body trijet (two wing engines + a
+  // third at the base of the fin with an S-duct intake), night lights (lit cabin windows, red/green nav lights, strobes, beacon,
+  // landing light), gear down. Calm scenes: it flies level at altitude (P_CALM). Effect { type: 'crash', at } = it comes down in
+  // a shallow descent and a left bank, the left wingtip touches the marsh at `at`, and it breaks into pieces that slide on
+  // through the sawgrass throwing up water and mud (no fire, no people shown on or around the plane).
+  // world.marsh: true = night Everglades: dark still water, sawgrass clumps, tree islands, a faint city glow on the horizon.
+  // hero.airboat: [x, z] puts a small airboat there; crowd.where 'airboat' stands the figures on it (watch mode).
+  const L = HS.l || 30, R0 = L * 0.056, SPAN = L * 0.87, V = HS.speed || 22, SINK = HS.sink || 3.2, BANK = (HS.bank ?? 28) * Math.PI / 180;
+  const crashFx = has('crash'), CAT = crashFx ? crashFx.at : 1e9;
+  const P_CALM = new THREE.Vector3(...(HS.calm || [0, 30, 0]));
+  const whiteMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#e4e7ea'), roughness: 0.35, metalness: 0.25 });
+  const bellyMat = new THREE.MeshStandardMaterial({ color: 0xa9adb2, roughness: 0.3, metalness: 0.6 });
+  const blueD = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.stripe || '#1f3f8f'), roughness: 0.4 });
+  const blueL = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.stripe2 || '#3f8fd8'), roughness: 0.4 });
+  const darkM = new THREE.MeshStandardMaterial({ color: 0x23262a, roughness: 0.5, metalness: 0.5 });
+  const lightM = c => new THREE.MeshBasicMaterial({ color: c });
+  const winTex = canvasTex(1024, 32, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let x = 10; x < w - 10; x += 12) { if (HR(x, 3) < 0.12) continue; g.fillStyle = `rgb(255,${200 + (HR(x, 4) * 40 | 0)},${120 + (HR(x, 5) * 60 | 0)})`; g.beginPath(); g.roundRect(x, 9, 6, 14, 3); g.fill(); } });
+  const winMat = new THREE.MeshBasicMaterial({ map: winTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  // pieces: each one is { outer (placed in the world), c (its centre in plane coords), inner (geometry, offset by -c) }
+  const pieces = [];
+  const mkPiece = (name, c, k, yaw, roll, drop, side) => { const outer = new THREE.Group(), inner = new THREE.Group(); inner.position.set(-c[0], -c[1], -c[2]); outer.add(inner); scene.add(outer); const p = { name, outer, inner, c: new THREE.Vector3(...c), k, yaw, roll, drop, side }; pieces.push(p); return p; };
+  const A = mkPiece('nose', [L * 0.33, 0, 0], 0.9, -0.25, -0.9, 0.3, 1.5);
+  const B = mkPiece('mid', [0, 0, 0], 1.35, 0.35, -0.35, 0.55, -1.0);
+  const C = mkPiece('tail', [-L * 0.33, 0, 0], 2.1, 0.9, 0.5, 0.4, 2.5);
+  const D = mkPiece('lwing', [0, -R0 * 0.5, -SPAN * 0.3], 4.5, 1.8, -1.2, 0.8, -3.5);
+  const add = (p, geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; p.inner.add(m); return m; };
+  const tube = (r1, r2, len, seg = 28) => new THREE.CylinderGeometry(r1, r2, len, seg, 1, false);
+  // fuselage, split in 3: nose (x > 0.16L), mid, tail (x < -0.16L)
+  const X1 = L * 0.16;
+  add(A, tube(R0, R0, L * 0.5 - X1 - L * 0.07), whiteMat, (X1 + L * 0.43) / 2, 0, 0, 0, 0, Math.PI / 2);
+  const nose = add(A, new THREE.SphereGeometry(R0, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), whiteMat, L * 0.43, 0, 0, 0, 0, -Math.PI / 2); nose.scale.set(1, 1.9, 1);
+  add(B, tube(R0, R0, 2 * X1), whiteMat, 0, 0, 0, 0, 0, Math.PI / 2);
+  add(C, tube(R0, R0 * 0.98, L * 0.18), whiteMat, -X1 - L * 0.09, 0, 0, 0, 0, Math.PI / 2);
+  const tc = add(C, tube(R0 * 0.98, R0 * 0.25, L * 0.16), whiteMat, -L * 0.42, R0 * 0.25, 0, 0, 0, Math.PI / 2); tc.scale.set(1, 1, 0.9);
+  // belly, cheatline stripes (Eastern "hockey stick"), lit cabin windows, cockpit windows
+  for (const [p, x0, x1] of [[A, X1, L * 0.43], [B, -X1, X1], [C, -L * 0.34, -X1]]) {
+    const len = x1 - x0, cx = (x0 + x1) / 2;
+    add(p, new THREE.BoxGeometry(len, R0 * 0.7, R0 * 1.6), bellyMat, cx, -R0 * 0.62, 0);
+    for (const sd of [-1, 1]) {
+      add(p, new THREE.BoxGeometry(len, R0 * 0.16, 0.05), blueD, cx, -R0 * 0.08, sd * (R0 * 0.99 + 0.02));
+      add(p, new THREE.BoxGeometry(len, R0 * 0.08, 0.05), blueL, cx, -R0 * 0.24, sd * (R0 * 0.99 + 0.02));
+      if (p !== A || true) { const wl = Math.min(len, p === A ? len - L * 0.05 : len); const wm = new THREE.Mesh(new THREE.PlaneGeometry(wl, R0 * 0.2), winMat); wm.position.set(cx - (p === A ? L * 0.025 : 0), R0 * 0.2, sd * (R0 + 0.03)); if (sd < 0) wm.rotation.y = Math.PI; p.inner.add(wm); }
+    }
+  }
+  for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const xx = L * 0.43 + R0 * (0.75 + k * 0.32), rr = R0 * Math.sqrt(Math.max(0.05, 1 - ((xx - L * 0.43) / (1.9 * R0)) ** 2)), yy = R0 * 0.38, zz = Math.sqrt(Math.max(0.01, rr * rr - yy * yy)); add(A, new THREE.BoxGeometry(R0 * 0.26, R0 * 0.2, 0.08), new THREE.MeshBasicMaterial({ color: 0x8fb4e0 }), xx, yy, sd * (zz + 0.02), 0, sd * (0.35 + k * 0.25), 0); } // cockpit windows
+  // wings: swept, tapered, low-mounted; the left one (-z) is its own piece (it tears off first)
+  const wingGeo = (sd) => {
+    const g = new THREE.BoxGeometry(1, R0 * 0.18, SPAN / 2 - R0 * 0.6, 1, 1, 6); g.translate(0, 0, sd * (SPAN / 4 + R0 * 0.3)); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const z = Math.abs(p.getZ(i)), u = clamp((z - R0 * 0.6) / (SPAN / 2 - R0 * 0.6)), chord = lerp(L * 0.24, L * 0.07, u); p.setX(i, p.getX(i) * chord - z * 0.62 + L * 0.06); p.setY(i, p.getY(i) * (1 - 0.6 * u) + z * 0.06); }
+    g.computeVertexNormals(); return g;
+  };
+  add(B, wingGeo(1), whiteMat, 0, -R0 * 0.5, 0); add(D, wingGeo(-1), whiteMat, 0, -R0 * 0.5, 0);
+  // wing engines + pylons, main gear, nose gear
+  for (const [p, sd] of [[B, 1], [D, -1]]) {
+    const ez = sd * SPAN * 0.2, ex = L * 0.06 - SPAN * 0.2 * 0.62 + L * 0.1;
+    add(p, tube(R0 * 0.42, R0 * 0.36, L * 0.13, 20), whiteMat, ex, -R0 * 1.05, ez, 0, 0, Math.PI / 2);
+    add(p, new THREE.CircleGeometry(R0 * 0.36, 20), darkM, ex + L * 0.066, -R0 * 1.05, ez, 0, Math.PI / 2, 0);
+    add(p, new THREE.BoxGeometry(L * 0.08, R0 * 0.4, 0.12), whiteMat, ex - L * 0.02, -R0 * 0.72, ez);
+    const tip = add(p, new THREE.SphereGeometry(0.14, 10, 8), lightM(sd < 0 ? 0xff2a20 : 0x2aff5a), L * 0.06 - SPAN * 0.5 * 0.62 + L * 0.02, -R0 * 0.5 + SPAN * 0.5 * 0.06, sd * SPAN * 0.5);
+    tip.userData.nav = true;
+  }
+  for (const sd of [-1, 1]) { add(B, new THREE.CylinderGeometry(0.1, 0.1, R0 * 1.0), steelMat, -L * 0.02, -R0 * 1.3, sd * R0 * 0.9); for (const dx of [-0.5, 0.5]) add(B, new THREE.CylinderGeometry(0.42, 0.42, 0.34, 16), darkM, -L * 0.02 + dx, -R0 * 1.8, sd * R0 * 0.9, Math.PI / 2, 0, 0); }
+  add(A, new THREE.CylinderGeometry(0.08, 0.08, R0 * 0.9), steelMat, L * 0.36, -R0 * 1.25, 0);
+  for (const sd of [-1, 1]) add(A, new THREE.CylinderGeometry(0.3, 0.3, 0.24, 14), darkM, L * 0.36, -R0 * 1.65, sd * 0.2, Math.PI / 2, 0, 0);
+  const landL = add(A, new THREE.SphereGeometry(0.16, 10, 8), lightM(0xfff4d8), L * 0.38, -R0 * 0.7, 0);
+  // tail: fin (swept), #2 engine at its base with the S-duct intake on top of the fuselage, stabilizers
+  const finG = new THREE.BoxGeometry(L * 0.16, L * 0.2, 0.3, 1, 4, 1); { const p = finG.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + L * 0.1, u = y / (L * 0.2); p.setX(i, p.getX(i) * (1 - 0.55 * u) - y * 0.75); p.setY(i, y); } finG.computeVertexNormals(); }
+  add(C, finG, whiteMat, -L * 0.37, R0 * 1.45, 0);
+  add(C, tube(R0 * 0.5, R0 * 0.5, L * 0.18, 20), whiteMat, -L * 0.36, R0 * 1.05, 0, 0, 0, Math.PI / 2);
+  add(C, new THREE.CircleGeometry(R0 * 0.42, 20), darkM, -L * 0.45 - 0.01, R0 * 1.05, 0, 0, -Math.PI / 2, 0);
+  add(C, new THREE.BoxGeometry(L * 0.07, R0 * 0.55, R0 * 0.8), whiteMat, -L * 0.25, R0 * 0.95, 0, 0, 0, -0.18);
+  for (const sd of [-1, 1]) { const st = new THREE.BoxGeometry(L * 0.09, 0.14, L * 0.16); st.translate(0, 0, sd * L * 0.09); const p = st.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) - Math.abs(p.getZ(i)) * 0.6); st.computeVertexNormals(); add(C, st, whiteMat, -L * 0.41, R0 * 0.3, 0); }
+  for (const yy of [0, 1]) { const s = add(C, new THREE.BoxGeometry(L * 0.13, L * 0.03, 0.33), yy ? blueL : blueD, -L * 0.37 - yy * L * 0.02 - L * 0.04, R0 * 1.45 + L * 0.05 + yy * L * 0.04, 0); s.rotation.z = 0; }
+  const beacon = add(C, new THREE.SphereGeometry(0.16, 10, 8), lightM(0xff3020), -L * 0.05, R0 + 0.1, 0); beacon.parent.remove(beacon); B.inner.add(beacon); beacon.position.set(L * 0.02, R0 + 0.1, 0);
+  const strobeT = add(C, new THREE.SphereGeometry(0.13, 10, 8), lightM(0xffffff), -L * 0.5 + 0.2, R0 * 0.3, 0);
+  // landing light pool (a spot from the nose, forward and down)
+  const spot = new THREE.SpotLight(0xfff0d0, 0, 90, 0.38, 0.6, 1.2); scene.add(spot); scene.add(spot.target);
+  const navGlow = makePoints(16, true, TEX_SOFT); // soft glows around the nav lights / strobes / beacon
+  // marsh scenery (world.marsh): sawgrass clumps, tree islands, distant city glow
+  if (spec.world?.marsh) {
+    waterMat.color.set(0x0e130d); waterMat.roughness = 0.2; waterMat.normalScale.set(0.25, 0.25); waterMat.envMapIntensity = 0.8;
+    const grassG = new THREE.ConeGeometry(0.28, 1.5, 5, 1, true); grassG.translate(0, 0.55, 0);
+    const NG = 7000, grass = new THREE.InstancedMesh(grassG, new THREE.MeshStandardMaterial({ color: 0x55603a, roughness: 0.9, side: THREE.DoubleSide }), NG); const dm = new THREE.Object3D();
+    for (let i = 0; i < NG; i++) { const cl = (i / 14) | 0; const cx = (HR(cl, 1) - 0.5) * 300, cz = (HR(cl, 2) - 0.5) * 300 - 40; dm.position.set(cx + (HR(i, 3) - 0.5) * 6, -0.1, cz + (HR(i, 4) - 0.5) * 6); dm.rotation.set((HR(i, 5) - 0.5) * 0.5, HR(i, 6) * 6, (HR(i, 7) - 0.5) * 0.5); dm.scale.set(1, 0.6 + HR(i, 8) * 1.1, 1); dm.updateMatrix(); grass.setMatrixAt(i, dm.matrix); }
+    grass.receiveShadow = true; scene.add(grass);
+    const treeM = new THREE.MeshStandardMaterial({ color: 0x1a2416, roughness: 1 });
+    for (let i = 0; i < 26; i++) { const a = HR(i, 11) * Math.PI * 2, r = 85 + HR(i, 12) * 70; const cx = Math.cos(a) * r, cz = Math.sin(a) * r - 30; for (let j = 0; j < 7; j++) { const t = new THREE.Mesh(new THREE.SphereGeometry(2.5 + HR(i * 7 + j, 13) * 3, 10, 8), treeM); t.position.set(cx + (HR(i * 7 + j, 14) - 0.5) * 12, 1.5 + HR(i * 7 + j, 15) * 3, cz + (HR(i * 7 + j, 16) - 0.5) * 8); t.scale.y = 0.8; scene.add(t); } }
+    if (HS.city !== false) { // faint city glow on the horizon (the lights of Miami)
+      const [gx, gz] = HS.city_at || [-300, -230], ang = Math.atan2(gz, gx);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(420, 70), new THREE.MeshBasicMaterial({ map: canvasTex(16, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,150,70,0)'); gr.addColorStop(0.75, 'rgba(255,150,70,0.22)'); gr.addColorStop(1, 'rgba(255,170,90,0.42)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, fog: false, depthWrite: false }));
+      glow.position.set(gx, 22, gz); glow.lookAt(0, 22, 0); scene.add(glow);
+      const cityPts = makePoints(400, true, TEX_SOFT); cityPts.userData = { gx, gz, ang }; hero.city = cityPts;
+    }
+  }
+  // airboat (hero.airboat = [x, z]): flat hull, raised seat, caged fan at the back, a headlamp
+  if (HS.airboat) {
+    const [bx, bz] = HS.airboat, bg = new THREE.Group(); bg.position.set(bx, 0, bz); bg.rotation.y = HS.airboat_rot ?? 0.6; scene.add(bg);
+    const hullM = new THREE.MeshStandardMaterial({ color: 0x5d6a5a, roughness: 0.6, metalness: 0.3 });
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.35, 2.1), hullM); hb.position.y = 0.12; bg.add(hb);
+    const bow = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.3, 2.1), hullM); bow.position.set(2.45, 0.22, 0); bow.rotation.z = 0.35; bg.add(bow);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.2, 0.8), steelMat); seat.position.set(-0.9, 0.9, 0); bg.add(seat);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.06, 8, 30), steelMat); ring.position.set(-1.9, 1.35, 0); ring.rotation.y = Math.PI / 2; bg.add(ring);
+    const eng = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.5), darkM); eng.position.set(-1.55, 1.35, 0); bg.add(eng);
+    for (let k = 0; k < 2; k++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.9, 0.16), darkM); bl.position.set(-1.95, 1.35, 0); bl.rotation.x = k * Math.PI / 2 + 0.4; bg.add(bl); }
+    bg.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const bl = new THREE.PointLight(0xffd9a0, 2.5, 12, 1.4); bl.position.set(bx + 0.5, 2.6, bz + 1.5); scene.add(bl);
+    hero.airboat = { x: bx, z: bz, g: bg };
+  }
+  // flight path and the breakup
+  const tipDrop = R0 * 0.5 + (SPAN / 2) * Math.sin(BANK); // centre height when the left wingtip touches
+  const flight = (s) => { // plane transform before the crash
+    if (s < CAT - 8) return { p: P_CALM.clone().add(new THREE.Vector3(0, 0.25 * Math.sin(IDLE_T * 0.7), 0)), roll: -0.12 + 0.02 * Math.sin(IDLE_T * 0.5), pitch: 0.02, yaw: 0 };
+    const se = s - CAT; return { p: new THREE.Vector3(V * se, tipDrop + SINK * -se, 0), roll: -lerp(0.1, BANK, smooth(-4, -0.3, se)), pitch: -0.035, yaw: 0.015 * -se };
+  };
+  const _q = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YZX'), _c = new THREE.Vector3();
+  const rest = new THREE.Vector3(V / 1.3, 1, 0);
+  Object.assign(hero, { R: L * 0.45, Hh: 6, center: rest.clone(), plane: { L, R0, SPAN, V, P_CALM, CAT, pieces, flight, tipDrop }, w: L, d: SPAN * 0.4 });
+  hero.update = (s) => {
+    const se = s - CAT, f = flight(Math.min(s, CAT));
+    _e.set(f.roll, f.yaw, f.pitch); _q.setFromEuler(_e);
+    for (const pc of pieces) {
+      _c.copy(pc.c).applyQuaternion(_q).add(f.p);
+      if (se <= 0) { pc.outer.position.copy(_c); pc.outer.quaternion.copy(_q); if (s < CAT - 8) pc.outer.position.x += 0; continue; }
+      const kk = pc.k, slide = V * (1 - Math.exp(-kk * se)) / kk, fall = smooth(0, 0.45, se);
+      const y0 = _c.y, yRest = Math.max(0.25, R0 * (pc === D ? 0.15 : 0.55)) - pc.drop * 0.4;
+      pc.outer.position.set(_c.x + slide, lerp(y0, yRest, fall) + 0.6 * Math.sin(Math.PI * clamp(se / 0.6)) * (pc === D ? 1.6 : 0.4), _c.z + pc.side * (1 - Math.exp(-1.4 * se)));
+      const kr = 1 - Math.exp(-2.2 * se);
+      _e.set(lerp(f.roll, pc.roll, kr) + (pc === D ? 2.6 * clamp(se * 1.4) : 0), f.yaw + pc.yaw * kr, lerp(f.pitch, pc === C ? 0.12 : 0.04, kr)); pc.outer.quaternion.setFromEuler(_e);
+    }
+    // lights: strobes double-flash, beacon pulses, nav glows follow the pieces; landing light spot from the nose
+    const T = IDLE_T, strobe = (T % 1.2) < 0.05 || ((T % 1.2) > 0.12 && (T % 1.2) < 0.16) ? 1 : 0, beat = (T % 1.0) < 0.15 ? 1 : 0.15, alive = se < 0.3 ? 1 : 0;
+    strobeT.material.color.setScalar(0.3 + 0.7 * strobe * alive); beacon.material.color.setRGB(1 * (0.3 + 0.7 * beat * alive), 0.19 * beat, 0.12 * beat);
+    navGlow.begin(); const wp = new THREE.Vector3();
+    for (const pc of pieces) pc.inner.traverse(o => { if (!o.userData.nav) return; o.getWorldPosition(wp); navGlow.add(wp.x, wp.y, wp.z, 0.9, o.material.color.r, o.material.color.g, o.material.color.b, 0.7 * (se < 0.4 ? 1 : 0.2)); });
+    strobeT.getWorldPosition(wp); if (strobe && alive) navGlow.add(wp.x, wp.y, wp.z, 2.2, 1, 1, 1, 0.9); beacon.getWorldPosition(wp); navGlow.add(wp.x, wp.y, wp.z, 1.2, 1, 0.2, 0.1, 0.8 * beat * alive);
+    navGlow.end();
+    landL.getWorldPosition(wp); spot.position.copy(wp); _c.set(1, -0.32, 0).applyQuaternion(A.outer.quaternion).multiplyScalar(30).add(wp); spot.target.position.copy(_c); spot.intensity = (HS.landing_light ?? 70) * (se < 0.2 ? 1 : Math.exp(-(se - 0.2) * 3));
+    if (hero.city) { const c = hero.city, { gx, gz } = c.userData; c.begin(); for (let i = 0; i < 400; i++) { const u = (HR(i, 21) - 0.5) * 380, px = gx + Math.sin(c.userData.ang) * u, pz = gz - Math.cos(c.userData.ang) * u; c.add(px, 0.8 + HR(i, 22) * 4, pz, 1.5 + HR(i, 23) * 2.5, 1, 0.7 + HR(i, 24) * 0.25, 0.45, 0.25 + 0.3 * HR(i, 25) * (0.7 + 0.3 * Math.sin(T * 3 + i))); } c.end(); }
   };
 } else if (HS.type === 'bridge' && HS.girders) {
   // hero.girders (added 2026-12-23, Tay Bridge 1879): long single-track railway bridge across a wide estuary at night.
@@ -996,7 +1136,8 @@ if (CR && (CR.count ?? 30) > 0) {
     if (onRam) { x = lerp(-0.4, 0.15, rnd()) * rammer.L; z = (rnd() - 0.5) * rammer.B * 0.55; y = rammer.FB; rammer.g.add(g); }
     else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
-      if (hero.bridge?.girders) { const d = 13 + rnd() * 8; x = -hero.bridge.NS - 16 + 0.87 * d + (rnd() - 0.5) * 3; z = 36 - 0.49 * d + (rnd() - 0.5) * 6; x = Math.min(x, -hero.bridge.NS - 1.5); } // girders: watchers on the north shore, in front of the hook/impact cameras
+      if (hero.airboat && CR.where === 'airboat') { const AB = hero.airboat, a = AB.g.rotation.y, lx = lerp(-0.3, 1.3, N > 1 ? i / (N - 1) : 0.5), lz = (HR(i, 7) - 0.5) * 0.9; x = AB.x + lx * Math.cos(a) + lz * Math.sin(a); z = AB.z - lx * Math.sin(a) + lz * Math.cos(a); y = 0.3; } // airboat (hero.type plane): figures stand on the boat
+      else if (hero.bridge?.girders) { const d = 13 + rnd() * 8; x = -hero.bridge.NS - 16 + 0.87 * d + (rnd() - 0.5) * 3; z = 36 - 0.49 * d + (rnd() - 0.5) * 6; x = Math.min(x, -hero.bridge.NS - 1.5); } // girders: watchers on the north shore, in front of the hook/impact cameras
       else if (hero.bridge?.rail) { const d = 16 + rnd() * 9; x = -hero.bridge.RIVER - 26 + 0.87 * d + (rnd() - 0.5) * 2; z = 31 - 0.49 * d + (rnd() - 0.5) * 5; x = Math.min(x, -hero.bridge.RIVER - 1.5); } // rail bridge: a few people on the near bank by the line
       else if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
       // crowd.gap (added 2026-12-22, default 0): extra distance between the hero and the crowd, e.g. so a collapsing building's debris never lands among figures
@@ -1010,7 +1151,7 @@ if (CR && (CR.count ?? 30) > 0) {
     let emerge = 0; if (escaper) { x = (rnd() - 0.5) * (hero.w || hero.R * 2) * 0.55; z = front + 0.4; emerge = reactAt + 0.2 + rnd() * 9; }
     const side = escaper ? (rnd() < 0.5 ? -1 : 1) : (Math.sign(x - cx0) || (rnd() < 0.5 ? -1 : 1));
     const fx = side * (escaper ? 0.55 + rnd() * 0.4 : 0.9), fz = escaper ? 0.8 + rnd() * 0.3 : 0.25 + rnd() * 0.35; const fl = Math.hypot(fx, fz);
-    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: !onRam && rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
+    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: !onRam && CR.where !== 'airboat' && rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
       speed: Math.max(3.6 + rnd() * 1.6, (flood?.speed || 0) * 1.35), fdir: [fx / fl, fz / fl], armsUp: rnd() < 0.4, cough: 3 + rnd() * 4, dress, escaper, emerge });
   }
   const pose = (p, run, k, lean, armsUp) => {
@@ -1036,7 +1177,7 @@ if (CR && (CR.count ?? 30) > 0) {
           pose(p, T * 5.5, 0.55, 0.02, 0);
         } else { pose(p, 0, 0, 0.02 * Math.sin(T * 0.8), 0); p.arms[0].rotation.z = -0.08 + 0.03 * Math.sin(T); face = Math.atan2(-p.x, -p.z) + Math.sin(p.ph) * 1.2; }
       } else if (MODE === 'watch') {
-        const k = smooth(0, 0.5, r); face = onRam ? (rammer.escort ? Math.atan2(-rammer.g.position.x, -rammer.g.position.z) - rammer.g.rotation.y : Math.PI / 2) : Math.atan2(cx0 - p.x, cz0 - p.z); x = p.x - Math.sin(face) * k * 1.5; z = p.z - Math.cos(face) * k * 1.5;
+        const k = smooth(0, 0.5, r); face = onRam ? (rammer.escort ? Math.atan2(-rammer.g.position.x, -rammer.g.position.z) - rammer.g.rotation.y : Math.PI / 2) : Math.atan2(cx0 - p.x, cz0 - p.z); const back = CR.where === 'airboat' ? 0.15 : 1.5; x = p.x - Math.sin(face) * k * back; z = p.z - Math.cos(face) * k * back;
         pose(p, r * 9, 0.4 * (1 - smooth(0.5, 0.9, r)), -0.1 * k, 0); p.arms.forEach((a, j) => a.rotation.set(-2.5 * k, 0, (j ? 0.6 : -0.6) * k));
       } else { // flee (gather = flee too once it happens)
         const acc = Math.min(r, 0.5), dist = p.speed * (r - 0.25) + p.speed * 0.25 * (acc / 0.5) ** 2 * (r < 0.5 ? 1 : 0);
@@ -1226,6 +1367,24 @@ function setWorld(s) {
       if (se > 0) shake = Math.max(shake, 0.06 * smooth(0, 0.6, se) * Math.exp(-se * 0.25) + 0.12 * Math.exp(-Math.abs(se - 2.1) * 3));
     } else if (fx.type === 'lahar') {
       if (se > -0.3) shake = Math.max(shake, 0.1 * smooth(-0.3, 0.2, se) * Math.exp(-Math.max(0, se) * 0.35));
+    } else if (fx.type === 'crash' && hero.plane) { // plane breakup (hero.type 'plane'): water and mud thrown up along the slide, a jolt, a few sparks
+      if (se >= 0) {
+        shake = Math.max(shake, 0.32 * Math.exp(-se * 1.4)); flash = Math.max(flash, 0.12 * Math.exp(-se * 10));
+        const PL = hero.plane;
+        for (let i = 0; i < 900; i++) {
+          const pc = PL.pieces[i % PL.pieces.length], born = HR(i, 151) * Math.min(se, 2.6), age = se - born; if (age < 0 || age > 2.2) continue; const u = age / 2.2;
+          // where the piece was when this drop was thrown
+          const kk = pc.k, xb = pc.outer.position.x - (PL.V * (Math.exp(-kk * born) - Math.exp(-kk * se)) / kk), zb = pc.outer.position.z;
+          const vin = PL.V * Math.exp(-kk * born); if (vin < 1.2) continue;
+          const th = (HR(i, 152) - 0.5) * 2.6, vh = (1 + HR(i, 153) * 4) * Math.min(1, vin / 8), vy = (2 + HR(i, 154) * 7) * Math.min(1, vin / 10);
+          const y = Math.max(0.15, vy * age - 4.9 * age * age), mud = HR(i, 155) < 0.45;
+          SMOKE.add(xb + vin * 0.25 * age + Math.cos(th) * vh * age * 0.4, y, zb + Math.sin(th) * vh * age, 0.6 + u * 2.2, mud ? 0.42 : 0.78, mud ? 0.38 : 0.82, mud ? 0.3 : 0.84, 0.5 * (1 - u));
+        }
+        for (let i = 0; i < 140; i++) { // sparks where metal tears, only in the first second
+          const pc = PL.pieces[i % PL.pieces.length], age = se - HR(i, 161) * 0.8; if (age < 0 || age > 0.5) continue; const u = age / 0.5;
+          FLAME.add(pc.outer.position.x + (HR(i, 162) - 0.5) * 6, pc.outer.position.y + 0.5 + age * 4 * HR(i, 163), pc.outer.position.z + (HR(i, 164) - 0.5) * 4, 0.18, 1, 0.75, 0.4, 0.9 * (1 - u));
+        }
+      }
     } else if (fx.type === 'flood' && flood) {
       if (se > 0) {
         shake = Math.max(shake, 0.12 * Math.exp(-se * 0.6));
@@ -1361,7 +1520,7 @@ function drawLines(name, t, y0, size = 96, gap = 150, opt = {}) {
 
 // ---------- audio cues ----------
 const cues = []; const cue = (name, t, type, extra = {}) => cues.push({ t: +(SD[name].start + t).toFixed(3), type, ...extra });
-const FX_CUE = { cyclone: ['roar', 'creak'], fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], gale: ['creak', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
+const FX_CUE = { crash: ['burst', 'roar'], cyclone: ['roar', 'creak'], fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], gale: ['creak', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
 function fxCues(name, s0, dur) {
   for (const fx of EFFECTS) {
     const tAt = fx.at - s0; const types = FX_CUE[fx.type] || [];
@@ -1370,7 +1529,11 @@ function fxCues(name, s0, dur) {
     else if (tAt < 0) cue(name, 0, 'roar', { len: dur });
   }
 }
-fxCues('hook', hookS0, SD.hook.dur); lineT.hook.forEach(l => cue('hook', l.t, 'hit')); cue('hook', SD.hook.dur - 0.4, 'engulf');
+fxCues('hook', hookS0, SD.hook.dur);
+if (hero.plane) { // jet engine bed (hero.type plane): calm scenes quiet, hook/impact until the crash
+  for (const n of ['setup', 'detail', 'buildup']) cue(n, 0, 'jet', { len: SD[n].dur, quiet: true });
+  const ta = (s0, sp) => Math.max(0, (hero.plane.CAT - s0) / sp); cue('hook', 0, 'jet', { len: Math.min(SD.hook.dur, ta(hookS0, 1)) }); cue('impact', 0, 'jet', { len: Math.min(SD.impact.dur, ta(impactS0, impactSpeed)) });
+} lineT.hook.forEach(l => cue('hook', l.t, 'hit')); cue('hook', SD.hook.dur - 0.4, 'engulf');
 cue('rewind', 0, 'rewind'); lineT.rewind.forEach(l => cue('rewind', l.t, 'hit'));
 lineT.setup.forEach(l => cue('setup', l.t, 'pop')); lineT.detail.forEach(l => cue('detail', l.t, 'pop'));
 cue('buildup', 0.3, 'ticks'); lineT.buildup.forEach(l => cue('buildup', l.t, 'pop'));
@@ -1437,8 +1600,19 @@ if (hero.bridge?.girders) { // high girders (gale): cameras from the north shore
     impact: (t, sh) => ({ pos: [-B.NS - 19 + t * 0.4 + sh * Math.sin(t * 50), 2.8 + sh * Math.sin(t * 41), 40 - t * 0.3], look: [4, 11.5, 0], fov: 38 }),
   });
 }
+if (hero.plane) { // plane (crash): hook from ahead of the slide with the airboat in front, calm shots around the plane at altitude
+  const PL = hero.plane, P = PL.P_CALM, L = PL.L, HC = spec.hook_cam || {}, IC = spec.impact_cam || {};
+  const pos = (s) => { const p = PL.pieces[1].outer.position; return p; };
+  Object.assign(CAM, {
+    hook: (t, sh) => ({ pos: [...(HC.pos || [72, 3, 26]).map((v, i) => v + (i === 0 ? -t * 0.4 : 0) + (i < 2 ? sh * Math.sin(t * (i ? 47 : 61)) : 0))], look: [...(HC.look_at || [5, 14, -6])].map((v, i) => v + (i === 1 ? sh * 2 * Math.sin(t * 37) : 0)), fov: HC.fov ?? 54 }),
+    setup: t => ({ pos: [P.x + 44 - t * 1.2, P.y + 3 + t * 0.2, P.z + 46 - t * 0.6], look: [P.x - 2, P.y - 1, P.z], fov: 50 }),
+    detail: t => ({ pos: [P.x + L * 0.9 - t * 0.3, P.y - 0.4, P.z + 10 - t * 0.35], look: [P.x + L * 0.36, P.y + 1.6, P.z], fov: 44 }),
+    buildup: t => ({ pos: [P.x - L * 1.3 + t * 0.6, P.y + 14 - t * 0.3, P.z + 20], look: [P.x + L * 0.3, P.y - 6, P.z - 2], fov: 50 }),
+    impact: (t, sh) => { const c = IC.pos || [30, 6, 50]; const tr = pos(); const lx = clamp(tr.x, -40, 40) + (IC.lead ?? 6), ly = clamp(tr.y, 2, 30) + (IC.up ?? 4); return { pos: [c[0] + sh * Math.sin(t * 50), c[1] + sh * Math.sin(t * 41), c[2] - t * 0.3], look: [lx, ly, tr.z], fov: IC.fov ?? 54 }; },
+  });
+}
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
-const ACCENT_BG = { cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], gale: ['#0a1016', '#020406'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
+const ACCENT_BG = { crash: ['#0b1016', '#020305'], cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], gale: ['#0a1016', '#020406'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
 function drawCover(t) {
   if (!COV || t < COV.t || t > COV.end) return;

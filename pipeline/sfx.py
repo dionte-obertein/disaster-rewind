@@ -134,6 +134,12 @@ for c in tl['cues']:
     elif ty == 'rewind': add(t, rewind(), 0.8)
     elif ty == 'ticks': add(t, ticks(16, 0.06), 0.5)
     elif ty == 'clock': add(t, ticks(4, 0.18), 0.6)
+    elif ty == 'jet':  # jet engine bed (hero.type plane, added 2026-12-29): broadband roar + faint fan whine
+        sec = max(0.3, min(L, 14)); tj = tt(sec); src = noise(sec)
+        body = norm(bp(src, 250, 1800)) * 0.7 + norm(lp(src, 0.03)) * 0.6
+        whine = np.sin(2 * np.pi * (2150 + 30 * np.sin(tj * 0.7)) * tj) * 0.05
+        e = np.minimum(1, tj / 0.15) * np.clip((sec - tj) / 0.08, 0, 1)
+        add(t, norm(body + whine) * e, 0.13 if c.get('quiet') else 0.3)
     elif ty == 'crowd':
         g = {'murmur': 0.16, 'cough': 0.3, 'screams': 0.34, 'gasps': 0.3}.get(c.get('kind'), 0.25)
         y = crowd(c.get('kind', 'murmur'), L, c.get('quiet', False)); add(t, y, g * 0.75, -0.3); add(t + 0.013, y[::-1] if c.get('kind') == 'murmur' else y, g * 0.45, 0.3)

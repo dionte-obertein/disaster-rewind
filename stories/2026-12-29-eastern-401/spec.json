@@ -1,0 +1,243 @@
+{
+  "slug": "2026-12-29-eastern-401",
+  "event": "Eastern Air Lines Flight 401 (1972)",
+  "event_date": "1972-12-29",
+  "theme": "Engineering failures (off-theme pick: best story for the date)",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "era": "modern",
+  "pin": {
+    "place": "THE EVERGLADES, FLORIDA",
+    "date": "DEC 29, 1972"
+  },
+  "date_label": "DECEMBER 29, 1972",
+  "cover": {
+    "text": "THE *LIGHT BULB* / CRASH",
+    "sub": "101 KILLED",
+    "line": 0,
+    "offset": 0.5,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "water": "all",
+    "open_sea": true,
+    "marsh": true
+  },
+  "hero": {
+    "type": "plane",
+    "l": 30,
+    "speed": 22,
+    "sink": 3.2,
+    "bank": 28,
+    "calm": [
+      0,
+      30,
+      0
+    ],
+    "airboat": [
+      36,
+      24
+    ],
+    "airboat_rot": 0.6
+  },
+  "effects": [
+    {
+      "type": "crash",
+      "at": 0
+    }
+  ],
+  "hook_s0": -0.8,
+  "impact_s0": -2.4,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 2,
+    "mode": "watch",
+    "era": "modern",
+    "where": "airboat",
+    "dress": false,
+    "hide_dist": 3
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "none"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "You'd never think a light bulb could bring down a jetliner."
+      },
+      {
+        "say": "On Flight four-oh-one, it did.",
+        "cap": "ON *FLIGHT 401*, / IT DID"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one bulb bring down a plane?",
+        "cap": "HOW DOES ONE *BULB* / DOWN A PLANE?"
+      }
+    ],
+    "setup": {
+      "title": "EASTERN *FLIGHT 401*",
+      "lines": [
+        {
+          "say": "A brand-new jet, almost home to Miami.",
+          "cap": "BRAND-NEW JET, / ALMOST *HOME*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A landing gear light stayed dark. But the bulb wasn't the danger.",
+        "cap": "A GEAR LIGHT / STAYED *DARK*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "2,000 FT",
+        "top": "HOLDING AT"
+      },
+      "lines": [
+        {
+          "say": "While the crew worked on it, the autopilot let go.",
+          "cap": "THE AUTOPILOT / *LET GO*"
+        },
+        {
+          "say": "A warning chimed. No one reacted.",
+          "cap": "A WARNING CHIMED. / *NO ONE REACTED*"
+        }
+      ]
+    },
+    "impact": {
+      "time": "11:42 PM",
+      "lines": [
+        {
+          "say": "At eleven forty-two, it flew into the Everglades.",
+          "cap": "INTO THE / *EVERGLADES*"
+        }
+      ]
+    },
+    "toll": {
+      "number": 101,
+      "label": "PEOPLE KILLED",
+      "sub": "75 SURVIVED",
+      "lines": [
+        {
+          "say": "A frog hunter on an airboat was first to reach them.",
+          "cap": "A FROG HUNTER / WAS *FIRST THERE*"
+        },
+        {
+          "say": "Today, crews train so one pilot always watches the instruments.",
+          "cap": "NOW ONE PILOT / ALWAYS *WATCHES*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "Eastern Air Lines Flight 401, December 29, 1972: a brand-new Lockheed L-1011 TriStar flying from New York to Miami was preparing to land when the nose landing gear light failed to come on. While the crew focused on the light (its bulbs had burned out, and the gear was actually down), the autopilot's altitude hold was disengaged, probably by accident, and the jet began a slow descent from 2,000 feet. An altitude warning chimed, but no one reacted. At 11:42 PM it crashed into the Florida Everglades, about 18.7 miles from Miami International Airport. Of the 176 people aboard, 101 died and 75 survived; airboat operator Bud Marquis, out frog hunting nearby, was the first to reach them. The crash helped push airlines toward crew resource management training, so one pilot always watches the instruments.",
+    "hashtags": "#history #onthisday #disaster #flight401 #everglades"
+  },
+  "fact_check": [
+    {
+      "claim": "Eastern Air Lines Flight 401, New York JFK to Miami, crashed in the Florida Everglades on December 29, 1972 at 11:42 PM EST",
+      "sources": [
+        "FAA Lessons Learned N310EA (crashed at 2342 EST, JFK-MIA)",
+        "Aviation Safety Network 330292 (29 Dec 1972, 23:42)",
+        "Wikipedia Eastern Air Lines Flight 401 (shortly before midnight)"
+      ]
+    },
+    {
+      "claim": "Brand-new jet: Lockheed L-1011 TriStar in service only about four months",
+      "sources": [
+        "FAA Lessons Learned (new, in service only four months)",
+        "Wikipedia (delivered to Eastern on August 18, 1972)"
+      ]
+    },
+    {
+      "claim": "Nose gear indicator light did not come on; the bulb(s) had burned out; the gear was actually down and locked",
+      "sources": [
+        "FAA Lessons Learned (both bulbs burned out, gear locked down)",
+        "Wikipedia (burned-out bulb)",
+        "CBS Miami 50 years (bulb had burned out)",
+        "ASN (light did not show down and locked)"
+      ]
+    },
+    {
+      "claim": "While the crew dealt with the light, the autopilot altitude hold was disengaged, probably inadvertently, and the jet descended slowly from the assigned 2,000 ft",
+      "sources": [
+        "FAA Lessons Learned (altitude hold disengaged probably inadvertently, 2,000 ft assigned)",
+        "Wikipedia (CWS mode, slow descent, 2,000 ft)",
+        "CBS Miami (autopilot inadvertently turned off, plane gradually lost altitude)"
+      ]
+    },
+    {
+      "claim": "An altitude warning chimed and no one reacted",
+      "sources": [
+        "ASN (C-chord at 23:40:38, no crew member commented, no action taken)",
+        "FAA Lessons Learned (altitude alert tone sounded at about 1,750 ft)"
+      ]
+    },
+    {
+      "claim": "176 aboard, 101 died, 75 survived",
+      "sources": [
+        "Wikipedia (176 aboard, 101 fatalities, 75 survivors)",
+        "ASN (176 occupants, 101 fatalities, 75 survivors)",
+        "CBS Miami (101 deaths, 75 survivors)",
+        "FAA (163 passengers + 13 crew; 99 + 2 later = 101)"
+      ]
+    },
+    {
+      "claim": "About 18.7 miles west-northwest of Miami International",
+      "sources": [
+        "FAA Lessons Learned (18.7 miles WNW of MIA)",
+        "Wikipedia (18.7 mi)",
+        "NBC (about 18 miles)"
+      ]
+    },
+    {
+      "claim": "Airboat operator Bud (Robert) Marquis, out frog hunting with a friend, was first to reach survivors",
+      "sources": [
+        "Wikipedia (Robert Marquis and Ray Dickinsin were frog gigging, rushed to rescue)",
+        "NBC 50 years later (Bud Marquis, hunting frogs with a friend, first to arrive)"
+      ]
+    },
+    {
+      "claim": "The crash helped bring in crew resource management (CRM) training so one pilot always monitors the instruments",
+      "sources": [
+        "FAA Lessons Learned (one of the precipitating accidents for CRM)",
+        "Wikipedia (CRM adopted so one pilot always monitors the instruments)",
+        "NBC (contributed to CRM)"
+      ]
+    }
+  ],
+  "softened": [
+    "Bulb cost ($12 / five dollars in popular retellings) not used: not in the primary sources",
+    "Cause of the autopilot disengagement (captain probably bumped the yoke) shown only as 'the autopilot let go' / 'probably by accident'",
+    "No fire shown: the sources do not describe a major post-crash fire",
+    "No cockpit voice recorder quotes used"
+  ],
+  "hook_cam": {
+    "pos": [
+      60,
+      2.5,
+      40
+    ],
+    "look_at": [
+      5,
+      22,
+      -6
+    ],
+    "fov": 54
+  },
+  "impact_cam": {
+    "pos": [
+      40,
+      5,
+      46
+    ],
+    "lead": 4,
+    "up": 3,
+    "fov": 54
+  }
+}
