@@ -1,0 +1,242 @@
+{
+  "slug": "2026-12-30-iroquois-theatre",
+  "event": "Iroquois Theatre fire (1903)",
+  "event_date": "1903-12-30",
+  "theme": "Engineering failures",
+  "hook_type": "contradiction",
+  "ending": "haunting final fact",
+  "hook_label": "CHICAGO, 1903",
+  "pin": {
+    "place": "CHICAGO, ILLINOIS",
+    "date": "DEC 30, 1903"
+  },
+  "date_label": "DECEMBER 30, 1903",
+  "cover": {
+    "text": "\"ABSOLUTELY / *FIREPROOF*\"",
+    "sub": "602 DEAD",
+    "line": 0,
+    "offset": 0.3,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "day",
+    "ground": "cobble",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "w": 16,
+    "d": 14,
+    "h": 10,
+    "color": "#a8a196",
+    "style": "stone",
+    "sign": "IROQUOIS"
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 3,
+      "origin": "center",
+      "size": 0.9
+    }
+  ],
+  "hook_s0": 1.2,
+  "impact_s0": -0.8,
+  "impact_speed": 1.3,
+  "crowd": {
+    "count": 42,
+    "mode": "flee",
+    "era": "old"
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.15,
+    "look": 0.6,
+    "height": 1.2
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "It opened as absolutely fireproof."
+      },
+      {
+        "say": "Five weeks later, six hundred two were dead.",
+        "cap": "5 WEEKS LATER: / *602 DEAD*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a fireproof theater kill six hundred?",
+        "cap": "HOW DOES A *FIREPROOF* / THEATER KILL 600?"
+      }
+    ],
+    "setup": {
+      "title": "THE *IROQUOIS THEATRE* FIRE",
+      "lines": [
+        {
+          "say": "Chicago, nineteen oh three. A matinee packed with families.",
+          "cap": "A MATINEE / *PACKED WITH FAMILIES*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Remember the exits.",
+        "cap": "REMEMBER / *THE EXITS*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "3:15 PM",
+        "top": "SECOND ACT"
+      },
+      "lines": [
+        {
+          "say": "A stage light sparked and lit a curtain.",
+          "cap": "A STAGE LIGHT / *LIGHTS A CURTAIN*"
+        },
+        {
+          "say": "The fire curtain jammed partway down.",
+          "cap": "THE FIRE CURTAIN / *JAMMED*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Then a fireball rolled through the theater.",
+        "cap": "A *FIREBALL* ROLLED / THROUGH THE THEATER"
+      },
+      {
+        "say": "Exits hidden behind curtains. Some locked.",
+        "cap": "EXITS HIDDEN. / SOME *LOCKED*"
+      }
+    ],
+    "toll": {
+      "number": 602,
+      "label": "PEOPLE KILLED",
+      "sub": "MANY WOMEN AND CHILDREN",
+      "lines": [
+        {
+          "say": "It's why exit doors push outward.",
+          "cap": "WHY EXIT DOORS / *PUSH OUTWARD*"
+        },
+        {
+          "say": "Within a year, it reopened under a new name.",
+          "cap": "WITHIN A YEAR / IT *REOPENED*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Iroquois Theatre fire, December 30, 1903: Chicago's newest theater had opened barely five weeks earlier, advertised as 'absolutely fireproof.' During a packed afternoon matinee of Mr. Blue Beard, a stage light sparked and set a curtain on fire at about 3:15 PM, and the safety curtain jammed partway down. Then a fireball rolled through the auditorium, while many exits were hidden behind drapes, locked, or opened inward. 602 people died, many of them women and children, the deadliest single-building fire in US history. The disaster pushed cities toward outward-opening exit doors and panic bars, and within a year the building reopened under a new name. Theme week: Engineering failures.",
+    "hashtags": "#history #onthisday #disaster #iroquoistheatre #chicago"
+  },
+  "fact_check": [
+    {
+      "claim": "Dec 30, 1903, Iroquois Theatre, Chicago, afternoon matinee of Mr. Blue Beard",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "smithsonianmag.com (2024) 'A 1903 Fire at a Chicago Theater Killed 602 People'",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com)",
+        "history.com This Day in History Dec 30 'Fire breaks out in Chicago theater'"
+      ]
+    },
+    {
+      "claim": "Opened Nov 23, 1903, about five weeks before (Smithsonian: 'just a month earlier')",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com)",
+        "smithsonianmag.com (2024) 'A 1903 Fire at a Chicago Theater Killed 602 People'"
+      ]
+    },
+    {
+      "claim": "Advertised as 'absolutely fireproof'",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety'",
+        "history.com ('fireproof beyond all doubt')"
+      ]
+    },
+    {
+      "claim": "Packed with families (women and children)",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire (Foy: gallery full of mothers and children)",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com) (schoolchildren and families, overcapacity)",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety' (mostly women and children)"
+      ]
+    },
+    {
+      "claim": "About 3:15 PM, second act, a stage (arc) light sparked and ignited a curtain",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety'",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com)",
+        "smithsonianmag.com (2024) 'A 1903 Fire at a Chicago Theater Killed 602 People'"
+      ]
+    },
+    {
+      "claim": "Fire (asbestos) curtain jammed partway down",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "history.com This Day in History Dec 30 'Fire breaks out in Chicago theater'",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety' (snagged)"
+      ]
+    },
+    {
+      "claim": "Opening a rear stage door caused a draft and a fireball through the auditorium",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety'"
+      ]
+    },
+    {
+      "claim": "Exits hidden behind curtains/drapes; some locked; doors opened inward",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire (hidden by drapery, inward doors)",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety' (obscured by curtains, locked gates)",
+        "smithsonianmag.com (2024) 'A 1903 Fire at a Chicago Theater Killed 602 People' (obstructed by curtains and locked metal gates)",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com) (some locked, doors opened inward)"
+      ]
+    },
+    {
+      "claim": "602 killed (most cited; Wikipedia text totals 605)",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "smithsonianmag.com (2024) 'A 1903 Fire at a Chicago Theater Killed 602 People'",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com)",
+        "history.com ('more than 600')"
+      ]
+    },
+    {
+      "claim": "Deadliest single-building fire in US history (caption)",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com) ('worst such disaster in American history')"
+      ]
+    },
+    {
+      "claim": "Led to outward-opening exit doors and panic bars",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "Chicago Tribune 'Today in Chicago History: Fireproof Iroquois Theatre' (via aol.com)",
+        "smithsonianmag.com (2018) 'How a Theater Blaze Killed Hundreds and Forever Changed the Way We Approach Fire Safety' (panic bar, Carl Prinzler)"
+      ]
+    },
+    {
+      "claim": "Reopened less than a year later under a new name (Sept 1904, Hyde & Behman's Music Hall; later Colonial)",
+      "sources": [
+        "en.wikipedia.org/wiki/Iroquois_Theatre_fire",
+        "cinematreasures.org/theaters/3696 (Sept 19, 1904)",
+        "andreas-praefcke.de carthalia (re-opened 1904)"
+      ]
+    },
+    {
+      "claim": "Cut: audience size (sources give 1,700 to 2,200), 30 vs 35 exits, '27 of 30 exits locked' (single source), fire out in 30 minutes (single source), Eddie Foy's role",
+      "sources": []
+    }
+  ]
+}
