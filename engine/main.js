@@ -298,7 +298,10 @@ if (HS.type === 'tank') {
   // HS.sub: true (added 2026-12-17) = 1920s-style submarine: low cigar hull, conning tower + periscope, no funnels/masts.
   // It rides slightly awash before the first effect (a submerged run) and rises to the surface just before it.
   const SUB = !!HS.sub;
-  const L = HS.l || 24, B = HS.b || (SUB ? 2.8 : 4.2), FB = HS.freeboard || (SUB ? 1.0 : 2.6);
+  // HS.monitor: true (added 2026-12-31) = Civil War ironclad (USS Monitor style): flat iron raft riding barely above the water,
+  // one big round gun turret amidships with 2 gun ports, a tiny pilothouse forward, two small vent stacks aft, a red lantern on the turret.
+  const MON = !SUB && !HS.carrier && !!HS.monitor;
+  const L = HS.l || 24, B = HS.b || (SUB ? 2.8 : MON ? 5.0 : 4.2), FB = HS.freeboard || (SUB ? 1.0 : MON ? 0.45 : 2.6);
   const g = new THREE.Group(); scene.add(g);
   const hullGeo = new THREE.BoxGeometry(L, FB + 1.5, B, 24, 2, 2); const hp = hullGeo.attributes.position;
   for (let i = 0; i < hp.count; i++) { const x = hp.getX(i); const k = x > L / 2 - 5 ? 1 - (x - (L / 2 - 5)) / 5 * 0.95 : x < -L / 2 + (SUB ? 4 : 2) ? (SUB ? 0.25 + 0.75 * (x + L / 2) / 4 : 0.8) : 1; hp.setZ(i, hp.getZ(i) * k); if (SUB && hp.getY(i) > 0) hp.setY(i, hp.getY(i) * (0.55 + 0.45 * Math.min(1, k * 1.2))); }
@@ -308,7 +311,7 @@ if (HS.type === 'tank') {
   const supTex = facadeTex('plaster', HS.deck_color || '#e8e2d4', '#1d2226', 3); const supMat = new THREE.MeshStandardMaterial({ map: repTex(supTex.map, 2, 0.35), normalMap: repTex(supTex.normal, 2, 0.35), roughness: 0.75 });
   if (TIME === 'night') { supMat.emissiveMap = townTex[0].emi; supMat.emissive = new THREE.Color(0xffd08a); supMat.emissiveIntensity = 0.5; }
   const CARRIER = !SUB && !!HS.carrier;
-  const decks = SUB || CARRIER ? 0 : (HS.decks || 2);
+  const decks = SUB || CARRIER || MON ? 0 : (HS.decks || 2);
   if (CARRIER) { // hero.carrier (added 2026-12-19): 1960s aircraft carrier fitting out: flat overhanging flight deck, island on the far side, wooden scaffolding on the near hull
     const fdMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.deck_color || '#3e4246'), roughness: 0.85 });
     const fd = new THREE.Mesh(new THREE.BoxGeometry(L * 1.06, 0.4, B * 1.55), fdMat); fd.position.set(-L * 0.01, FB - 0.2, -B * 0.08); fd.castShadow = true; fd.receiveShadow = true; g.add(fd);
@@ -331,13 +334,31 @@ if (HS.type === 'tank') {
     const deckP = new THREE.Mesh(new THREE.BoxGeometry(L * 0.75, 0.12, B * 0.35), new THREE.MeshStandardMaterial({ color: 0x4a4640, roughness: 0.9 })); deckP.position.set(0, FB - 0.25, 0); g.add(deckP);
     hull.material.color.set(HS.color || '#2f3337'); stripe.visible = false;
   }
+  if (MON) {
+    const iron = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#2c3034'), roughness: 0.55, metalness: 0.45 });
+    hull.material = iron; stripe.visible = false;
+    const dk = new THREE.Mesh(new THREE.BoxGeometry(L * 0.97, 0.08, B * 0.97), new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.deck_color || '#3d3a35'), roughness: 0.9 })); dk.position.set(0, FB + 0.02, 0); dk.receiveShadow = true; g.add(dk);
+    const TR = HS.turret_r || B * 0.31, TH = HS.turret_h || 1.3;
+    const tur = new THREE.Mesh(new THREE.CylinderGeometry(TR, TR, TH, 40), iron); tur.position.set(-L * 0.04, FB + TH / 2, 0); tur.castShadow = true; g.add(tur);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(TR, 0.06, 6, 40), steelMat); rim.rotation.x = Math.PI / 2; rim.position.set(-L * 0.04, FB + TH, 0); g.add(rim);
+    const portM = new THREE.MeshStandardMaterial({ color: 0x08090a, roughness: 0.9 });
+    for (const dz of [-0.45, 0.45]) { const pt = new THREE.Mesh(new THREE.CircleGeometry(0.22, 16), portM); pt.position.set(-L * 0.04 + dz, FB + TH * 0.5, TR + 0.01); pt.rotation.y = 0; g.add(pt);
+      const pt2 = pt.clone(); pt2.position.z = -TR - 0.01; pt2.rotation.y = Math.PI; g.add(pt2); }
+    const ph = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.45, 0.8), iron); ph.position.set(L * 0.4, FB + 0.22, 0); ph.castShadow = true; g.add(ph);
+    for (const [x, h] of [[-L * 0.3, 1.5], [-L * 0.36, 1.1]]) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.45, h, 0.45), iron); st.position.set(x, FB + h / 2, 0); st.castShadow = true; g.add(st); }
+    const lan = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff2a1a })); lan.position.set(-L * 0.04, FB + TH + 0.55, 0); g.add(lan);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55), steelMat); pole.position.set(-L * 0.04, FB + TH + 0.27, 0); g.add(pole);
+    const ll = new THREE.PointLight(0xff3020, 6, 9, 1.6); ll.position.copy(lan.position); g.add(ll);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(64, 64, (c, w, h) => { const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,80,50,0.9)'); gr.addColorStop(1, 'rgba(255,40,20,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.scale.set(1.3, 1.3, 1); glow.position.copy(lan.position); g.add(glow);
+  }
   for (let d = 0; d < decks; d++) { const sw = L * (0.62 - d * 0.12); const s = new THREE.Mesh(new THREE.BoxGeometry(sw, 1.3, B * 0.8), supMat); s.position.set(-L * 0.04, FB + 0.65 + d * 1.3, 0); s.castShadow = true; g.add(s); }
-  const nf = SUB || CARRIER ? 0 : (HS.funnels ?? 2), fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
+  const nf = SUB || CARRIER || MON ? 0 : (HS.funnels ?? 2), fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.funnel_color || '#c9a040'), roughness: 0.6 });
   const fTop = [];
   for (let f = 0; f < nf; f++) { const x = -L * 0.22 + f * (L * 0.44 / Math.max(1, nf - 1)) * (nf > 1 ? 1 : 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 3.6, 20), fMat); c.position.set(x, FB + decks * 1.3 + 1.6, 0); c.rotation.z = 0.08; c.castShadow = true; g.add(c); fTop.push(new THREE.Vector3(x + 0.15, FB + decks * 1.3 + 3.4, 0)); }
-  if (!SUB && !CARRIER) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
+  if (!SUB && !CARRIER && !MON) for (const x of [L * 0.38, -L * 0.42]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8), steelMat); m.position.set(x, FB + 4, 0); g.add(m); }
   if (HS.heading) { g.rotation.order = 'YXZ'; g.rotation.y = HS.heading * Math.PI / 180; } // hero.heading (deg, added 2026-12-18): turn the ship toward the camera so a roll/capsize reads
-  Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : CARRIER ? FB + 3.5 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
+  Object.assign(hero, { R: L / 2, Hh: SUB ? FB + 3.2 : CARRIER ? FB + 3.5 : MON ? FB + 2.2 : FB + decks * 1.3 + 3, center: new THREE.Vector3(0, FB, 0), group: g, funnels: fTop });
   if (CARRIER) { // fire comes out of the hangar openings on the near side and up through the flight deck
     for (let i = 0; i < 22; i++) hero.emitters.push({ p: new THREE.Vector3((rnd() - 0.6) * L * 0.5, FB - 1.0 + rnd() * 0.6, B * 0.56), n: new THREE.Vector3(0, 0, 1), local: true });
     for (let i = 0; i < 14; i++) hero.emitters.push({ p: new THREE.Vector3((rnd() - 0.55) * L * 0.45, FB + 0.1, (rnd() - 0.3) * B * 0.9), n: new THREE.Vector3(0, 1, 0), local: true, roof: true });
@@ -1092,6 +1113,10 @@ if (!rammer && escFx && HS.type === 'ship') {
   const nf = escFx.funnels ?? 2, fMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(escFx.funnel_color || '#4a5056'), roughness: 0.6 });
   for (let f = 0; f < nf; f++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 2.6, 16), fMat); c.position.set(L * 0.05 - f * L * 0.12, FB + 1.3, 0); c.castShadow = true; g.add(c); }
   for (const x of [L * 0.3, -L * 0.3]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6), steelMat); m.position.set(x, FB + 3, 0); g.add(m); }
+  if (escFx.paddles) { // escort.paddles (added 2026-12-31): 1860s sidewheel steamer, a big paddle box on each side amidships
+    const pbM = new THREE.MeshStandardMaterial({ color: new THREE.Color(escFx.paddle_color || '#3a3630'), roughness: 0.8 });
+    for (const sd of [-1, 1]) { const pg = new THREE.CylinderGeometry(1.7, 1.7, 0.7, 24, 1, false, 0, Math.PI); pg.rotateX(Math.PI / 2); pg.rotateZ(Math.PI / 2); const pb = new THREE.Mesh(pg, pbM); pb.position.set(-L * 0.02, FB - 0.1, sd * (B / 2 + 0.35)); pb.castShadow = true; g.add(pb); }
+  }
   const ex = escFx.x ?? -16, ez = escFx.z ?? 16; g.rotation.order = 'YXZ'; g.rotation.y = (escFx.heading || 0) * Math.PI / 180;
   rammer = { g, L, B, FB, escort: true, update(s) {
     g.position.set(ex, ROUGH ? seaH(ex, ez, s) * 0.8 : 0.05 * Math.sin(s * 1.3), ez);

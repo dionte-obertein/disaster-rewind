@@ -1,0 +1,217 @@
+{
+ "slug": "2026-12-31-uss-monitor",
+ "event": "USS Monitor sinks off Cape Hatteras (1862)",
+ "event_date": "1862-12-31",
+ "theme": "Engineering failures",
+ "hook_type": "open loop",
+ "ending": "seamless loop",
+ "hook_label": "CAPE HATTERAS, 1862",
+ "pin": {
+  "place": "CAPE HATTERAS, N.C.",
+  "date": "DEC 31, 1862"
+ },
+ "date_label": "DECEMBER 31, 1862",
+ "cover": {
+  "text": "SUNK BY / *THE SEA*",
+  "sub": "USS MONITOR, 1862",
+  "line": 0,
+  "offset": 0.5,
+  "hold": 0.6
+ },
+ "world": {
+  "time": "storm",
+  "ground": "sand",
+  "water": "all",
+  "sea": "rough",
+  "rain": true,
+  "open_sea": true
+ },
+ "hero": {
+  "type": "ship",
+  "monitor": true,
+  "l": 24,
+  "b": 5.0,
+  "color": "#2c3034",
+  "deck_color": "#3d3a35"
+ },
+ "effects": [
+  {
+   "type": "sink",
+   "at": 0,
+   "duration": 8
+  },
+  {
+   "type": "escort",
+   "x": 7.0,
+   "z": -10.0,
+   "l": 20,
+   "funnels": 1,
+   "color": "#2a2c2f",
+   "funnel_color": "#1f2124",
+   "heading": -12,
+   "paddles": true
+  }
+ ],
+ "hook_s0": 0.4,
+ "impact_s0": -1.2,
+ "impact_speed": 1.0,
+ "crowd": {
+  "count": 10,
+  "mode": "watch",
+  "era": "old",
+  "dress": false,
+  "where": "rammer",
+  "hats": true
+ },
+ "sound": {
+  "calm": "none",
+  "panic": "gasps"
+ },
+ "scenes": {
+  "hook": [
+   {
+    "say": "A red light on an iron turret. Then the sea swallowed it."
+   },
+   {
+    "say": "Sixteen men died with the USS Monitor.",
+    "cap": "*16 MEN* LOST / WITH THE *USS MONITOR*"
+   }
+  ],
+  "rewind": [
+   {
+    "say": "How does an ironclad lose to the weather?",
+    "cap": "HOW DOES AN *IRONCLAD* / LOSE TO WEATHER?"
+   }
+  ],
+  "setup": {
+   "title": "USS *MONITOR*",
+   "lines": [
+    {
+     "say": "Cape Hatteras, eighteen sixty-two.",
+     "cap": "*CAPE HATTERAS* / NORTH CAROLINA"
+    }
+   ]
+  },
+  "detail": [
+   {
+    "say": "Months earlier, it fought the first battle between ironclads.",
+    "cap": "FIRST BATTLE OF / *IRONCLADS*"
+   },
+   {
+    "say": "Its deck sat less than two feet above water.",
+    "cap": "DECK: UNDER / *2 FEET* ABOVE WATER"
+   }
+  ],
+  "buildup": {
+   "big": {
+    "text": "MIDNIGHT",
+    "top": "NEW YEAR'S EVE"
+   },
+   "lines": [
+    {
+     "say": "In a storm, water poured in under the turret.",
+     "cap": "WATER POURED IN / UNDER THE *TURRET*"
+    }
+   ]
+  },
+  "impact": [
+   {
+    "say": "The pumps died, and it went under.",
+    "cap": "THE PUMPS / *DIED*"
+   }
+  ],
+  "toll": {
+   "number": 16,
+   "label": "MEN LOST",
+   "sub": "47 RESCUED",
+   "lines": [
+    {
+     "say": "In two thousand two, divers raised its turret.",
+     "cap": "2002: THE TURRET / IS *RAISED*"
+    },
+    {
+     "say": "Two sailors were still inside.",
+     "cap": "2 SAILORS / STILL *INSIDE*"
+    },
+    {
+     "say": "Their shipmates' last sight of the Monitor?",
+     "cap": "THEIR *LAST SIGHT*..."
+    }
+   ]
+  }
+ },
+ "post": {
+  "caption": "The USS Monitor sinking, December 31, 1862: the famous Union ironclad, which had fought the CSS Virginia in the first battle between ironclads earlier that year, was being towed south by the USS Rhode Island when a storm hit off Cape Hatteras, North Carolina. Its deck rode less than two feet above the water, waves broke over it, and water poured in around the base of the turret until the pumps stopped. Just after midnight on New Year's Eve the Monitor sank; 47 men were rescued and 16 were lost, and a red lantern on the turret was the last thing the crew saw. The wreck was found in 1973, its turret was raised in 2002 with the remains of two sailors inside, and they were buried at Arlington National Cemetery in 2013. Theme week: Engineering failures.",
+  "hashtags": "#history #onthisday #disaster #ussmonitor #civilwar"
+ },
+ "fact_check": [
+  {
+   "claim": "USS Monitor sank off Cape Hatteras, NC, just after midnight on Dec 31, 1862, under tow by USS Rhode Island in a storm",
+   "sources": [
+    "monitor.noaa.gov/150th/sinking.html (shortly after midnight Dec 31, towed by Rhode Island)",
+    "history.com This Day: USS Monitor sinks (Dec 31 1862, storm off Cape Hatteras, towed by Rhode Island)",
+    "arlingtoncemetery.mil blog (just past midnight Dec 31 1862, ~16 mi off Cape Hatteras, under tow by Rhode Island)",
+    "usni.org Naval History May 2013 'Lost Men of Monitor'"
+   ]
+  },
+  {
+   "claim": "16 men lost (4 officers, 12 enlisted); 47 rescued",
+   "sources": [
+    "monitor.noaa.gov sinking + sailors pages (16 lost, 4 officers 12 enlisted; 47 rescued)",
+    "usni.org 2013 (16: 4 officers, 12 enlisted)",
+    "arlingtoncemetery.mil (16)",
+    "dncr.nc.gov (4 officers, 12 crewmen)",
+    "werehistory.org 'The Monitor's Demise' (47 rescued, 16 lost)"
+   ]
+  },
+  {
+   "claim": "Earlier in 1862 it fought CSS Virginia: first battle between ironclads (Hampton Roads, March 9, 1862)",
+   "sources": [
+    "history.com (first battle between two ironclads, about nine months before)",
+    "dncr.nc.gov (March 9, 1862 vs CSS Virginia)",
+    "monitor.noaa.gov/about/history.html"
+   ]
+  },
+  {
+   "claim": "Deck/freeboard less than two feet above the water (sources give 13 or 18 inches, so softened to 'less than two feet')",
+   "sources": [
+    "history.com turret recovery article (18 inches)",
+    "usni.org 2013 (18 inches)",
+    "oceanexplorer.noaa.gov tour (13 inches, 'barely more than one foot')"
+   ]
+  },
+  {
+   "claim": "Water poured in under/around the turret (oakum/caulking worked loose); the pumps stopped",
+   "sources": [
+    "monitor.noaa.gov/150th/sinking.html (oakum forced out under turret, water poured through; pumps stopped shortly after midnight)",
+    "history.com (water leaked through loosened caulking around the turret; pumps stopped)"
+   ]
+  },
+  {
+   "claim": "Red lantern on the turret was the last thing seen as it went down",
+   "sources": [
+    "celebrating200years.noaa.gov red lantern ('the last thing that the crew saw before the Monitor went down')",
+    "monitor.noaa.gov sinking (Weeks: light on turret seen from Rhode Island, finally sank)",
+    "werehistory.org (lonely light upon the turret watched until it sank)"
+   ]
+  },
+  {
+   "claim": "Wreck found 1973; turret raised Aug 2002; remains of two sailors inside; buried at Arlington March 2013",
+   "sources": [
+    "usni.org 2013 (found Aug 1973 by Duke team; turret lifted Aug 5 2002; two sailors' remains inside turret; Arlington 8 March 2013)",
+    "arlingtoncemetery.mil (found 1973; turret raised Aug 5 2002; two sets of remains; funeral March 8 2013)",
+    "history.com turret recovery (Aug 5 2002; remains of two crew)",
+    "dncr.nc.gov (found 1973; turret raised the year after 2001)"
+   ]
+  },
+  {
+   "claim": "Cut/softened: exact freeboard (13 vs 18 in) softened; 'built in about 100 days' (one source) cut; 10 PM lantern and 11 PM boats signal times cut; sinking shown as a generic settling ship with crew only on the rescue steamer",
+   "sources": []
+  }
+ ],
+ "hook_cam": {
+  "dist": 0.8,
+  "look": 2.6,
+  "height": 3.2
+ }
+}
