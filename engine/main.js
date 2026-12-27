@@ -377,6 +377,37 @@ if (HS.type === 'tank') {
     g.rotation.z = pitch - 0.32 * k * (SUB ? 0.5 : 1) - 0.6 * k2 * (sinkFx.upend ? 1 : 0.2); g.rotation.x = roll * (1 - k) + (SUB ? 0.14 : 0.08) * k;
     g.position.y = surf + swell * (1 - k) - (hero.Hh + 3) * Math.pow(k, 1.6);
   };
+  // hero.shore (added 2027-01-01, HMY Iolaire): a rocky headland close to the ship. { x, z } = its corner nearest the ship:
+  // the land covers x < shore.x and z > shore.z (toward the near-left of the default cameras), top at shore.top (default 2.4).
+  // crowd.where 'shore' stands the figures on it near the water. hero.reef: true = dark rocks breaking the surface around
+  // the hull. hero.rope: true = a line from the stern to the shore, shown from 1 s after the first effect (a rope rescue).
+  if (HS.shore) {
+    const SX = HS.shore.x ?? -12, SZ = HS.shore.z ?? 6, TOP = HS.shore.top ?? 2.4;
+    const landMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.shore.color || '#3b4033'), roughness: 0.95, flatShading: true });
+    const rkMat = new THREE.MeshStandardMaterial({ color: 0x4a4c50, roughness: 0.9, flatShading: true });
+    const land = new THREE.Mesh(new THREE.BoxGeometry(70, TOP + 4, 70, 14, 1, 14), landMat); const lp = land.geometry.attributes.position;
+    for (let i = 0; i < lp.count; i++) if (lp.getY(i) > 0) lp.setY(i, lp.getY(i) + (HR(i, 91) - 0.5) * 0.5);
+    land.geometry.computeVertexNormals(); land.position.set(SX - 35, (TOP - 4) / 2, SZ + 35); land.receiveShadow = true; land.castShadow = true; scene.add(land);
+    const edge = []; for (let z = SZ; z < SZ + 40; z += 1.6) edge.push([SX, z]); for (let x = SX; x > SX - 50; x -= 1.6) edge.push([x, SZ]);
+    edge.forEach(([x, z], i) => { const r = 0.8 + HR(i, 92) * 1.4, h = TOP + 0.6 + HR(i, 93) * 1.6; const rk = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6, 1), rkMat); rk.position.set(x + (HR(i, 94) - 0.3) * 1.4, h / 2 - 0.8, z + (HR(i, 95) - 0.3) * 1.4); rk.rotation.y = HR(i, 96) * 6; rk.castShadow = rk.receiveShadow = true; scene.add(rk); });
+    hero.shore = { x: SX, z: SZ, top: TOP };
+  }
+  if (HS.reef) {
+    const rkMat = new THREE.MeshStandardMaterial({ color: 0x3d3f43, roughness: 0.9, flatShading: true });
+    const spots = [[L * 0.42, B * 0.9], [L * 0.3, -B * 0.95], [L * 0.1, B * 1.0], [-L * 0.05, -B * 1.05], [-L * 0.25, B * 0.95], [L * 0.55, 0.2], [-L * 0.4, -B * 0.9]];
+    spots.forEach(([x, z], i) => { const r = 0.5 + HR(i, 97) * 0.6, h = 1.7 + HR(i, 98) * 1.0; const rk = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6, 1), rkMat); rk.position.set(x, h / 2 - 1.0, z); rk.rotation.y = HR(i, 99) * 6; rk.castShadow = true; scene.add(rk); });
+  }
+  if (HS.rope && hero.shore) {
+    const ropeMat = new THREE.MeshStandardMaterial({ color: 0xcbb68a, roughness: 0.9 });
+    const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 6), ropeMat); rope.visible = false; scene.add(rope);
+    const A = new THREE.Vector3(), Bp = new THREE.Vector3(hero.shore.x - 1.5, hero.shore.top + 0.3, hero.shore.z + 2.5), up = new THREE.Vector3(0, 1, 0);
+    const up0 = hero.update; const rAt = (EFFECTS[0]?.at || 0) + 1;
+    hero.update = (s) => {
+      up0(s); g.updateMatrixWorld(true); A.set(-L * 0.44, FB + 0.6, B * 0.35); g.localToWorld(A);
+      const d = Bp.clone().sub(A), len = d.length(); rope.visible = s > rAt && A.y > -0.5; if (!rope.visible) return;
+      rope.scale.set(1, len, 1); rope.position.copy(A).addScaledVector(d, 0.5); rope.position.y -= 0.25; rope.quaternion.setFromUnitVectors(up, d.normalize());
+    };
+  }
 } else if (HS.type === 'plane') {
   // hero.type 'plane' (added 2026-12-29, Eastern Air Lines Flight 401, 1972): a 1970s wide-body trijet (two wing engines + a
   // third at the base of the fin with an S-duct intake), night lights (lit cabin windows, red/green nav lights, strobes, beacon,
@@ -1161,7 +1192,8 @@ if (CR && (CR.count ?? 30) > 0) {
     if (onRam) { x = lerp(-0.4, 0.15, rnd()) * rammer.L; z = (rnd() - 0.5) * rammer.B * 0.55; y = rammer.FB; rammer.g.add(g); }
     else if (onDeck) { const Ls = HS.l || 24, Bs = HS.b || 4.2; x = (rnd() < 0.55 ? lerp(0.3, 0.43, rnd()) : -lerp(0.37, 0.47, rnd())) * Ls; z = (rnd() - 0.5) * Bs * 0.6; y = (HS.freeboard || 2.6); hero.group.add(g); }
     else {
-      if (hero.airboat && CR.where === 'airboat') { const AB = hero.airboat, a = AB.g.rotation.y, lx = lerp(-0.3, 1.3, N > 1 ? i / (N - 1) : 0.5), lz = (HR(i, 7) - 0.5) * 0.9; x = AB.x + lx * Math.cos(a) + lz * Math.sin(a); z = AB.z - lx * Math.sin(a) + lz * Math.cos(a); y = 0.3; } // airboat (hero.type plane): figures stand on the boat
+      if (hero.shore && CR.where === 'shore') { const SH = hero.shore; x = SH.x - 0.9 - rnd() * 3; z = SH.z + 1.5 + rnd() * 4.5; y = SH.top; } // hero.shore: watchers on the rocky headland by the wreck
+      else if (hero.airboat && CR.where === 'airboat') { const AB = hero.airboat, a = AB.g.rotation.y, lx = lerp(-0.3, 1.3, N > 1 ? i / (N - 1) : 0.5), lz = (HR(i, 7) - 0.5) * 0.9; x = AB.x + lx * Math.cos(a) + lz * Math.sin(a); z = AB.z - lx * Math.sin(a) + lz * Math.cos(a); y = 0.3; } // airboat (hero.type plane): figures stand on the boat
       else if (hero.bridge?.girders) { const d = 13 + rnd() * 8; x = -hero.bridge.NS - 16 + 0.87 * d + (rnd() - 0.5) * 3; z = 36 - 0.49 * d + (rnd() - 0.5) * 6; x = Math.min(x, -hero.bridge.NS - 1.5); } // girders: watchers on the north shore, in front of the hook/impact cameras
       else if (hero.bridge?.rail) { const d = 16 + rnd() * 9; x = -hero.bridge.RIVER - 26 + 0.87 * d + (rnd() - 0.5) * 2; z = 31 - 0.49 * d + (rnd() - 0.5) * 5; x = Math.min(x, -hero.bridge.RIVER - 1.5); } // rail bridge: a few people on the near bank by the line
       else if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
@@ -1176,7 +1208,7 @@ if (CR && (CR.count ?? 30) > 0) {
     let emerge = 0; if (escaper) { x = (rnd() - 0.5) * (hero.w || hero.R * 2) * 0.55; z = front + 0.4; emerge = reactAt + 0.2 + rnd() * 9; }
     const side = escaper ? (rnd() < 0.5 ? -1 : 1) : (Math.sign(x - cx0) || (rnd() < 0.5 ? -1 : 1));
     const fx = side * (escaper ? 0.55 + rnd() * 0.4 : 0.9), fz = escaper ? 0.8 + rnd() * 0.3 : 0.25 + rnd() * 0.35; const fl = Math.hypot(fx, fz);
-    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: !onRam && CR.where !== 'airboat' && rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
+    crowd.people.push({ g, hip, torso, legs, arms, x, y, z, walker: !onRam && CR.where !== 'airboat' && CR.where !== 'shore' && rnd() < 0.45, wdir: rnd() * Math.PI * 2, ph: rnd() * 6.283, delay: 0.1 + rnd() * 1.4,
       speed: Math.max(3.6 + rnd() * 1.6, (flood?.speed || 0) * 1.35), fdir: [fx / fl, fz / fl], armsUp: rnd() < 0.4, cough: 3 + rnd() * 4, dress, escaper, emerge });
   }
   const pose = (p, run, k, lean, armsUp) => {
@@ -1635,6 +1667,11 @@ if (hero.plane) { // plane (crash): hook from ahead of the slide with the airboa
     buildup: t => ({ pos: [P.x - L * 1.3 + t * 0.6, P.y + 14 - t * 0.3, P.z + 20], look: [P.x + L * 0.3, P.y - 6, P.z - 2], fov: 50 }),
     impact: (t, sh) => { const c = IC.pos || [30, 6, 50]; const tr = pos(); const lx = clamp(tr.x, -40, 40) + (IC.lead ?? 6), ly = clamp(tr.y, 2, 30) + (IC.up ?? 4); return { pos: [c[0] + sh * Math.sin(t * 50), c[1] + sh * Math.sin(t * 41), c[2] - t * 0.3], look: [lx, ly, tr.z], fov: IC.fov ?? 54 }; },
   });
+}
+if (HS.type === 'ship' && (spec.hook_cam?.pos || spec.impact_cam?.pos)) { // ship hook_cam/impact_cam { pos, look_at, fov } (added 2027-01-01): place the camera freely, e.g. behind watchers on a shore
+  const HC = spec.hook_cam || {}, IC = spec.impact_cam || {};
+  if (HC.pos) CAM.hook = (t, sh) => ({ pos: [HC.pos[0] + t * (HC.drift ?? 0.3) + sh * Math.sin(t * 61), HC.pos[1] + sh * Math.sin(t * 47), HC.pos[2] - t * 0.3], look: [...(HC.look_at || [0, 3, 0])].map((v, i) => v + (i === 1 ? sh * 2 * Math.sin(t * 37) : 0)), fov: HC.fov ?? 50 });
+  if (IC.pos) CAM.impact = (t, sh) => ({ pos: [IC.pos[0] + t * 0.3 + sh * Math.sin(t * 50), IC.pos[1] + sh * Math.sin(t * 41), IC.pos[2] - t * 0.4], look: IC.look_at || [0, 2, 0], fov: IC.fov ?? 50 });
 }
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
 const ACCENT_BG = { crash: ['#0b1016', '#020305'], cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], gale: ['#0a1016', '#020406'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];

@@ -1,0 +1,256 @@
+{
+ "slug": "2027-01-01-iolaire",
+ "event": "HMY Iolaire sinks off Stornoway (1919)",
+ "event_date": "1919-01-01",
+ "theme": "Engineering failures (off-theme pick)",
+ "hook_type": "contradiction",
+ "ending": "binary comment question",
+ "hook_label": "ISLE OF LEWIS, 1919",
+ "pin": {
+  "place": "ISLE OF LEWIS, SCOTLAND",
+  "date": "JAN 1, 1919"
+ },
+ "date_label": "JANUARY 1, 1919",
+ "cover": {
+  "text": "20 YARDS / FROM *HOME*",
+  "sub": "NEW YEAR'S DAY, 1919",
+  "line": 0,
+  "offset": 0.5,
+  "hold": 0.6
+ },
+ "world": {
+  "time": "storm",
+  "ground": "grass",
+  "water": "all",
+  "sea": "rough",
+  "rain": true
+ },
+ "hero": {
+  "type": "ship",
+  "l": 22,
+  "b": 3.8,
+  "decks": 1,
+  "funnels": 1,
+  "freeboard": 2.0,
+  "color": "#2b2f33",
+  "funnel_color": "#b8955a",
+  "deck_color": "#d8d0bd",
+  "shore": {
+   "x": -14,
+   "z": 7
+  },
+  "reef": true,
+  "rope": true
+ },
+ "effects": [
+  {
+   "type": "sink",
+   "at": 0,
+   "duration": 14,
+   "capsize": true
+  }
+ ],
+ "hook_s0": 0.3,
+ "impact_s0": -1.2,
+ "impact_speed": 1.0,
+ "hook_cam": {
+  "pos": [
+   -21,
+   7,
+   28
+  ],
+  "look_at": [
+   -8,
+   1.8,
+   3
+  ],
+  "fov": 52
+ },
+ "impact_cam": {
+  "pos": [
+   -28,
+   7,
+   30
+  ],
+  "look_at": [
+   -3,
+   1.5,
+   0
+  ],
+  "fov": 48
+ },
+ "crowd": {
+  "count": 10,
+  "mode": "watch",
+  "era": "old",
+  "dress": false,
+  "where": "shore",
+  "hats": true
+ },
+ "sound": {
+  "calm": "none",
+  "panic": "gasps"
+ },
+ "scenes": {
+  "hook": [
+   {
+    "say": "They survived the First World War."
+   },
+   {
+    "say": "Then over two hundred drowned, twenty yards from shore.",
+    "cap": "OVER *200* DROWNED / *20 YARDS* FROM SHORE"
+   }
+  ],
+  "rewind": [
+   {
+    "say": "How do you sink within sight of home?",
+    "cap": "HOW DO YOU SINK / IN *SIGHT OF HOME*?"
+   }
+  ],
+  "setup": {
+   "title": "HMY *IOLAIRE*",
+   "lines": [
+    {
+     "say": "The Isle of Lewis, Scotland.",
+     "cap": "*ISLE OF LEWIS* / SCOTLAND"
+    }
+   ]
+  },
+  "detail": [
+   {
+    "say": "About two hundred eighty sailors crammed aboard, heading home.",
+    "cap": "*~280* SAILORS / HEADING *HOME*"
+   },
+   {
+    "say": "Too few lifebelts. Remember the name John Macleod.",
+    "cap": "TOO FEW / *LIFEBELTS*"
+   }
+  ],
+  "buildup": {
+   "big": {
+    "text": "NEARLY 2 AM",
+    "top": "NEW YEAR'S DAY"
+   },
+   "lines": [
+    {
+     "say": "The lights of Stornoway harbor were in sight.",
+     "cap": "STORNOWAY'S *LIGHTS* / IN SIGHT"
+    }
+   ]
+  },
+  "impact": [
+   {
+    "say": "It hit rocks called the Beasts of Holm.",
+    "cap": "IT HIT THE / *BEASTS OF HOLM*"
+   }
+  ],
+  "toll": {
+   "number": 200,
+   "suffix": "+",
+   "label": "MEN LOST",
+   "sub": "56 NEVER FOUND",
+   "lines": [
+    {
+     "say": "John Macleod swam ashore with a rope.",
+     "cap": "ONE MAN SWAM / A *ROPE* ASHORE"
+    },
+    {
+     "say": "About forty men followed it to safety.",
+     "cap": "*~40 MEN* / FOLLOWED IT TO SAFETY"
+    },
+    {
+     "say": "Ever heard this story? Yes or no?",
+     "cap": "HEARD OF IT? / *YES OR NO*"
+    }
+   ]
+  }
+ },
+ "post": {
+  "caption": "The Iolaire disaster, January 1, 1919: just weeks after the First World War ended, about 280 sailors from the Isle of Lewis and Harris crammed aboard the naval yacht HMY Iolaire to get home for New Year. In the early hours of New Year's Day, with the lights of Stornoway in sight, she struck the rocks known as the Beasts of Holm, about 20 yards from shore. Over 200 men died, and 56 were never found. Seaman John F. Macleod swam ashore with a line, and about 40 men hauled themselves to safety along the rope that followed. An inquiry found there were not enough lifebelts, boats or rafts for everyone aboard. Had you heard this story before? Yes or no in the comments.",
+  "hashtags": "#history #onthisday #disaster #iolaire #scotland"
+ },
+ "fact_check": [
+  {
+   "claim": "HMY Iolaire struck the Beasts of Holm, off Holm Point at the approach to Stornoway harbour, in the early hours of 1 January 1919 (about 1:50-1:55 AM, shown as 'nearly 2 AM')",
+   "sources": [
+    "en.wikipedia.org/wiki/HMY_Iolaire (about 01:50, Beasts of Holm, Holm Point)",
+    "westernfrontassociation.com 'The Loss of HM Yacht Iolaire' (1.55am approaching Stornoway harbour)",
+    "nrscotland.gov.uk Iolaire disaster (early hours of New Year's Day 1919, rocks off Holm Point)"
+   ]
+  },
+  {
+   "claim": "Over 200 died (201 or 205 by count)",
+   "sources": [
+    "en.wikipedia.org (201 or 205)",
+    "nrscotland.gov.uk (official total 205)",
+    "rsgs.org blog (201 of 285)",
+    "digital.nls.uk aftermath (205)",
+    "westernfrontassociation.com (181 islanders + 2 base sailors + 18 crew = 201)"
+   ]
+  },
+  {
+   "claim": "About 280 men aboard (sources give 260-290; 285)",
+   "sources": [
+    "westernfrontassociation.com (around 280 crammed aboard)",
+    "rsgs.org (ship's complement of 285)",
+    "en.wikipedia.org (about 260 or 290; overloaded)"
+   ]
+  },
+  {
+   "claim": "About 20 yards from shore",
+   "sources": [
+    "en.wikipedia.org (stern only about 20 yards from land)",
+    "rsgs.org (some 20 yards short of the shore)"
+   ]
+  },
+  {
+   "claim": "Men were naval servicemen going home on leave after the First World War",
+   "sources": [
+    "en.wikipedia.org (from Devonport/Portsmouth on leave, bound for Lewis and Harris)",
+    "westernfrontassociation.com (returning after four long years of war)",
+    "nrscotland.gov.uk (Lewis RNR men boarded for the voyage home on 31 December 1918)"
+   ]
+  },
+  {
+   "claim": "Lights of Stornoway were in sight",
+   "sources": [
+    "westernfrontassociation.com (so close to harbour they could see Stornoway's lights)",
+    "rsgs.org (less than a mile from the lights of Stornoway harbour)"
+   ]
+  },
+  {
+   "claim": "Too few lifebelts, boats and rafts (inquiry finding)",
+   "sources": [
+    "en.wikipedia.org (jury: insufficient for the number carried)",
+    "nrscotland.gov.uk (insufficient number of life-belts, boats and rafts)",
+    "digital.nls.uk (public inquiry: insufficient lifebelts, boats and rafts)"
+   ]
+  },
+  {
+   "claim": "John F. Macleod swam ashore with a line/rope; about 40 men (30-40 / 39) reached shore along it",
+   "sources": [
+    "en.wikipedia.org (swam ashore with heaving line; 30-40 men reached land along the hawser)",
+    "rsgs.org (John Finlay Macleod swam with a heaving-line; 39 men hauled to safety)",
+    "westernfrontassociation.com (secured a rope, around 40 men saved)",
+    "digital.nls.uk (swam ashore with a line for a hawser)"
+   ]
+  },
+  {
+   "claim": "56 bodies never recovered",
+   "sources": [
+    "en.wikipedia.org (56)",
+    "digital.nls.uk aftermath (56 were never recovered)"
+   ]
+  },
+  {
+   "claim": "Visual only (not stated in narration or caption): squally night, heavy seas",
+   "sources": [
+    "en.wikipedia.org (freshening and squally from midnight, mountainous waves breaking over the yacht)"
+   ]
+  },
+  {
+   "claim": "Cut/softened: exact time softened to 'nearly 2 AM'; toll shown as 200+ (201 vs 205); 'did not slow down' and 'no lookout' (one source each) cut; navigational error by the officer cut (inquiry findings disputed, naval inquiry unpublished for 50 years); survivors count (75-82, sources conflict) cut; wreck shown capsizing beside the rocks with no figures on board; watchers stand on the Holm shore",
+   "sources": []
+  }
+ ]
+}

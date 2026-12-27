@@ -387,5 +387,18 @@
   "cover": "SUNK BY / THE SEA",
   "crowd": "watch, old (10 crew on the rescue sidewheeler Rhode Island, no dresses)",
   "sound": "none / gasps + storm wind and rain"
+ },
+ {
+  "event": "HMY Iolaire sinks off Stornoway (1919)",
+  "event_date": "1919-01-01",
+  "slug": "2027-01-01-iolaire",
+  "post_date": "2027-01-01",
+  "status": "scheduled",
+  "theme": "Engineering failures (off-theme pick)",
+  "hook_type": "contradiction",
+  "ending": "binary comment question",
+  "cover": "20 YARDS / FROM HOME",
+  "crowd": "watch, old (10 on the Holm shore, no dresses)",
+  "sound": "none / gasps + storm wind and rain"
  }
 ]
