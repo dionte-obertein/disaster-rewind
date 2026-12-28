@@ -1074,9 +1074,9 @@ if (floodFx) {
   const MW = 80, MD = 80, SX = 160, SZ = 160;
   const geo = new THREE.PlaneGeometry(MW, MD, SX, SZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, 10);
   const base = Float32Array.from(geo.attributes.position.array);
-  const color = { water: 0x2d4650, mud: 0x4a3a28, molasses: 0x2c1205, lava: 0x3a0d02, snow: 0xb9c5d3 }[floodFx.liquid || 'water'];
+  const color = { water: 0x2d4650, mud: 0x4a3a28, molasses: 0x2c1205, lava: 0x3a0d02, snow: 0xb9c5d3, diesel: 0x5c4a1a }[floodFx.liquid || 'water']; // diesel (added 2027-01-02): amber-brown fuel oil
   const SNOWY = floodFx.liquid === 'snow';
-  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: SNOWY ? 0.85 : floodFx.liquid === 'molasses' ? 0.38 : 0.15, clearcoat: SNOWY ? 0 : 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.5, emissive: floodFx.liquid === 'lava' ? 0xff4a10 : 0, emissiveIntensity: floodFx.liquid === 'lava' ? 0.6 : 0 });
+  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: SNOWY ? 0.85 : floodFx.liquid === 'molasses' ? 0.38 : floodFx.liquid === 'diesel' ? 0.08 : 0.15, clearcoat: SNOWY ? 0 : floodFx.liquid === 'diesel' ? 0.9 : 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.5, emissive: floodFx.liquid === 'lava' ? 0xff4a10 : 0, emissiveIntensity: floodFx.liquid === 'lava' ? 0.6 : 0 });
   const mesh = new THREE.Mesh(geo, mat); mesh.receiveShadow = true; scene.add(mesh);
   const Hgt = floodFx.height || 4, speed = floodFx.speed || 6, src = floodFx.source || (HS.type === 'tank' ? 'hero' : 'far');
   const level = floodFx.level || Math.max(0.6, Hgt * 0.35);
@@ -1623,7 +1623,8 @@ const CAM = {
   setup: t => { const a = -0.28 + t * 0.05, r = R * 2.4 + 10; return { pos: [Math.sin(a) * r, Hh * 1.1 + 5 - t * 0.25, Math.cos(a) * r], look: [0, Hh * 0.45, 0], fov: 50 }; },
   detail: t => { const a = 0.5 - t * 0.04, r = R * 1.7 + 7 - t * 0.3; return { pos: [Math.sin(a) * r, Hh * 0.35 + 1.2, Math.cos(a) * r], look: [0, Hh * 0.6, 0], fov: 46 }; },
   buildup: t => { const a = -0.42 + t * 0.03, r = R * 1.5 + 5; return { pos: [Math.sin(a) * r, 1.3 + t * 0.15, Math.cos(a) * r], look: [0, Hh * 0.7, 0], fov: 48 }; },
-  impact: (t, sh) => { const a = 0.18 + t * 0.02, r = R * 2.8 + 14 - t * 0.5; return { pos: [Math.sin(a) * r + sh * Math.sin(t * 50), Hh * 1.5 + 8 - t * 0.4, Math.cos(a) * r], look: [farFlood ? -6 : 0, Hh * 0.35, 0], fov: 54 }; },
+  // spec.impact_cam = { dist, height } (added 2027-01-02, default heroes): multipliers that pull the impact camera back/up so a spreading flood and the crowd stay readable
+  impact: (t, sh) => { const IC = spec.impact_cam || {}; const a = 0.18 + t * 0.02, r = (R * 2.8 + 14) * (IC.dist ?? 1) - t * 0.5; return { pos: [Math.sin(a) * r + sh * Math.sin(t * 50), (Hh * 1.5 + 8) * (IC.height ?? 1) - t * 0.4, Math.cos(a) * r], look: [farFlood ? -6 : 0, Hh * 0.35, 0], fov: 54 }; },
 };
 if (hero.bridge) { // bridge: cameras from the near (-x) bank, the collapse starts on the far side
   const B = hero.bridge, cy = x => { const ax = Math.abs(x); if (ax <= B.TX) return B.DY + 2 + (B.TH - 2) * (ax / B.TX) ** 2; const u = (ax - B.TX) / (B.AX - B.TX); return lerp(B.DY + B.TH, B.DY + 0.8, u) - 3.2 * Math.sin(Math.PI * u); };

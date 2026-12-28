@@ -1,0 +1,240 @@
+{
+  "slug": "2027-01-02-ashland-oil-spill",
+  "event": "Ashland oil tank collapse, Floreffe PA (1988)",
+  "event_date": "1988-01-02",
+  "theme": "Engineering failures",
+  "hook_type": "shocking number",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "FLOREFFE, 1988",
+  "pin": {
+    "place": "FLOREFFE, PENNSYLVANIA",
+    "date": "JAN 2, 1988"
+  },
+  "date_label": "JANUARY 2, 1988",
+  "cover": {
+    "text": "A DIME-SIZED / *FLAW*",
+    "sub": "1 MILLION PEOPLE'S WATER",
+    "line": 0,
+    "offset": 0.0,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "asphalt",
+    "water": "back"
+  },
+  "hero": {
+    "type": "tank",
+    "r": 6,
+    "h": 4.5,
+    "color": "#8c9194"
+  },
+  "effects": [
+    {
+      "type": "flood",
+      "at": 0,
+      "liquid": "diesel",
+      "height": 2.2,
+      "speed": 4
+    }
+  ],
+  "hook_s0": -0.6,
+  "impact_s0": -0.8,
+  "impact_speed": 1.1,
+  "crowd": {
+    "count": 22,
+    "mode": "watch",
+    "era": "modern",
+    "gap": 18
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.6,
+    "look": 2.4,
+    "height": 2.6
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "A flaw the size of a dime."
+      },
+      {
+        "say": "It fouled the drinking water of a million people.",
+        "cap": "*1 MILLION* PEOPLE'S / DRINKING WATER"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a tiny flaw do that?",
+        "cap": "HOW DOES A *DIME* / DO THAT?"
+      }
+    ],
+    "setup": {
+      "title": "THE *ASHLAND* OIL SPILL",
+      "lines": [
+        {
+          "say": "The Ashland oil spill, near Pittsburgh.",
+          "cap": "NEAR *PITTSBURGH*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Old steel, cut apart and rebuilt here.",
+        "cap": "CUT APART / AND *REBUILT*"
+      },
+      {
+        "say": "Remember the cold. It matters.",
+        "cap": "REMEMBER / *THE COLD*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "5 PM",
+        "top": "FIRST FILL"
+      },
+      "lines": [
+        {
+          "say": "Around five PM, it was being filled for the first time.",
+          "cap": "FILLED FOR THE / *FIRST TIME*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The freezing cold made the steel brittle.",
+        "cap": "THE COLD MADE / THE STEEL *BRITTLE*"
+      },
+      {
+        "say": "The flaw cracked. The tank split open.",
+        "cap": "THE WHOLE TANK / *SPLIT OPEN*"
+      },
+      {
+        "say": "Diesel poured into the river.",
+        "cap": "INTO THE / *MONONGAHELA*"
+      }
+    ],
+    "toll": {
+      "number": 1000000,
+      "label": "PEOPLE'S WATER CONTAMINATED",
+      "sub": "IN 3 STATES · AN ESTIMATE",
+      "lines": [
+        {
+          "say": "Could it happen today?",
+          "cap": "COULD IT / *HAPPEN TODAY?*"
+        },
+        {
+          "say": "Pennsylvania now requires tank inspections at least every five years.",
+          "cap": "INSPECTED AT LEAST / *EVERY 5 YEARS*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Ashland oil spill, January 2, 1988: at Ashland Oil's terminal in Floreffe, Pennsylvania, near Pittsburgh, a four-million-gallon storage tank split apart around 5 PM while it was being filled for the first time since being moved from Ohio and rebuilt. Investigators blamed a dime-sized flaw in its decades-old steel, made brittle by the freezing cold. Diesel surged over the containment walls and into a storm drain that emptied into the Monongahela River, and drinking water for an estimated one million people in Pennsylvania, Ohio and West Virginia was contaminated. Ashland was fined $2.25 million, and in 1989 Pennsylvania passed its Storage Tank and Spill Prevention Act, which requires tanks like this to be inspected at least every five years. Could it happen today? Theme week: Engineering failures.",
+    "hashtags": "#history #onthisday #disaster #oilspill #pittsburgh"
+  },
+  "fact_check": [
+    {
+      "claim": "January 2, 1988, Ashland Oil tank at Floreffe, PA, near Pittsburgh, on the Monongahela",
+      "sources": [
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "twi-global.com/media-and-events/insights/ashland-storage-tank",
+        "newsinteractive.post-gazette.com/thedigs/2014/04/09/monongahela-oil-spill",
+        "pophistorydig.com (Floreffe, ~25 miles south of Pittsburgh)",
+        "epa.gov/node/35339 (January 1988, Floreffe)"
+      ]
+    },
+    {
+      "claim": "Around 5 PM (Wikipedia 5:02 PM, TWI 5.00 pm, Post-Gazette 5:10 p.m.)",
+      "sources": [
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "twi-global.com ashland-storage-tank",
+        "post-gazette.com thedigs 2014"
+      ]
+    },
+    {
+      "claim": "Four-million-gallon tank (PG: 3.8 million gallons capacity)",
+      "sources": [
+        "epa.gov/node/35339",
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "post-gazette.com thedigs 2014"
+      ]
+    },
+    {
+      "claim": "Tank built around 1940 in Ohio (Cleveland/Whiskey Island), dismantled, moved and rebuilt at Floreffe",
+      "sources": [
+        "en.wikipedia.org/wiki/Ashland_oil_spill (Cleveland 1940, rebuilt 1985)",
+        "twi-global.com (Whiskey Island, Ohio, 1930s-40s; dismantled 1986, re-erected at Floreffe)",
+        "epa.gov/node/35339 (dismantled, moved from Ohio, reassembled)",
+        "pophistorydig.com"
+      ]
+    },
+    {
+      "claim": "Split while being filled (nearly full) for the first time after the rebuild",
+      "sources": [
+        "epa.gov/node/35339 (filled to capacity for the first time)",
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "twi-global.com (oil almost at operating maximum)",
+        "pophistorydig.com"
+      ]
+    },
+    {
+      "claim": "Dime-sized flaw; cold made old steel brittle (brittle fracture)",
+      "sources": [
+        "en.wikipedia.org/wiki/Ashland_oil_spill (dime-sized flaw, brittle steel, cold weather)",
+        "twi-global.com (dime-size flaw, brittle fracture, air -3C)",
+        "ebsco.com research-starters monongahela-river-tank-collapse (small flaw, low temperatures caused brittle fracture)"
+      ]
+    },
+    {
+      "claim": "Diesel went over the containment dikes into a storm drain and into the Monongahela",
+      "sources": [
+        "epa.gov/node/35339",
+        "archive.epa.gov floreffe.html",
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "pophistorydig.com (~750,000-800,000 gallons reached the river)",
+        "ebsco.com (nearly 750,000 gallons entered the river)"
+      ]
+    },
+    {
+      "claim": "Drinking water of an estimated one million people in three states (PA, OH, WV) contaminated/threatened",
+      "sources": [
+        "epa.gov/node/35339",
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "post-gazette.com thedigs 2014",
+        "neiwpcc.org SPCC AST slides 2022"
+      ]
+    },
+    {
+      "claim": "Ashland fined $2.25 million",
+      "sources": [
+        "en.wikipedia.org/wiki/Ashland_oil_spill",
+        "ebsco.com research-starters",
+        "post-gazette.com thedigs 2014"
+      ]
+    },
+    {
+      "claim": "Pennsylvania Storage Tank and Spill Prevention Act of 1989 followed; requires in-service inspection at least every five years",
+      "sources": [
+        "files.dep.state.pa.us act32of1989.pdf (Act of Jul. 6, 1989, No. 32, sec. 301(a)(2))",
+        "pophistorydig.com (Act adopted after the spill)",
+        "neiwpcc.org SPCC AST slides 2022 (1989 Act listed after the 1988 Ashland failure)"
+      ]
+    }
+  ],
+  "cut_or_softened": [
+    "Spill volume left out of narration (sources range 750,000 to 1 million gallons into the river)",
+    "Exact time softened to 'around five PM' (sources give 5:00, 5:02, 5:10)",
+    "Build year softened to 'around 1940' (TWI says 1930s-40s)",
+    "Cause of the flaw (torch cut before vs during the move) not stated; sources disagree",
+    "Hook uses 'fouled'; one million is an estimate, labeled as such on screen"
+  ],
+  "impact_cam": {
+    "dist": 1.7,
+    "height": 1.25
+  }
+}
