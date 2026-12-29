@@ -1,0 +1,240 @@
+{
+  "slug": "2027-01-03-sl-1",
+  "event": "SL-1 reactor accident, National Reactor Testing Station, Idaho (1961)",
+  "event_date": "1961-01-03",
+  "theme": "Engineering failures",
+  "hook_type": "open loop",
+  "ending": "haunting final fact",
+  "hook_label": "IDAHO, 1961",
+  "pin": {
+    "place": "NEAR IDAHO FALLS, IDAHO",
+    "date": "JAN 3, 1961"
+  },
+  "date_label": "JANUARY 3, 1961",
+  "cover": {
+    "text": "THE REACTOR / THAT *JUMPED*",
+    "sub": "IDAHO, 1961",
+    "line": 0,
+    "offset": 0.3,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "snow",
+    "water": "none",
+    "setting": "mountain"
+  },
+  "hero": {
+    "type": "tank",
+    "r": 4.2,
+    "h": 9.5,
+    "color": "#8a9094",
+    "intact": true
+  },
+  "effects": [
+    {
+      "type": "explosion",
+      "at": 0,
+      "steam": true
+    }
+  ],
+  "hook_s0": -0.4,
+  "impact_s0": -0.8,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 8,
+    "mode": "watch",
+    "era": "modern",
+    "dress": false,
+    "gap": 9
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "none"
+  },
+  "hook_cam": {
+    "dist": 2.6,
+    "look": 2.7,
+    "height": 1.5
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "Three men went to work here one winter night."
+      },
+      {
+        "say": "Part of it is still a mystery.",
+        "cap": "STILL A / *MYSTERY*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one rod do this?",
+        "cap": "HOW DOES / *ONE ROD* DO THIS?"
+      }
+    ],
+    "setup": {
+      "title": "THE *SL-1* ACCIDENT",
+      "lines": [
+        {
+          "say": "SL-1, an Army test reactor in Idaho.",
+          "cap": "ARMY TEST / *REACTOR*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Its central control rod kept sticking.",
+        "cap": "THE ROD KEPT / *STICKING*"
+      },
+      {
+        "say": "The plan: lift it four inches.",
+        "cap": "LIFT IT / *4 INCHES*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "9:01 PM",
+        "top": "JANUARY 3"
+      },
+      "lines": [
+        {
+          "say": "Nine-oh-one PM, right after the Christmas break.",
+          "cap": "AFTER THE / *CHRISTMAS BREAK*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "The rod came up about two feet.",
+        "cap": "IT CAME UP / *ABOUT 2 FEET*"
+      },
+      {
+        "say": "In milliseconds, a steam blast threw the reactor nine feet up.",
+        "cap": "*9 FEET* UP / IN MILLISECONDS"
+      }
+    ],
+    "toll": {
+      "number": 3,
+      "label": "MEN KILLED",
+      "sub": "AMERICA'S DEADLIEST REACTOR ACCIDENT",
+      "lines": [
+        {
+          "say": "Now reactors must survive one stuck rod.",
+          "cap": "THE *ONE STUCK ROD* / RULE"
+        },
+        {
+          "say": "Why was it pulled that far? No one knows.",
+          "cap": "WHY? / *NO ONE KNOWS*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The SL-1 nuclear accident, January 3, 1961: at the National Reactor Testing Station in the desert west of Idaho Falls, Idaho, a three-man night crew was reassembling the Army's small SL-1 test reactor after the Christmas shutdown. The procedure called for lifting the central control rod, which had a history of sticking, about four inches. Investigators concluded it was pulled out much farther, roughly two feet, and in about four milliseconds the reactor's power surged and a steam explosion threw the 13-ton reactor vessel about nine feet into the air. All three men died, making it the deadliest reactor accident in US history, and reactors since are designed to shut down safely even with their most powerful rod stuck out. Why the rod was pulled that far has never been explained. Theme week: Engineering failures.",
+    "hashtags": "#history #onthisday #disaster #nuclear #idaho"
+  },
+  "fact_check": [
+    {
+      "claim": "January 3, 1961, 9:01 PM, National Reactor Testing Station (now Idaho National Laboratory) ~40 miles west of Idaho Falls",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (Jan 3 1961, 9:01 pm MST, ~40 mi west of Idaho Falls)",
+        "inl.gov Chapter-15 Proving the Principle (accident at 9:01 p.m.)",
+        "inl.gov flipbooks year75 p29 (Jan. 3, 1961, night crew)"
+      ]
+    },
+    {
+      "claim": "Army experimental reactor (Stationary Low-Power Reactor No. 1), three-man military crew",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (U.S. Army Nuclear Power Program; Army and Navy crew)",
+        "inl.gov flipbooks year75 p29 (Stationary Low-Power Reactor No. 1)",
+        "hackaday.com 2025/11/05 deadliest-us-nuclear-accident"
+      ]
+    },
+    {
+      "claim": "Crew returning after the Christmas/holiday shutdown",
+      "sources": [
+        "inl.gov flipbooks year75 p29 (after the Christmas break)",
+        "hackaday.com 2025/11/05 (shut down 11 days over the holiday)"
+      ]
+    },
+    {
+      "claim": "Central control rod had a history of sticking",
+      "sources": [
+        "inl.gov flipbooks year75 p29",
+        "hackaday.com 2025/11/05",
+        "en.wikipedia.org/wiki/SL-1"
+      ]
+    },
+    {
+      "claim": "Procedure: lift the central rod about 4 inches",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (about 4 in / 10 cm)",
+        "hackaday.com 2025/11/05 (four inches)"
+      ]
+    },
+    {
+      "claim": "Rod actually pulled roughly two feet (Wikipedia/Hackaday ~20 in estimate; INL Chapter 15 26 1/4 in) -> softened to 'about two feet'",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1",
+        "hackaday.com 2025/11/05",
+        "inl.gov Chapter-15"
+      ]
+    },
+    {
+      "claim": "Prompt critical; power surge in about 4 milliseconds",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (~4 ms, nearly 20 GW)",
+        "inl.gov Chapter-15 (four milliseconds)",
+        "hackaday.com 2025/11/05 (about 4 ms)"
+      ]
+    },
+    {
+      "claim": "Steam explosion threw the ~13-ton (26,000 lb) reactor vessel about 9 feet up",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (26,000 lb, 9 ft 1 in)",
+        "hackaday.com 2025/11/05 (13-ton vessel lifted about nine feet)",
+        "inl.gov Chapter-15 (vessel jumped nine feet)"
+      ]
+    },
+    {
+      "claim": "Three men killed; deadliest US reactor accident (only one with immediate fatalities)",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (only US reactor accident with immediate fatalities)",
+        "hackaday.com 2025/11/05 (deadliest US nuclear accident)",
+        "inl.gov flipbooks year75 p29 (killed three men)"
+      ]
+    },
+    {
+      "claim": "Led to the 'one stuck rod' design rule: reactor must shut down with the most reactive rod stuck out",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1",
+        "hackaday.com 2025/11/05"
+      ]
+    },
+    {
+      "claim": "Reason the rod was pulled that far never determined",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1 (never definitively determined)",
+        "hackaday.com 2025/11/05 (unknown why)"
+      ]
+    },
+    {
+      "claim": "Reactor building: cylindrical steel building ~48 ft tall, ~38 ft across (visual)",
+      "sources": [
+        "en.wikipedia.org/wiki/SL-1",
+        "inl.gov Chapter-15"
+      ]
+    }
+  ],
+  "cut_or_softened": [
+    "Rod distance softened to 'about two feet' (estimates 20 in vs 26 1/4 in)",
+    "No names of the three men, no injuries or bodies described (respect rules); murder-suicide theories left out",
+    "'Deadliest' kept to the toll sub; narration doesn't claim 'only fatal'",
+    "Visual: the steel building stays standing with steam venting from the roof (the blast was inside); a few stylized figures stand far off in the snow as site workers/responders (in reality the crew was alone inside; responders arrived ~9 minutes later)"
+  ],
+  "impact_cam": {
+    "dist": 2.2,
+    "height": 1.3
+  }
+}

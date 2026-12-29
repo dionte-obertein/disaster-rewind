@@ -281,7 +281,8 @@ if (HS.type === 'tank') {
   const lid = new THREE.Mesh(new THREE.ConeGeometry(TR + 0.15, 0.9, 48), tankMat); lid.castShadow = true; scene.add(lid);
   Object.assign(hero, { R: TR, Hh: TH, center: new THREE.Vector3(0, TH / 2, 0) });
   for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; hero.emitters.push({ p: new THREE.Vector3(Math.sin(a) * TR, TH * (0.3 + 0.7 * rnd()), Math.cos(a) * TR), n: new THREE.Vector3(Math.sin(a), 0, Math.cos(a)) }); }
-  const burstAt = (EFFECTS.find(e => ['flood', 'explosion', 'collapse'].includes(e.type)) || { at: 1e9 }).at;
+  // HS.intact (added 2027-01-03): the shell stays standing through an explosion (e.g. SL-1, a steam blast inside a steel reactor building)
+  const burstAt = HS.intact ? 1e9 : (EFFECTS.find(e => ['flood', 'explosion', 'collapse'].includes(e.type)) || { at: 1e9 }).at;
   hero.update = (s) => {
     const sb = s - burstAt;
     for (const p of panels) {
@@ -1356,6 +1357,28 @@ function setWorld(s) {
         FLAME.add(x, y, z, 0.12 + HR(i, 19) * 0.12, 1, 0.55 + 0.3 * HR(i, 20), 0.2, k * (1 - u) * (0.6 + 0.4 * Math.sin(se * 20 + i)));
       }
       lightI = Math.max(lightI, Ff * 60 * dark); lightPos.push(hero.center);
+    } else if (fx.type === 'explosion' && fx.steam) {
+      // steam: true (added 2027-01-03): a blast INSIDE the hero: blue-white flash, hard shake, a white steam column
+      // venting from the roof, no fireball and no flying debris (the shell stays put; pair with hero.intact).
+      const c = fx.center ? new THREE.Vector3(...fx.center) : new THREE.Vector3(0, hero.Hh + 0.6, 0);
+      const Rb = (fx.size || 1) * Math.max(hero.R * 0.8, 4);
+      if (se >= 0) {
+        flash = Math.max(flash, Math.exp(-se * 7)); shake = Math.max(shake, 0.45 * Math.exp(-se * 1.4));
+        for (let i = 0; i < 420; i++) {
+          const born = HR(i, 21) * 4, age = se - born; if (age < 0) continue; const L = 5.5, u = Math.min(1, age / L); if (u >= 1) continue;
+          const th = HR(i, 22) * 6.283, burst = Math.exp(-born * 0.9);
+          const rr = (0.3 + age * 0.9) * HR(i, 23) * Rb * 0.35;
+          const y = c.y + age * (9 + 7 * burst) * (0.7 + 0.5 * HR(i, 24)) - age * age * 0.6;
+          const g = 0.62 + 0.3 * HR(i, 25);
+          SMOKE.add(c.x + Math.cos(th) * rr + age * 0.9, y, c.z + Math.sin(th) * rr, Rb * (0.25 + age * 0.28), g * 0.93, g * 0.97, g, 0.75 * (1 - u) * smooth(0, 0.15, age) * (0.5 + 0.5 * burst));
+        }
+        for (let i = 0; i < 120; i++) { // the first instant: a hot blue-white burst out of the roof
+          const age = se - HR(i, 26) * 0.1; if (age < 0 || age > 0.9) continue; const u = age / 0.9;
+          const th = HR(i, 27) * 6.283, ph = Math.acos(lerp(0.1, 1, HR(i, 28))), dist = Rb * 0.6 * (1 - Math.exp(-age * 6)) * (0.4 + HR(i, 29));
+          FLAME.add(c.x + Math.sin(ph) * Math.cos(th) * dist, c.y + Math.cos(ph) * dist, c.z + Math.sin(ph) * Math.sin(th) * dist, Rb * 0.35 * (0.5 + u), 0.85, 0.93, 1, 0.8 * Math.pow(1 - u, 1.6));
+        }
+        lightI = Math.max(lightI, 300 * Math.exp(-se * 3) * dark + 10); lightPos.push(c);
+      }
     } else if (fx.type === 'explosion') {
       const c = fx.center ? new THREE.Vector3(...fx.center) : hero.center.clone().setY(hero.Hh * 0.55);
       const Rb = (fx.size || 1) * Math.max(hero.R * 1.1, 6);
