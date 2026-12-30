@@ -1,0 +1,276 @@
+{
+  "slug": "2027-01-04-feyzin",
+  "event": "Feyzin refinery disaster, near Lyon, France (1966)",
+  "event_date": "1966-01-04",
+  "theme": "One tiny mistake",
+  "hook_type": "this really happened",
+  "ending": "binary comment question",
+  "hook_label": "FEYZIN, 1966",
+  "pin": {
+    "place": "FEYZIN, FRANCE",
+    "date": "JAN 4, 1966"
+  },
+  "date_label": "JANUARY 4, 1966",
+  "cover": {
+    "text": "TWO VALVES. / *WRONG ORDER.*",
+    "sub": "18 DEAD",
+    "line": 0,
+    "offset": 1.0,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "asphalt",
+    "water": "none"
+  },
+  "hero": {
+    "type": "tank",
+    "sphere": true,
+    "r": 4.5,
+    "color": "#b9bdbf",
+    "neighbors": [
+      [
+        -13,
+        -5
+      ],
+      [
+        13,
+        -5
+      ],
+      [
+        -6.5,
+        -16
+      ],
+      [
+        6.5,
+        -16
+      ]
+    ]
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "at": 0,
+      "spread": 1.5,
+      "size": 1.0
+    },
+    {
+      "type": "explosion",
+      "at": 3.5,
+      "size": 0.9
+    }
+  ],
+  "hook_s0": 2.9,
+  "impact_s0": -1.0,
+  "impact_speed": 1.1,
+  "crowd": {
+    "count": 20,
+    "mode": "watch",
+    "era": "modern",
+    "dress": false,
+    "gap": 12
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 2.2,
+    "look": 0.7,
+    "height": 1.15
+  },
+  "impact_cam": {
+    "dist": 2.0,
+    "height": 1.0
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "This really happened: two valves, wrong order."
+      },
+      {
+        "say": "Eighteen dead. The spark? A passing car.",
+        "cap": "*18* DEAD / A CAR *LIT IT*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a valve destroy a refinery?",
+        "cap": "HOW DOES / A *VALVE* DO THIS?"
+      }
+    ],
+    "setup": {
+      "title": "THE *FEYZIN* DISASTER",
+      "lines": [
+        {
+          "say": "The Feyzin refinery, near Lyon, France.",
+          "cap": "NEAR *LYON*, FRANCE"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A worker was draining a giant propane sphere.",
+        "cap": "A GIANT SPHERE / OF *PROPANE*"
+      },
+      {
+        "say": "He opened the valves in the wrong order. Both froze.",
+        "cap": "WRONG ORDER. / BOTH *FROZE*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "6:40 AM",
+        "top": "TUESDAY MORNING"
+      },
+      "lines": [
+        {
+          "say": "Six forty a.m. Propane drifted toward the road.",
+          "cap": "A GAS CLOUD / DRIFTS TO THE *ROAD*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "A passing car lit it.",
+        "cap": "A PASSING *CAR* / LIT IT"
+      },
+      {
+        "say": "About two hours later, the sphere exploded.",
+        "cap": "THEN IT / *EXPLODED*"
+      }
+    ],
+    "toll": {
+      "number": 18,
+      "label": "PEOPLE KILLED",
+      "sub": "INCLUDING 11 FIREFIGHTERS",
+      "lines": [
+        {
+          "say": "Eleven were firefighters.",
+          "cap": "*11* FIREFIGHTERS"
+        },
+        {
+          "say": "Worker or design: who's to blame?",
+          "cap": "THE WORKER / OR THE *DESIGN*?"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Feyzin refinery disaster, January 4, 1966: at the Feyzin refinery near Lyon, France, a worker was draining a 1,200 cubic meter propane storage sphere early that Tuesday morning when the two drain valves were opened in the wrong order and froze, so they could not be closed. A cloud of propane drifted toward the road beside the refinery and was ignited by a passing car, and the fire burned under the sphere until it exploded about two hours later. Eighteen people were killed, eleven of them firefighters, and the blast was felt about 10 miles (16 km) away. Investigators also blamed the design: a drain with no protection against freezing and no way to stop the leak remotely, and storage spheres are now built with fireproofed legs and water sprays. Who was to blame: the worker, or the design? Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #feyzin #france"
+  },
+  "fact_check": [
+    {
+      "claim": "January 4, 1966, Feyzin refinery, near (about 10 km south of) Lyon, France",
+      "sources": [
+        "hse.gov.uk/comah/sragtech/casefeyzin66.htm",
+        "en.wikipedia.org/wiki/Feyzin_disaster",
+        "aria.developpement-durable.gouv.fr ARIA No. 1",
+        "icheme.org feyzin-incident-summary-04-jan-66.pdf"
+      ]
+    },
+    {
+      "claim": "It was a Tuesday",
+      "sources": [
+        "ville-bron.fr Cata Feyzin.pdf (mardi 4 janvier 1966)",
+        "calendar check: 1966-01-04 was a Tuesday"
+      ]
+    },
+    {
+      "claim": "A worker was draining/sampling a 1,200 m3 propane sphere",
+      "sources": [
+        "hse.gov.uk casefeyzin66",
+        "en.wikipedia.org/wiki/Feyzin_disaster",
+        "aria ARIA No. 1",
+        "icheme.org summary"
+      ]
+    },
+    {
+      "claim": "Two drain valves opened in the wrong order, against procedure",
+      "sources": [
+        "aria ARIA No. 1 (steps performed in the wrong order)",
+        "en.wikipedia.org/wiki/Feyzin_disaster (opened the valves in the wrong order)",
+        "icheme.org summary (lower valve half-opened before upper, contrary to procedure)"
+      ]
+    },
+    {
+      "claim": "Both valves froze and could not be closed",
+      "sources": [
+        "hse.gov.uk casefeyzin66 (lower valve also frozen open)",
+        "aria ARIA No. 1 (valves froze and locked)",
+        "shippai.org CC1300001 (both valves froze)",
+        "icheme.org summary"
+      ]
+    },
+    {
+      "claim": "Leak at about 6:40 AM",
+      "sources": [
+        "en.wikipedia.org/wiki/Feyzin_disaster (about 06:40)",
+        "aria ARIA No. 1 (6:40 am)",
+        "ville-bron.fr (vers 6h40)"
+      ]
+    },
+    {
+      "claim": "Gas cloud drifted toward/over the nearby road and was ignited by a passing car",
+      "sources": [
+        "hse.gov.uk casefeyzin66 (ignition from a car)",
+        "en.wikipedia.org/wiki/Feyzin_disaster (car on an adjoining road)",
+        "aria ARIA No. 1 (car on the CD4 frontage road)",
+        "shippai.org (passing passenger car on the prefectural road)",
+        "lyonmag.com (une voiture qui passait)"
+      ]
+    },
+    {
+      "claim": "Fire burned under the sphere, which exploded (BLEVE) about two hours after the leak",
+      "sources": [
+        "aria ARIA No. 1 (leak 6:40, first BLEVE about 8:45)",
+        "ville-bron.fr (6:40 leak, sphere exploded 8:50)",
+        "hse.gov.uk (about 90 minutes after leakage; hence 'about')"
+      ]
+    },
+    {
+      "claim": "Blast felt about 16 km (10 miles) away",
+      "sources": [
+        "aria ARIA No. 1 (observed as far as Vienne, 16 km south)",
+        "ville-bron.fr (ressentie jusqu'a 16 km)"
+      ]
+    },
+    {
+      "claim": "18 killed",
+      "sources": [
+        "hse.gov.uk casefeyzin66",
+        "en.wikipedia.org/wiki/Feyzin_disaster",
+        "aria ARIA No. 1",
+        "icheme.org summary",
+        "lyonmag.com"
+      ]
+    },
+    {
+      "claim": "11 of the dead were firefighters",
+      "sources": [
+        "aria ARIA No. 1 (18 deaths, including 11 fire-fighters)",
+        "lyonmag.com (dont 11 pompiers: 7 de Lyon, 4 de Vienne)",
+        "ville-bron.fr (dont 11 pompiers)"
+      ]
+    },
+    {
+      "claim": "Design also blamed (unprotected drain, ice blockage); spheres now get fireproofed legs and water sprays",
+      "sources": [
+        "hse.gov.uk casefeyzin66 (drain poorly designed, no insulation; later codes added water sprays, leg protection)",
+        "icheme.org summary (reinforced legs, insulation, deluge, remote shut-off valves)",
+        "shippai.org (fireproofed legs, water spray)",
+        "en.wikipedia.org/wiki/Feyzin_disaster"
+      ]
+    }
+  ],
+  "cut_or_softened": [
+    "Explosion time softened to 'about two hours later' (ARIA 8:45, Bron 8:50, HSE 'about 90 minutes')",
+    "Injury count left out (sources give 31, 81, 84, about 90)",
+    "Car distance left out (sources give 50-60 m, 100 m, 160 m); the driver's death not narrated",
+    "Fireball size (400 m, ARIA only) cut: single source",
+    "Visual: no people at the sphere; a small crowd watches from far off. In reality the dead were firefighters and staff near the sphere, which is not shown",
+    "Visual: the leak is shown as a fire under the sphere; the vapour cloud itself is only narrated",
+    "Narration trimmed to fit 45 s: 'felt ten miles away' kept only in the post caption"
+  ]
+}

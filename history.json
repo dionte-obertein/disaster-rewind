@@ -426,5 +426,18 @@
   "cover": "THE REACTOR / THAT JUMPED",
   "crowd": "watch, modern (8 site figures far off in the snow, gap 9, no dresses)",
   "sound": "none / none"
+ },
+ {
+  "event": "Feyzin refinery disaster, near Lyon, France (1966)",
+  "event_date": "1966-01-04",
+  "slug": "2027-01-04-feyzin",
+  "post_date": "2027-01-04",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "this really happened",
+  "ending": "binary comment question",
+  "cover": "TWO VALVES. / WRONG ORDER.",
+  "crowd": "watch, modern (20 far down the street, gap 12, no dresses)",
+  "sound": "none / gasps"
  }
 ]

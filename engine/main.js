@@ -266,7 +266,58 @@ function signTexture(text, w, h) {
   });
 }
 
-if (HS.type === 'tank') {
+if (HS.type === 'tank' && HS.sphere) {
+  // hero.sphere (added 2027-01-04): pressurised LPG storage sphere on steel legs (Feyzin-style tank farm). `neighbors`: [[x,z],...] extra intact spheres.
+  // A fire under it = jet fire from the drain; an explosion = BLEVE: the shell bursts into curved plates that fly out and fall.
+  const TR = HS.r || 4.5, LEG = HS.leg ?? TR * 0.55, CY = LEG + TR;
+  const tankMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#d9dcdc'), roughness: 0.45, metalness: 0.35, side: THREE.DoubleSide });
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x6d7276, roughness: 0.6, metalness: 0.5 });
+  const mkSphere = (x, z, r, pieces) => {
+    const NT = 6, NPh = 4, out = [];
+    for (let a = 0; a < NPh; a++) for (let b = 0; b < NT; b++) {
+      const t0 = b / NT * Math.PI * 2, tl = Math.PI * 2 / NT, p0 = a / NPh * Math.PI, pl = Math.PI / NPh;
+      const geo = new THREE.SphereGeometry(r, 10, 6, t0, tl, p0, pl);
+      const tm = t0 + tl / 2, pm = p0 + pl / 2, dir = new THREE.Vector3(-Math.cos(tm) * Math.sin(pm), Math.cos(pm), Math.sin(tm) * Math.sin(pm));
+      geo.translate(-dir.x * r, -dir.y * r, -dir.z * r);
+      const m = new THREE.Mesh(geo, tankMat); m.castShadow = m.receiveShadow = true;
+      const g = new THREE.Group(); g.position.set(x + dir.x * r, LEG + r + dir.y * r, z + dir.z * r); g.add(m); scene.add(g);
+      if (pieces) out.push({ g, dir, v: (4 + rnd() * 5) * (dir.z > 0.2 ? 0.45 : 1), vy: 2 + rnd() * 4, spin: new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(6) });
+    }
+    const NL = 8; const legs = [];
+    for (let i = 0; i < NL; i++) {
+      const a = (i + 0.5) / NL * Math.PI * 2, lx = x + Math.cos(a) * r * 0.98, lz = z + Math.sin(a) * r * 0.98;
+      const l = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * r / 4.5, 0.2 * r / 4.5, LEG + r, 8), legMat); l.position.set(lx, (LEG + r) / 2, lz); l.castShadow = true; scene.add(l); legs.push(l);
+      const n = (i + 1) % NL, a2 = (n + 0.5) / NL * Math.PI * 2; // cross bracing
+      const bx = x + Math.cos(a2) * r * 0.98, bz = z + Math.sin(a2) * r * 0.98, len = Math.hypot(bx - lx, bz - lz, LEG * 0.8);
+      const br = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, len, 5), legMat); br.position.set((lx + bx) / 2, LEG * 0.5, (lz + bz) / 2);
+      br.lookAt(bx, LEG * 0.9, bz); br.rotateX(Math.PI / 2); scene.add(br);
+    }
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, LEG + r * 1.5, 6), legMat); st.position.set(x + r * 1.02, (LEG + r * 1.5) / 2, z + 0.3); scene.add(st); // stair/pipe column
+    return { out, legs };
+  };
+  const main = mkSphere(0, 0, TR, true);
+  for (const [nx, nz] of (HS.neighbors || [])) mkSphere(nx, nz, TR, false);
+  const bund = new THREE.Mesh(new THREE.BoxGeometry(TR * 3.2, 0.5, TR * 3.2), new THREE.MeshStandardMaterial({ color: 0x8a8580, roughness: 0.95 }));
+  bund.position.y = 0.25; bund.receiveShadow = true; scene.add(bund);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(TR * 3.0, 0.52, TR * 3.0), new THREE.MeshStandardMaterial({ color: 0x3c3a37, roughness: 0.9 })); inner.position.y = 0.27; scene.add(inner);
+  const drain = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, LEG, 6), legMat); drain.position.set(0, LEG / 2, 0); scene.add(drain);
+  Object.assign(hero, { R: TR, Hh: LEG + 2 * TR, center: new THREE.Vector3(0, CY, 0) });
+  for (let i = 0; i < 26; i++) { const a = rnd() * Math.PI * 2, rr = rnd() * TR * 0.8; hero.emitters.push({ p: new THREE.Vector3(Math.cos(a) * rr, 0.6 + rnd() * LEG * 0.9, Math.sin(a) * rr), n: new THREE.Vector3(0, 1, 0) }); }
+  for (let i = 0; i < 8; i++) { const a = rnd() * Math.PI * 2; hero.emitters.push({ p: new THREE.Vector3(Math.cos(a) * TR * 0.5, CY - TR * 0.95, Math.sin(a) * TR * 0.5), n: new THREE.Vector3(0, 1, 0), roof: true }); }
+  const burstAt = HS.intact ? 1e9 : (EFFECTS.find(e => ['explosion', 'collapse'].includes(e.type)) || { at: 1e9 }).at;
+  hero.update = (s) => {
+    const t = Math.max(0, s - burstAt);
+    for (const p of main.out) {
+      const bx = p.dir.x * TR, by = CY + p.dir.y * TR, bz = p.dir.z * TR;
+      if (t <= 0) { p.g.position.set(bx, by, bz); p.g.rotation.set(0, 0, 0); continue; }
+      const vy = p.vy * (0.5 + p.dir.y), tf = Math.min(t, (vy + Math.sqrt(vy * vy + 19.6 * by)) / 9.8);
+      const y = by + vy * tf - 4.9 * tf * tf;
+      p.g.position.set(bx + p.dir.x * p.v * tf, Math.max(0.3, y), bz + p.dir.z * p.v * tf);
+      p.g.rotation.set(p.spin.x * tf, p.spin.y * tf, p.spin.z * tf);
+    }
+    main.legs.forEach((l, i) => { const k = Math.min(1, t * 1.5) * (i % 3 === 0 ? 1.2 : 0.5); l.rotation.set(Math.sin(i) * k, 0, Math.cos(i) * k); });
+  };
+} else if (HS.type === 'tank') {
   const TR = HS.r || 4.5, TH = HS.h || 5, NP = 12;
   const tankMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.color || '#7d8284'), roughness: 0.55, metalness: 0.45, side: THREE.DoubleSide });
   const panels = [];
