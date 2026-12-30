@@ -4,53 +4,17 @@
  "voice_settings": {},
  "lines": [
   {
-   "id": "b16e5b8406f896f4",
-   "text": "This really happened. Two valves, opened in the wrong order."
+   "id": "bc33043708e636cc",
+   "text": "This really happened: two valves, wrong order."
   },
   {
-   "id": "1558fd20da0199e3",
-   "text": "Eighteen dead. The spark? A passing car."
+   "id": "6fea7c7962962fec",
+   "text": "The Feyzin refinery, near Lyon, France."
   },
   {
-   "id": "a7d715f694f0bd0a",
-   "text": "How does a valve destroy a refinery?"
-  },
-  {
-   "id": "99a007417386b0c2",
-   "text": "The Feyzin refinery disaster, near Lyon, France."
-  },
-  {
-   "id": "bc0fb7412b6028f9",
-   "text": "A worker was draining a giant propane sphere."
-  },
-  {
-   "id": "15e0973e5d2dbdbc",
-   "text": "He opened the valves in the wrong order. Both froze."
-  },
-  {
-   "id": "1067c57f22134234",
-   "text": "Six forty a.m. Propane drifted toward the road."
-  },
-  {
-   "id": "b0d705554f46dd1b",
-   "text": "A passing car lit it. Fire roared under the sphere."
-  },
-  {
-   "id": "8b420087264e6b40",
-   "text": "About two hours later, the sphere exploded."
-  },
-  {
-   "id": "aa1ef8a87876e3b2",
-   "text": "Felt ten miles away."
-  },
-  {
-   "id": "4650641f0afe6fa9",
-   "text": "Eleven were firefighters."
-  },
-  {
-   "id": "0b08f88bc6c80769",
-   "text": "Worker or design: who's to blame?"
+   "id": "683ccf4c90f245c6",
+   "text": "A passing car lit it."
   }
  ],
- "requested_at": 1798627948.5207152
+ "requested_at": 1798628203.8138988
 }
