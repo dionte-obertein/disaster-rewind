@@ -1,0 +1,52 @@
+{
+ "voice_id": "6F5Zhi321D3Oq7v1oNT4",
+ "model_id": "eleven_v3",
+ "voice_settings": {},
+ "lines": [
+  {
+   "id": "ef513f20c01f92c3",
+   "text": "You're driving home across this bridge at night."
+  },
+  {
+   "id": "003e66570c4576c2",
+   "text": "Then the road ahead is just... gone."
+  },
+  {
+   "id": "67ae4d16c5173666",
+   "text": "How does a bridge vanish?"
+  },
+  {
+   "id": "600f71ac7991a763",
+   "text": "Hobart, Tasmania, on a Sunday night."
+  },
+  {
+   "id": "8bd2ff7801149838",
+   "text": "A ship full of zinc ore drifted off course."
+  },
+  {
+   "id": "0a9b0651e8ce76fd",
+   "text": "And the crash was only the start."
+  },
+  {
+   "id": "f7476a2db6bf9afe",
+   "text": "Nine twenty-seven p.m. The captain lost control."
+  },
+  {
+   "id": "d03999dbc960b849",
+   "text": "It hit two piers. A hundred and twenty-seven metres of road fell."
+  },
+  {
+   "id": "14cfc790659c0c52",
+   "text": "In the dark, four cars drove off the edge."
+  },
+  {
+   "id": "e2f8854020306740",
+   "text": "Two more stopped with their wheels over the edge."
+  },
+  {
+   "id": "4d9f8e67d9b752c3",
+   "text": "Could it happen today? It did, in Baltimore, in twenty twenty-four."
+  }
+ ],
+ "requested_at": 1798714919.672928
+}
