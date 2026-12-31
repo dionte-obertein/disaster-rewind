@@ -1,0 +1,250 @@
+{
+  "slug": "2027-01-05-tasman-bridge",
+  "event": "Tasman Bridge disaster, Hobart, Tasmania (1975)",
+  "event_date": "1975-01-05",
+  "theme": "One tiny mistake",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "hook_label": "HOBART, 1975",
+  "pin": {
+    "place": "HOBART, TASMANIA",
+    "date": "JAN 5, 1975"
+  },
+  "date_label": "JANUARY 5, 1975",
+  "cover": {
+    "text": "THE ROAD / JUST *ENDED*",
+    "sub": "12 DEAD",
+    "line": 0,
+    "offset": 1.0,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "grass",
+    "water": "none"
+  },
+  "era": "modern",
+  "hero": {
+    "type": "bridge",
+    "road": true,
+    "deck_y": 12.5,
+    "nav": 11,
+    "pier_gap": 8.5,
+    "half": 78,
+    "ship_l": 23,
+    "ship_b": 4,
+    "ship_x": 23.8
+  },
+  "effects": [
+    {
+      "type": "strike",
+      "at": 0
+    }
+  ],
+  "hook_s0": -0.8,
+  "impact_s0": -1.2,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 10,
+    "mode": "watch",
+    "era": "modern",
+    "where": "shore",
+    "react_at": 0.1,
+    "at": [
+      40,
+      34
+    ]
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "gasps"
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "You're driving across this bridge at night."
+      },
+      {
+        "say": "Then the road is just... gone.",
+        "cap": "THE ROAD / IS *GONE*"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a bridge vanish?",
+        "cap": "HOW DOES A BRIDGE / *VANISH*?"
+      }
+    ],
+    "setup": {
+      "title": "THE *TASMAN BRIDGE*",
+      "lines": [
+        {
+          "say": "Hobart, Tasmania, on a Sunday night.",
+          "cap": "HOBART, *TASMANIA*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "A ship full of zinc ore drifted off course.",
+        "cap": "A SHIP FULL OF / *ZINC ORE*"
+      },
+      {
+        "say": "And the crash was only the start.",
+        "cap": "THE CRASH WAS / ONLY THE *START*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "9:27 PM",
+        "top": "SUNDAY NIGHT"
+      },
+      "lines": [
+        {
+          "say": "Nine twenty-seven p.m. The captain lost control.",
+          "cap": "THE CAPTAIN / LOST *CONTROL*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "It hit two piers. Then the road fell.",
+        "cap": "IT HIT / *TWO PIERS*"
+      },
+      {
+        "say": "In the dark, four cars drove off the edge.",
+        "cap": "*4 CARS* DROVE / OFF THE EDGE"
+      }
+    ],
+    "toll": {
+      "number": 12,
+      "label": "PEOPLE KILLED",
+      "sub": "7 CREW, 5 IN CARS",
+      "lines": [
+        {
+          "say": "Two more stopped, wheels over the edge.",
+          "cap": "2 CARS STOPPED / *ON THE EDGE*"
+        },
+        {
+          "say": "Could it happen today? It did: Baltimore, twenty twenty-four.",
+          "cap": "IT HAPPENED AGAIN / *BALTIMORE, 2024*"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Tasman Bridge disaster, January 5, 1975: at 9:27 on a Sunday night, the bulk carrier Lake Illawarra, carrying about 10,000 tonnes of zinc ore concentrate up the Derwent River in Hobart, Tasmania, went off course away from the main navigation span and struck two of the Tasman Bridge's piers. 127 metres of roadway fell onto the ship, which sank within minutes. In the dark, four cars drove off the edge of the gap, and two more stopped with their front wheels over it. Twelve people died, seven of the ship's crew and five people in the cars, and the inquiry found the captain had not handled the ship in a proper and seamanlike manner. Today, traffic on the bridge is stopped whenever large ships pass under it. Could it happen today? In 2024, a container ship brought down Baltimore's Key Bridge. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #tasmania #hobart"
+  },
+  "fact_check": [
+    {
+      "claim": "Sunday 5 January 1975, 9:27 pm, Hobart, Tasmania",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "naa.gov.au/blog/divided-city-tasman-bridge-disaster",
+        "knowledge.aidr.org.au (Lake Illawarra sinking and Tasman Bridge collapse 1975)",
+        "ccc.tas.gov.au/tasman-bridge-disaster",
+        "aapnews.aap.com.au (an inch and we were gone)"
+      ]
+    },
+    {
+      "claim": "Bulk carrier Lake Illawarra carrying zinc ore (about 10,000 tonnes of zinc concentrate)",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "knowledge.aidr.org.au (cargo: zinc)",
+        "naa.gov.au ('a 10,000-ton ship')"
+      ]
+    },
+    {
+      "claim": "Ship was off course / not in the main navigation span (struck between the navigation span and the eastern shore)",
+      "sources": [
+        "en.wikipedia.org/wiki/SS_Lake_Illawarra (off course, tried an eastern span instead of the central span)",
+        "camd.org.au TMAG On the Edge (struck halfway between the central navigation span and the eastern shore)"
+      ]
+    },
+    {
+      "claim": "The captain lost control; inquiry found careless navigation / not handled in a proper and seamanlike manner",
+      "sources": [
+        "camd.org.au TMAG On the Edge ('the captain lost control'; Marine Board of Inquiry found captain Pelc guilty of careless navigation)",
+        "en.wikipedia.org/wiki/SS_Lake_Illawarra and Tasman_Bridge_disaster ('not handled the ship in a proper and seamanlike manner')"
+      ]
+    },
+    {
+      "claim": "It hit two piers (18 and 19)",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "knowledge.aidr.org.au",
+        "ccc.tas.gov.au (two piers collapsed)"
+      ]
+    },
+    {
+      "claim": "127 metres of bridge decking fell (onto the ship and into the river)",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "knowledge.aidr.org.au",
+        "ccc.tas.gov.au"
+      ]
+    },
+    {
+      "claim": "Ship sank within minutes",
+      "sources": [
+        "naa.gov.au (about 10 minutes)",
+        "knowledge.aidr.org.au (within minutes)"
+      ]
+    },
+    {
+      "claim": "Four cars drove/ran into the gap",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "knowledge.aidr.org.au",
+        "ccc.tas.gov.au",
+        "aapnews.aap.com.au",
+        "camd.org.au"
+      ]
+    },
+    {
+      "claim": "Two cars stopped teetering on the edge (front wheels over the lip)",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "ccc.tas.gov.au",
+        "sbs.com.au (two cars teetering on the edge)",
+        "camd.org.au (Ling's EK Holden and Manley's HQ Monaro)"
+      ]
+    },
+    {
+      "claim": "12 killed: 7 crew + 5 people in the cars",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "knowledge.aidr.org.au",
+        "ccc.tas.gov.au",
+        "aapnews.aap.com.au",
+        "sbs.com.au",
+        "naa.gov.au (12)"
+      ]
+    },
+    {
+      "claim": "Traffic is now stopped when large ships pass under the bridge",
+      "sources": [
+        "en.wikipedia.org/wiki/Tasman_Bridge_disaster",
+        "naa.gov.au"
+      ]
+    },
+    {
+      "claim": "Baltimore 2024: a container ship (Dali) struck and brought down the Francis Scott Key Bridge (March 26, 2024)",
+      "sources": [
+        "en.wikipedia.org/wiki/Francis_Scott_Key_Bridge_collapse",
+        "ntsb.gov DCA24MM031",
+        "history.com this-day-in-history march-26",
+        "pbs.org newshour"
+      ]
+    }
+  ],
+  "cut_or_softened": [
+    "'Drifted off course' used for the navigation error; strong tidal currents and the full-astern broadside slide are not narrated (single detailed source)",
+    "45-metre fall of the cars (SBS only) cut",
+    "Captain's name and the six-month certificate suspension left out of the narration (caption keeps the 'proper and seamanlike' finding, 2 sources)",
+    "Survivor quote 'another inch and we would have been gone' cut (single source)",
+    "Visual: no cars are shown going over the edge and nobody is shown on the ship; the first car on each side is shown stopped over the lip; the ship sinks faster than the real ~10 minutes",
+    "Visual: bridge and ship are stylised (spans/piers simplified; ship about 115 m instead of ~134 m)"
+  ]
+}

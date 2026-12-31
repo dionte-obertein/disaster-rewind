@@ -33,7 +33,7 @@ for (const k of ['hook', 'rewind', 'setup', 'detail', 'buildup', 'impact', 'toll
 const EFFECTS = (spec.effects || [{ type: 'fire', at: 0 }]).map(e => ({ at: 0, ...e }));
 const has = t => EFFECTS.find(e => e.type === t);
 const mainFx = EFFECTS[0].type;
-const DEF_HOOK_S0 = { crash: -0.8, cyclone: 1.2, lahar: 1.0, gale: 1.0, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
+const DEF_HOOK_S0 = { crash: -0.8, cyclone: 1.2, lahar: 1.0, gale: 1.0, strike: -0.8, fire: 4, explosion: -0.6, collapse: -0.6, flood: 0.4, sink: 2.5, ram: -1.0 };
 const hookS0 = spec.hook_s0 ?? DEF_HOOK_S0[mainFx] ?? -0.6;
 const impactS0 = spec.impact_s0 ?? -0.8, impactSpeed = spec.impact_speed ?? 1;
 
@@ -600,6 +600,190 @@ if (HS.type === 'tank' && HS.sphere) {
     landL.getWorldPosition(wp); spot.position.copy(wp); _c.set(1, -0.32, 0).applyQuaternion(A.outer.quaternion).multiplyScalar(30).add(wp); spot.target.position.copy(_c); spot.intensity = (HS.landing_light ?? 70) * (se < 0.2 ? 1 : Math.exp(-(se - 0.2) * 3));
     if (hero.city) { const c = hero.city, { gx, gz } = c.userData; c.begin(); for (let i = 0; i < 400; i++) { const u = (HR(i, 21) - 0.5) * 380, px = gx + Math.sin(c.userData.ang) * u, pz = gz - Math.cos(c.userData.ang) * u; c.add(px, 0.8 + HR(i, 22) * 4, pz, 1.5 + HR(i, 23) * 2.5, 1, 0.7 + HR(i, 24) * 0.25, 0.45, 0.25 + 0.3 * HR(i, 25) * (0.7 + 0.3 * Math.sin(T * 3 + i))); } c.end(); }
   };
+} else if (HS.type === 'bridge' && HS.road) {
+  // hero.road (added 2027-01-05, Tasman Bridge 1975): long concrete road bridge on tall twin-column piers across a wide estuary
+  // at night (1 unit ~ 5 m): a gentle hump up to the central navigation span, centre-median street lamps, light Sunday-night
+  // traffic (left-hand: eastbound lanes at -z), the city on the west shore with a mountain behind, a park headland on the east
+  // shore downstream (+z) where the watchers stand. A bulk carrier (laden, low in the water, white aft accommodation, lit) comes
+  // up toward the bridge (+z), drifts off course east of the navigation span, its bow swings to the west and it is carried
+  // broadside into two piers. Effect { type: 'strike', at } = the moment it hits: the two piers topple downstream (+z), the three
+  // spans they carried fall onto the ship, and it settles and sinks with them. The first car on each side stops with its front
+  // over the broken edge and the cars behind queue up. No car is on the spans that fall and none is shown going over the edge;
+  // no people are shown on the ship or in the cars.
+  // HS = { type: 'bridge', road: true, deck_y: 12.5, nav: 11, pier_gap: 8.5, half: 78, ship_l: 23, ship_b: 4, ship_x: 23.8, cars_e: [...x at s=0], cars_w: [...] }
+  const DY = HS.deck_y ?? 12.5, NAV = HS.nav ?? 11, PG = HS.pier_gap ?? 8.5, AX = HS.half ?? 78, BW = 4.6, XE = 125;
+  const deckY = x => 3.2 + (DY - 3.2) * (1 - (x / XE) ** 2), slope = x => -2 * (DY - 3.2) * x / (XE * XE);
+  const strike = has('strike'), SAT = strike ? strike.at : 1e9;
+  const E1 = NAV, E2 = NAV + 3 * PG; // the gap: from the east end of the navigation span to 3 spans further east
+  const concrete = new THREE.MeshStandardMaterial({ color: 0x9a968e, roughness: 0.9 });
+  const concreteD = new THREE.MeshStandardMaterial({ color: 0x77736c, roughness: 0.95 });
+  const roadMat = new THREE.MeshStandardMaterial({ color: 0x34363a, roughness: 0.8 });
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0xd9d4c4, roughness: 0.7 });
+  const poleM = new THREE.MeshStandardMaterial({ color: 0x5a5e62, roughness: 0.5, metalness: 0.6 });
+  const lampM = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: new THREE.Color(0xffc98a), emissiveIntensity: TIME === 'night' ? 7 : 1 });
+  const box = (g, sx, sy, sz, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  // water over everything + the shores (west: the city; east: shore past the bridge end + a park headland downstream)
+  const wat = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), waterMat); wat.rotation.x = -Math.PI / 2; wat.position.y = 0.04; wat.receiveShadow = true; scene.add(wat);
+  const landM = new THREE.MeshStandardMaterial({ color: 0x232a1f, roughness: 1 });
+  const LT = 0.8;
+  for (const [x0, x1, z0, z1] of [[-300, -AX + 3, -300, 300], [AX - 3, 300, -300, 300], [HS.headland_x ?? 30, AX, HS.headland_z ?? 14, 300]]) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, LT + 1, z1 - z0), landM); m.position.set((x0 + x1) / 2, (LT - 1) / 2, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m);
+  }
+  { const rkM = new THREE.MeshStandardMaterial({ color: 0x3a3d3a, roughness: 0.95, flatShading: true }); const HX = HS.headland_x ?? 30, HZ = HS.headland_z ?? 14; // rocky edge of the headland
+    for (let i = 0; i < 40; i++) { const onX = i < 22, x = onX ? HX + (HR(i, 301) - 0.5) * 1.2 : HX + (i - 22) * 1.7, z = onX ? HZ + i * 1.6 : HZ + (HR(i, 302) - 0.5) * 1.2; const r = 0.5 + HR(i, 303) * 0.8;
+      const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rkM); rk.position.set(x, LT - 0.3, z); rk.rotation.set(HR(i, 304) * 3, HR(i, 305) * 3, 0); scene.add(rk); } }
+  // piers: twin tall columns + cross-head; the two east of the navigation span at x = E1 + PG and E1 + 2 PG are hit
+  const pierXs = []; for (const sd of [-1, 1]) for (let x = NAV; x < AX - 2; x += PG) pierXs.push(sd * x);
+  pierXs.sort((a, b) => a - b);
+  const piers = pierXs.map(x => {
+    const g = new THREE.Group(); g.position.set(x, 0, 0); scene.add(g); const big = Math.abs(Math.abs(x) - NAV) < 0.1, cw = big ? 1.25 : 0.85;
+    const dep = big ? 2.3 : 1.7, top = deckY(x) - dep - 0.05;
+    box(g, cw + 1.0, 1.2, 4.4, 0, 0.1, 0, concreteD); // footing at the waterline
+    for (const z of [-1.25, 1.25]) box(g, cw, top - 0.6, cw, 0, (top - 0.6) / 2, z, concrete);
+    box(g, cw + 0.3, 0.9, 3.6, 0, top - 0.45, 0, concrete);
+    const hit = Math.abs(x - (E1 + PG)) < 0.1 ? 1 : Math.abs(x - (E1 + 2 * PG)) < 0.1 ? 0 : -1;
+    return { g, x, hit, t0: hit === 0 ? SAT : SAT + 0.35 };
+  });
+  // spans (deck + box girder + parapets + lane lines + median lamps), each a group placed on the deck curve
+  const edges = [-AX, ...pierXs, AX], spans = [], lampHeads = [];
+  for (let i = 0; i < edges.length - 1; i++) {
+    const a = edges[i], b = edges[i + 1], L = b - a, xc = (a + b) / 2, nav = Math.abs(xc) < 0.1;
+    const g = new THREE.Group(); scene.add(g);
+    const ya = deckY(a), yb = deckY(b), y0 = (ya + yb) / 2, rz0 = Math.atan2(yb - ya, L);
+    const Lr = Math.hypot(L, yb - ya) * 0.998;
+    box(g, Lr, 0.35, BW, 0, -0.17, 0, concrete); // deck slab (top at the group origin)
+    box(g, Lr, 0.02, BW - 0.6, 0, 0.01, 0, roadMat);
+    box(g, Lr, (nav ? 2.0 : 1.4), BW * 0.62, 0, -(nav ? 1.35 : 1.05), 0, concreteD); // box girder
+    for (const z of [-BW / 2 + 0.1, BW / 2 - 0.1]) box(g, Lr, 0.32, 0.18, 0, 0.16, z, concrete); // parapets
+    box(g, Lr, 0.1, 0.3, 0, 0.05, 0, concrete); // median kerb
+    for (let x = -Lr / 2 + 0.6; x < Lr / 2 - 0.5; x += 1.6) for (const z of [-1.05, 1.05]) box(g, 0.7, 0.025, 0.06, x, 0.03, z, lineMat);
+    const nl = nav ? 3 : 1;
+    for (let k = 0; k < nl; k++) { const lx = -Lr / 2 + Lr * (k + 0.5) / nl;
+      box(g, 0.08, 1.8, 0.08, lx, 0.95, 0, poleM); box(g, 0.06, 0.06, 1.2, lx, 1.82, 0, poleM);
+      for (const z of [-0.6, 0.6]) { const h = box(g, 0.28, 0.1, 0.18, lx, 1.78, z, lampM); h.castShadow = false; lampHeads.push(h); } }
+    const fall = a >= E1 - 0.01 && b <= E2 + 0.01;
+    g.position.set(xc, y0, 0); g.rotation.z = rz0;
+    spans.push({ g, a, b, xc, y0, rz0, L, fall, t0: SAT + (Math.abs(a - E1 - PG) < 0.1 ? 0.3 : Math.abs(a - E1) < 0.1 ? 0.55 : 0.12), r1: HR(i, 311), r2: HR(i, 312) });
+  }
+  // ragged broken ends at the two edges (shown once the gap has opened)
+  const rag = []; for (const [ex, sd] of [[E1, 1], [E2, -1]]) { const g = new THREE.Group(); g.position.set(ex, deckY(ex), 0); g.rotation.z = Math.atan(slope(ex)); g.visible = false; scene.add(g);
+    for (let k = 0; k < 9; k++) { const m = box(g, 0.35 + HR(k, 321 + ex) * 0.5, 0.3 + HR(k, 322 + ex) * 0.9, 0.5 + HR(k, 323 + ex) * 0.6, sd * (0.15 + HR(k, 324 + ex) * 0.2), -0.4 - HR(k, 325 + ex) * 1.0, (k / 8 - 0.5) * (BW - 0.6), concreteD); m.rotation.set(HR(k, 326) * 0.6, 0, sd * HR(k, 327) * 0.5); }
+    for (let k = 0; k < 14; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5 + HR(k, 328) * 0.6, 4), steelMat); r.position.set(sd * 0.35, -0.2 - HR(k, 329) * 1.3, (HR(k, 330) - 0.5) * BW * 0.8); r.rotation.z = sd * (1.2 + HR(k, 331) * 0.8); g.add(r); }
+    rag.push(g); }
+  // abutments + approach roads down onto the shores
+  for (const sd of [-1, 1]) { box(scene, 4, deckY(AX), BW + 2, sd * (AX + 1), deckY(AX) / 2 - 0.4, 0, concreteD);
+    for (let x = AX; x < 160; x += 10) { const xa = x, xb = x + 10, g = new THREE.Group(); g.position.set(sd * (xa + xb) / 2, (deckY(xa) + deckY(xb)) / 2, 0); g.rotation.z = sd * Math.atan2(deckY(xb) - deckY(xa), 10); scene.add(g);
+      box(g, 10.05, 0.4, BW, 0, -0.2, 0, roadMat); box(g, 10.05, Math.max(0.1, (deckY(xa) + deckY(xb)) / 2 - LT), BW + 1.5, 0, -0.4 - Math.max(0.1, (deckY(xa) + deckY(xb)) / 2 - LT) / 2, 0, landM); } }
+  // ---- the ship (local: bow +x, stern -x, port -z). Laden bulk carrier: low black hull, red boot-top, hatches, derrick masts, white aft house
+  const SL = HS.ship_l ?? 23, SB = HS.ship_b ?? 4, SFB = HS.ship_fb ?? 1.6, SX = HS.ship_x ?? 23.8;
+  const ship = new THREE.Group(); ship.rotation.order = 'YXZ'; scene.add(ship);
+  const taper = (geo) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); const k = x > SL / 2 - 4 ? 1 - (x - (SL / 2 - 4)) / 4 * 0.92 : x < -SL / 2 + 1.2 ? 0.85 : 1; p.setZ(i, p.getZ(i) * k); } geo.computeVertexNormals(); return geo; };
+  const hullM = new THREE.MeshStandardMaterial({ color: new THREE.Color(HS.ship_color || '#3c434b'), roughness: 0.55, metalness: 0.3 });
+  const hull = new THREE.Mesh(taper(new THREE.BoxGeometry(SL, SFB + 2, SB, 28, 1, 2)), hullM); hull.position.y = (SFB + 2) / 2 - 2; hull.castShadow = true; ship.add(hull);
+  const boot = new THREE.Mesh(taper(new THREE.BoxGeometry(SL * 1.002, 0.35, SB * 1.02, 28, 1, 2)), new THREE.MeshStandardMaterial({ color: 0x7a2018, roughness: 0.7 })); boot.position.y = 0.05; ship.add(boot);
+  const deckM = new THREE.MeshStandardMaterial({ color: 0x5a3328, roughness: 0.9 });
+  const dk = new THREE.Mesh(taper(new THREE.BoxGeometry(SL * 0.99, 0.05, SB * 0.94, 28, 1, 2)), deckM); dk.position.y = SFB + 0.01; ship.add(dk);
+  const hatchM = new THREE.MeshStandardMaterial({ color: 0x3e4a40, roughness: 0.8 });
+  for (let k = 0; k < 5; k++) box(ship, 2.3, 0.45, SB * 0.6, SL / 2 - 4.6 - k * 3.1, SFB + 0.22, 0, hatchM);
+  const supTx = facadeTex('plaster', '#e8e2d4', '#1d2226', 3), supM = new THREE.MeshStandardMaterial({ map: repTex(supTx.map, 1, 0.3), normalMap: repTex(supTx.normal, 1, 0.3), roughness: 0.75 });
+  if (TIME === 'night') { supM.emissiveMap = repTex(townTex[0].emi, 1, 0.3); supM.emissive = new THREE.Color(0xffd08a); supM.emissiveIntensity = 1.5; }
+  const hx = -SL / 2 + 2.6;
+  [[3.8, SB * 0.92], [3.2, SB * 0.86], [2.6, SB * 0.8]].forEach(([w, d], k) => box(ship, w, 1.1, d, hx, SFB + 0.55 + k * 1.1, 0, supM));
+  box(ship, 0.6, 0.12, SB * 1.15, hx + 1.0, SFB + 3.3, 0, supM); // bridge wings
+  const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 1.9, 16), new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.6 })); fun.position.set(hx - 1.0, SFB + 4.2, 0); fun.castShadow = true; ship.add(fun);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.56, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0xd8d0c0, roughness: 0.6 })); band.position.set(hx - 1.0, SFB + 4.4, 0); ship.add(band);
+  const mastTops = [];
+  for (const mx of [SL / 2 - 2.6, SL / 2 - 10.8, hx + 0.6]) { const h = mx === hx + 0.6 ? 2.2 : 4.4, y0 = mx === hx + 0.6 ? SFB + 3.3 : SFB; box(ship, 0.12, h, 0.12, mx, y0 + h / 2, 0, steelMat);
+    if (mx !== hx + 0.6) { box(ship, 0.08, 0.08, 1.6, mx, y0 + h * 0.7, 0, steelMat); for (const sd of [-1, 1]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 3.4, 5), steelMat); d.position.set(mx + sd * 1.3, y0 + 1.4, 0); d.rotation.z = sd * 1.05; ship.add(d); } }
+    mastTops.push(new THREE.Vector3(mx, y0 + h + 0.1, 0)); }
+  const shipLights = [ // [local pos, r, g, b, size]
+    [mastTops[0], 1, 0.97, 0.9, 1.0], [mastTops[2], 1, 0.97, 0.9, 1.0], [new THREE.Vector3(hx + 1.0, SFB + 3.4, -SB * 0.57), 1, 0.15, 0.1, 0.9], [new THREE.Vector3(hx + 1.0, SFB + 3.4, SB * 0.57), 0.15, 1, 0.3, 0.9],
+    [new THREE.Vector3(-SL / 2 + 0.1, SFB + 0.9, 0), 1, 0.97, 0.9, 0.8],
+    ...[0, 1, 2, 3].map(k => [new THREE.Vector3(SL / 2 - 4 - k * 4.6, SFB + 1.6, 0), 1, 0.8, 0.5, 0.8])];
+  const deckLight = new THREE.PointLight(0xffd9a0, TIME === 'night' ? 30 : 5, 24, 1.4); deckLight.position.set(0, SFB + 3, 0); ship.add(deckLight);
+  // ship path: keyframes [s - strike, x, z, swing (rad: 0 = bow +z, pi/2 = bow -x)]
+  const KEYS = HS.ship_keys || [[-16, 3, -70, 0], [-8, 6, -34, 0.04], [-4, 11.5, -17, 0.55], [-1.4, 18.5, -8.6, 1.22], [0, SX, -SB / 2 - 2.25, 1.55], [0.9, SX + 0.5, -1.0, 1.6], [2.2, SX + 0.7, -0.4, 1.62], [30, SX + 0.8, -0.2, 1.62]];
+  const keyAt = (u) => { // Catmull-Rom through the keys
+    let i = 0; while (i < KEYS.length - 2 && u > KEYS[i + 1][0]) i++; const k0 = KEYS[Math.max(0, i - 1)], k1 = KEYS[i], k2 = KEYS[i + 1], k3 = KEYS[Math.min(KEYS.length - 1, i + 2)];
+    const t = clamp((u - k1[0]) / (k2[0] - k1[0])), t2 = t * t, t3 = t2 * t;
+    return [1, 2, 3].map(j => { const m1 = (k2[j] - k0[j]) / (k2[0] - k0[0]) * (k2[0] - k1[0]), m2 = (k3[j] - k1[j]) / (k3[0] - k1[0]) * (k2[0] - k1[0]);
+      return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2; }); };
+  const SINK0 = SAT + (HS.sink_at ?? 2.0), SINKD = HS.sink_dur ?? 11;
+  const drop = s => -(SFB + 7.5) * Math.pow(smooth(SINK0, SINK0 + SINKD, s), 1.5);
+  const shipPose = s => { if (s < SAT - 20) { const z = -46 + ((IDLE_T * 0.35) % 14); return [2.5, z, 0]; } return keyAt(Math.min(s - SAT, 30)); };
+  // spans' landing height on the ship (hull deck, or the top of the aft house at the stern end)
+  const houseX = () => { const [x] = shipPose(SAT + 1); return x - hx; }; // world x of the house (bow points -x after the swing, so local -x maps to world +x)
+  const surfAt = x => SFB + 0.05 + (Math.abs(x - houseX()) < 2.2 ? 3.3 : 0);
+  const ACC = 12;
+  for (const sp of spans) if (sp.fall) { sp.land = surfAt(sp.xc) + 1.5; sp.tl = sp.t0 + Math.sqrt(2 * Math.max(0.1, sp.y0 - sp.land) / ACC); sp.tilt = (sp.r1 - 0.5) * 0.18 + (sp.xc > houseX() - 4 ? -0.12 : 0); }
+  // ---- cars (scaled ~1 unit long). Eastbound (+x) in the -z lanes, westbound (-x) in the +z lanes.
+  const carCols = ['#8a1f1f', '#1f3f6b', '#d8d2c0', '#2c5a3a', '#6b5a2a', '#3b3b3e', '#b0702a', '#5a6b78', '#7a7c80'];
+  const CE = HS.cars_e || [7.6, 4.8, 1.2, -4.5, -11, -19, -30, -43, -58], CW = HS.cars_w || [40.2, 43.5, 47.6, 54, 61, 69, 80, 94];
+  const V = HS.car_speed ?? 3.4, CLEN = 1.05, cars = [];
+  const mkCar = (x0, dir, k) => { const g = new THREE.Group(); scene.add(g);
+    const cm = new THREE.MeshStandardMaterial({ color: new THREE.Color(carCols[(HR(k, 341 + dir) * carCols.length) | 0]), roughness: 0.4, metalness: 0.5 });
+    box(g, CLEN, 0.26, 0.5, 0, 0.2, 0, cm); box(g, 0.55, 0.2, 0.44, -0.06, 0.42, 0, new THREE.MeshStandardMaterial({ color: 0x1c2228, roughness: 0.2, metalness: 0.6 }));
+    for (const z of [-0.22, 0.22]) for (const x of [-0.33, 0.33]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 10), steelMat); w.rotation.x = Math.PI / 2; w.position.set(x, 0.1, z); g.add(w); }
+    const lane = dir > 0 ? (k % 3 === 1 ? -1.55 : -0.7) : (k % 3 === 1 ? 1.55 : 0.7);
+    cars.push({ g, x0, dir, k, lane }); };
+  CE.forEach((x, k) => mkCar(x, 1, k)); CW.forEach((x, k) => mkCar(x, -1, k));
+  // stop points: queue behind each edge, first car's front 0.3 past the lip
+  for (const dir of [1, -1]) { const q = cars.filter(c => c.dir === dir).sort((a, b) => dir * (b.x0 - a.x0)); q.forEach((c, i) => { c.stop = dir > 0 ? E1 - CLEN / 2 + 0.3 - i * 1.45 : E2 + CLEN / 2 - 0.3 + i * 1.45; c.first = i === 0; c.D = i === 0 ? 1.0 : 2.2; }); }
+  const carX = (c, s) => {
+    if (s < SAT - 20) { const span = 260, u = (((c.x0 + c.dir * V * IDLE_T + 130) % span) + span) % span - 130; return u; } // calm: free traffic both ways
+    const xf = c.x0 + c.dir * V * (s - SAT), d = c.dir * (xf - (c.stop - c.dir * c.D)); return d <= 0 ? xf : c.stop - c.dir * c.D * Math.exp(-d / c.D); };
+  // city on the west shore, the mountain behind it, lights along the east shore
+  const glow = makePoints(1600, true, TEX_SOFT);
+  const city = []; for (let i = 0; i < 700; i++) { const x = -AX - 6 - HR(i, 351) * 120, z = -150 + HR(i, 352) * 260; if (Math.abs(z) < 5) continue; city.push([x, LT + 0.5 + HR(i, 353) * (3 + Math.max(0, -x - AX - 40) * 0.12), z, 0.9 + HR(i, 354) * 1.4, HR(i, 355)]); }
+  for (let i = 0; i < 260; i++) { const x = AX + 4 + HR(i, 361) * 90, z = -150 + HR(i, 362) * 170; if (Math.abs(z) < 5) continue; city.push([x, LT + 0.5 + HR(i, 363) * 3, z, 0.9 + HR(i, 364) * 1.2, HR(i, 365)]); }
+  const mtM = new THREE.MeshStandardMaterial({ color: 0x141a24, roughness: 1, fog: false, flatShading: true, emissive: new THREE.Color(0x0a0e16), emissiveIntensity: 1 });
+  { const [mx, mz] = HS.mountain || [-250, -210]; const geo = new THREE.CylinderGeometry(24, 150, 105, 30, 3); const pa = geo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), r = Math.hypot(x, z); if (r < 1) continue; const f = 1 + 0.12 * (Math.sin(Math.atan2(z, x) * 5) * 0.5 + HR(i % 31, 371) - 0.5); pa.setX(i, x * f); pa.setZ(i, z * f); } geo.computeVertexNormals();
+    const mt = new THREE.Mesh(geo, mtM); mt.position.set(mx, 50, mz); scene.add(mt); }
+  Object.assign(hero, { R: 14, Hh: DY, center: new THREE.Vector3(SX, 6, 0), bridge: { road: true, TX: NAV, AX, DY, TH: 4, BW, RIVER: AX - 3, startSide: 1, E1, E2, deckY, NAV, PG, SX, SAT, ship, headland: [HS.headland_x ?? 30, HS.headland_z ?? 14, LT] }, w: 2 * AX, d: BW });
+  const _v = new THREE.Vector3(), _w = new THREE.Vector3();
+  const gapLights = [0, 1].map(() => { const l = new THREE.PointLight(0xffd2a0, TIME === 'night' ? 10 : 2, 14, 1.5); scene.add(l); return l; });
+  gapLights[0].position.set(E1 - 3, deckY(E1) + 2.2, 0); gapLights[1].position.set(E2 + 3, deckY(E2) + 2.2, 0);
+  hero.update = (s) => {
+    const se = s - SAT, open = se > 0.2;
+    // ship
+    const [x, z, sw] = shipPose(s), bob = 0.06 * Math.sin(IDLE_T * 0.9);
+    ship.position.set(x, bob + drop(s), z); ship.rotation.y = -Math.PI / 2 - sw;
+    ship.rotation.x = 0.03 * Math.sin(IDLE_T * 0.7) + 0.24 * smooth(SINK0 - 1, SINK0 + 5, s) + 0.05 * Math.exp(-Math.max(0, se) * 2) * (se > 0 ? Math.sin(se * 14) : 0);
+    ship.rotation.z = -0.05 * smooth(SINK0, SINK0 + SINKD, s); ship.visible = ship.position.y > -(SFB + 7);
+    deckLight.intensity = (TIME === 'night' ? 30 : 5) * (1 - smooth(SINK0 + 2, SINK0 + 6, s));
+    // piers: the hit ones topple downstream and sink
+    for (const p of piers) { if (p.hit < 0) continue; const t = s - p.t0; const a = 1.5 * clamp(t / 1.15) ** 2; p.g.rotation.x = a; p.g.position.y = -4 * smooth(p.t0 + 1.0, p.t0 + 3, s); p.g.visible = p.g.position.y > -3.8;
+      if (t > 0 && t < 1.1) for (let i = 0; i < 40; i++) { const age = HR(i, 381 + p.hit) * t, u = age / 1.1; SMOKE.add(p.x + (HR(i, 382) - 0.5) * 2, 0.4 + age * (2 + HR(i, 383) * 3.5), -1.5 + HR(i, 384) * 2, 0.4 + u * 1.0, 0.88, 0.9, 0.92, 0.3 * (1 - u)); } // white water where the hull hits
+      const tw = t - 1.0; if (tw > 0 && tw < 2.6) for (let i = 0; i < 45; i++) { const u = clamp(tw / 2.6), a2 = HR(i, 385) * 6.283, rr = 0.8 + tw * 2.5 * HR(i, 386); SMOKE.add(p.x + Math.cos(a2) * rr, 0.4 + tw * 4.5 * HR(i, 387) * (1 - u * 0.6), 4 + Math.sin(a2) * rr * 1.6, 0.7 + tw * 1.0, 0.85, 0.88, 0.9, 0.3 * (1 - u)); } }
+    // spans
+    for (const sp of spans) { if (!sp.fall) continue; const t = s - sp.t0;
+      if (t <= 0) { sp.g.position.set(sp.xc, sp.y0, 0); sp.g.rotation.set(0, 0, sp.rz0); sp.g.visible = true; continue; }
+      const yfree = sp.y0 - 0.5 * ACC * t * t, landed = s >= sp.tl, k = clamp(t / Math.max(0.2, sp.tl - sp.t0));
+      const y = landed ? sp.land + drop(s) : yfree;
+      sp.g.position.set(sp.xc + (sp.r2 - 0.5) * 0.6 * k, y, 0.45 * k + (landed ? 0 : 0)); sp.g.rotation.set(0.12 * k * (sp.r1 - 0.3), 0, lerp(sp.rz0, sp.tilt, k)); sp.g.visible = y > -3;
+      const ts = s - sp.tl; if (ts > 0 && ts < 2.8) for (let i = 0; i < 50; i++) { const u = clamp(ts / 2.8), a2 = HR(i, 391 + sp.xc) * 6.283, rr = 1 + ts * 3.2 * HR(i, 392 + sp.xc); // dust and spray where it lands
+        const gcol = HR(i, 393) < 0.5 ? 0.6 : 0.85; SMOKE.add(sp.xc + Math.cos(a2) * rr * 1.6, sp.land - 1 + ts * 4 * HR(i, 394) * (1 - u * 0.5), Math.sin(a2) * rr, 0.6 + ts * 0.9, gcol, gcol * 0.98, gcol * 0.95, 0.24 * (1 - u)); } }
+    for (const r of rag) r.visible = open;
+    // bubbles / white water around the hull as it goes down
+    if (s > SINK0 && s < SINK0 + SINKD + 3) for (let i = 0; i < 160; i++) { const L = 1.4, age = (((s + HR(i, 401) * 10 * L) % L) + L) % L, u = age / L; const xx = x + (HR(i, 402) - 0.5) * SL * 0.9, zz = z + (HR(i, 403) - 0.5) * (SB + 2);
+      SMOKE.add(xx, 0.2 + u * 0.7 * HR(i, 404), zz, 0.4 + u * 0.8, 0.82, 0.86, 0.88, 0.18 * (1 - u) * smooth(SINK0, SINK0 + 2, s) * (1 - smooth(SINK0 + SINKD, SINK0 + SINKD + 3, s))); }
+    // cars
+    for (const c of cars) { const cx = carX(c, s); const inGap = cx > E1 - 0.2 && cx < E2 + 0.2 && s >= SAT - 20 && open && !c.first;
+      const y = deckY(cx);
+      c.g.position.set(cx, y + 0.02, c.lane); c.g.rotation.set(0, c.dir > 0 ? 0 : Math.PI, Math.atan(slope(cx)) * c.dir - 0.1 * (c.first && open && Math.abs(cx - c.stop) < 0.3 ? 1 : 0));
+      c.g.visible = !inGap && Math.abs(cx) < 160; c.g.updateMatrixWorld(true); }
+    ship.updateMatrixWorld(true);
+    // lights: lamp heads, car head/tail lights, ship lights, city
+    glow.begin();
+    for (const h of lampHeads) { h.getWorldPosition(_v); if (_v.y < 0.5) continue; glow.add(_v.x, _v.y - 0.05, _v.z, 1.3, 1, 0.78, 0.5, 0.5); }
+    for (const c of cars) { if (!c.g.visible) continue; for (const [lx, r, g2, b, sz, a] of [[CLEN / 2 + 0.02, 1, 0.95, 0.8, 0.6, 0.85], [-CLEN / 2 - 0.02, 1, 0.12, 0.08, 0.22, 0.7]]) for (const lz of [-0.17, 0.17]) { _v.set(lx, 0.22, lz); c.g.localToWorld(_v); glow.add(_v.x, _v.y, _v.z, sz, r, g2, b, a); }
+      if (c.first && open) { _v.set(CLEN / 2 + 1.6, -0.2, 0); c.g.localToWorld(_v); glow.add(_v.x, _v.y, _v.z, 1.3, 1, 0.95, 0.8, 0.16); } } // headlight beams into the gap
+    if (ship.visible) for (const [p, r, g2, b, sz] of shipLights) { _v.copy(p); ship.localToWorld(_v); if (_v.y < 0.2) continue; glow.add(_v.x, _v.y, _v.z, sz, r, g2, b, 0.85 * (1 - smooth(SINK0 + 3, SINK0 + 7, s))); }
+    for (const [cx, cy, cz, sz, ph] of city) glow.add(cx, cy, cz, sz * 1.6, 1, 0.75 + 0.15 * ph, 0.45, 0.3 + 0.25 * ph);
+    glow.end();
+  };
+  scene.fog.near *= 1.5; scene.fog.far *= 1.5;
+  if (TIME === 'night') { const moon = new THREE.DirectionalLight(0xa8b8e0, 1.0); moon.position.set(-40, 60, 50); scene.add(moon); scene.add(new THREE.AmbientLight(0x8090b0, 0.4)); }
 } else if (HS.type === 'bridge' && HS.girders) {
   // hero.girders (added 2026-12-23, Tay Bridge 1879): long single-track railway bridge across a wide estuary at night.
   // Low spans (girders under the deck, brick piers) at both ends; in the middle the "high girders": lattice through-trusses the
@@ -1059,7 +1243,11 @@ if (SETTING === 'mountain') {
     const x = -BR.NS - 16 - rnd() * 70, z = -80 + rnd() * 110; if (Math.abs(z) < BR.BW + 4 || (z > -4 && x > -BR.NS - 45)) continue;
     addBuilding(x, z, 3 + rnd() * 5, 3 + rnd() * 5, 3 + rnd() * 7);
   }
-  if (!BR.rail) for (let i = 0; i < 130; i++) {
+  if (BR.road) { // road bridge: Hobart on the west shore, houses along the east shore, none on the headland in front of the cameras
+    for (let i = 0; i < 90; i++) { const x = -BR.AX - 8 - rnd() * 70, z = -120 + rnd() * 190; if (Math.abs(z) < BR.BW + 4) continue; addBuilding(x, z, 3 + rnd() * 5, 3 + rnd() * 5, 3 + rnd() * 9); }
+    for (let i = 0; i < 40; i++) { const x = BR.AX + 8 + rnd() * 50, z = -110 + rnd() * 105; if (Math.abs(z) < BR.BW + 4) continue; addBuilding(x, z, 3 + rnd() * 4, 3 + rnd() * 4, 2.5 + rnd() * 4); }
+  }
+  if (!BR.rail && !BR.road) for (let i = 0; i < 130; i++) {
     const sd = rnd() < 0.5 ? -1 : 1, x = sd * (BR.RIVER + 6 + rnd() * 60), z = (rnd() - 0.5) * 200;
     if (Math.abs(z) < BR.BW + 3 || (sd === -1 && z > 0 && z < 70 && Math.abs(x) < BR.RIVER + 30)) continue;
     addBuilding(x, z, 3 + rnd() * 5, 3 + rnd() * 5, 3 + rnd() * 6);
@@ -1246,6 +1434,7 @@ if (CR && (CR.count ?? 30) > 0) {
     else {
       if (hero.shore && CR.where === 'shore') { const SH = hero.shore; x = SH.x - 0.9 - rnd() * 3; z = SH.z + 1.5 + rnd() * 4.5; y = SH.top; } // hero.shore: watchers on the rocky headland by the wreck
       else if (hero.airboat && CR.where === 'airboat') { const AB = hero.airboat, a = AB.g.rotation.y, lx = lerp(-0.3, 1.3, N > 1 ? i / (N - 1) : 0.5), lz = (HR(i, 7) - 0.5) * 0.9; x = AB.x + lx * Math.cos(a) + lz * Math.sin(a); z = AB.z - lx * Math.sin(a) + lz * Math.cos(a); y = 0.3; } // airboat (hero.type plane): figures stand on the boat
+      else if (hero.bridge?.road) { const [hx, hz, lt] = hero.bridge.headland; const cw = spec.crowd?.at || [40, 34]; x = Math.max(hx + 1.5, cw[0] + (rnd() - 0.5) * 6); z = Math.max(hz + 1.5, cw[1] + (rnd() - 0.5) * 7); y = lt; } // road bridge: watchers on the park headland downstream
       else if (hero.bridge?.girders) { const d = 13 + rnd() * 8; x = -hero.bridge.NS - 16 + 0.87 * d + (rnd() - 0.5) * 3; z = 36 - 0.49 * d + (rnd() - 0.5) * 6; x = Math.min(x, -hero.bridge.NS - 1.5); } // girders: watchers on the north shore, in front of the hook/impact cameras
       else if (hero.bridge?.rail) { const d = 16 + rnd() * 9; x = -hero.bridge.RIVER - 26 + 0.87 * d + (rnd() - 0.5) * 2; z = 31 - 0.49 * d + (rnd() - 0.5) * 5; x = Math.min(x, -hero.bridge.RIVER - 1.5); } // rail bridge: a few people on the near bank by the line
       else if (hero.bridge) { x = -(hero.bridge.RIVER + 4.5 + rnd() * 14); z = 6 + rnd() * 24; } // watchers on the near river bank
@@ -1494,6 +1683,8 @@ function setWorld(s) {
           SMOKE.add(hx + Math.cos(th) * vh * age, y, hz + Math.sin(th) * vh * age, 0.5 + u * 1.6, 0.9, 0.93, 0.95, 0.45 * (1 - u));
         }
       }
+    } else if (fx.type === 'strike') { // ship into the piers (hero.road): a hard jolt at the hit, a second when the spans land
+      if (se >= 0) { shake = Math.max(shake, 0.24 * Math.exp(-se * 1.6) + 0.12 * Math.exp(-Math.abs(se - 1.1) * 4)); flash = Math.max(flash, 0.1 * Math.exp(-se * 10)); }
     } else if (fx.type === 'gale') { // girders blown over (hero.girders): a rumble as they go, a jolt when they hit the water
       if (se > 0) shake = Math.max(shake, 0.06 * smooth(0, 0.6, se) * Math.exp(-se * 0.25) + 0.12 * Math.exp(-Math.abs(se - 2.1) * 3));
     } else if (fx.type === 'lahar') {
@@ -1651,7 +1842,7 @@ function drawLines(name, t, y0, size = 96, gap = 150, opt = {}) {
 
 // ---------- audio cues ----------
 const cues = []; const cue = (name, t, type, extra = {}) => cues.push({ t: +(SD[name].start + t).toFixed(3), type, ...extra });
-const FX_CUE = { crash: ['burst', 'roar'], cyclone: ['roar', 'creak'], fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], gale: ['creak', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
+const FX_CUE = { crash: ['burst', 'roar'], cyclone: ['roar', 'creak'], fire: ['ignite', 'crackle'], explosion: ['burst', 'roar'], collapse: ['burst', 'roar'], flood: ['burst', 'roar'], lahar: ['roar', 'burst'], gale: ['creak', 'roar'], strike: ['burst', 'creak', 'roar'], sink: ['roar', 'creak'], ram: ['burst', 'creak'] };
 function fxCues(name, s0, dur) {
   for (const fx of EFFECTS) {
     const tAt = fx.at - s0; const types = FX_CUE[fx.type] || [];
@@ -1732,6 +1923,18 @@ if (hero.bridge?.girders) { // high girders (gale): cameras from the north shore
     impact: (t, sh) => ({ pos: [-B.NS - 19 + t * 0.4 + sh * Math.sin(t * 50), 2.8 + sh * Math.sin(t * 41), 40 - t * 0.3], look: [4, 11.5, 0], fov: 38 }),
   });
 }
+if (hero.bridge?.road) { // road bridge (strike): hook/impact from the headland downstream; impact cuts to the broken edge behind the first stopped car
+  const B = hero.bridge, HC = spec.hook_cam || {}, IC = spec.impact_cam || {}, SH = B.ship;
+  const cutT = spec.impact_cut ?? ((lineT.impact?.[spec.impact_cut_line ?? 1]?.t ?? 3.5) - 0.12);
+  Object.assign(CAM, {
+    hook: (t, sh) => ({ pos: [(HC.pos?.[0] ?? 50) - t * 0.3 + sh * Math.sin(t * 61), (HC.pos?.[1] ?? 9) + sh * Math.sin(t * 47), (HC.pos?.[2] ?? 56) - t * 0.3], look: [...(HC.look_at || [22, 4.5, -1])].map((v, i) => v + (i === 1 ? sh * 2 * Math.sin(t * 37) : 0)), fov: HC.fov ?? 40 }),
+    setup: t => ({ pos: [75 - t * 1.4, 36 - t * 0.3, 82], look: [0, 6, -10], fov: 50 }),
+    detail: t => { const p = SH.position; return { pos: [p.x + 7 - t * 0.2, 4.2, p.z - 15 + t * 0.4], look: [p.x - 1, 3.5, p.z + 14], fov: 46 }; },
+    buildup: t => ({ pos: [-24 + t * 1.3, B.deckY(-24 + t * 1.3) + 1.1, -0.9], look: [30, B.deckY(30) + 0.4, -0.9], fov: 50 }),
+    impact: (t, sh) => { if (t < cutT) return { pos: [(IC.pos?.[0] ?? 44) - t * 0.3 + sh * Math.sin(t * 50), (IC.pos?.[1] ?? 6.5) + sh * Math.sin(t * 41), (IC.pos?.[2] ?? 42) - t * 0.4], look: IC.look_at || [23, 4, -1], fov: IC.fov ?? 50 };
+      const u = t - cutT, ex = B.E1 - (IC.edge_back ?? 3.6); return { pos: [ex + u * 0.1 + 0.3 * sh * Math.sin(t * 50), B.deckY(ex) + (IC.edge_up ?? 2.2), IC.edge_z ?? -2.7], look: [B.E1 + (IC.edge_ahead ?? 12), B.deckY(B.E1) - (IC.edge_down ?? 3.6), 0.3], fov: IC.edge_fov ?? 52 }; },
+  });
+}
 if (hero.plane) { // plane (crash): hook from ahead of the slide with the airboat in front, calm shots around the plane at altitude
   const PL = hero.plane, P = PL.P_CALM, L = PL.L, HC = spec.hook_cam || {}, IC = spec.impact_cam || {};
   const pos = (s) => { const p = PL.pieces[1].outer.position; return p; };
@@ -1749,7 +1952,7 @@ if (HS.type === 'ship' && (spec.hook_cam?.pos || spec.impact_cam?.pos)) { // shi
   if (IC.pos) CAM.impact = (t, sh) => ({ pos: [IC.pos[0] + t * 0.3 + sh * Math.sin(t * 50), IC.pos[1] + sh * Math.sin(t * 41), IC.pos[2] - t * 0.4], look: IC.look_at || [0, 2, 0], fov: IC.fov ?? 50 });
 }
 const GRADE = { hook: 'contrast(1.1) saturate(1.0)', setup: 'contrast(1.06) saturate(0.92)', detail: 'contrast(1.08) saturate(0.95)', buildup: 'contrast(1.1) saturate(0.7) brightness(0.55) sepia(0.3)', impact: 'contrast(1.1) saturate(1.0)' };
-const ACCENT_BG = { crash: ['#0b1016', '#020305'], cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], gale: ['#0a1016', '#020406'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
+const ACCENT_BG = { crash: ['#0b1016', '#020305'], cyclone: ['#0a1319', '#020406'], fire: ['#1c0703', '#050101'], explosion: ['#1a0c03', '#050201'], flood: ['#03121a', '#010407'], lahar: ['#140f0a', '#040302'], gale: ['#0a1016', '#020406'], strike: ['#04101a', '#010306'], collapse: ['#141414', '#040404'], sink: ['#04101a', '#010306'], ram: ['#04101a', '#010306'] }[mainFx] || ['#1a0a03', '#050201'];
 
 function drawCover(t) {
   if (!COV || t < COV.t || t > COV.end) return;
@@ -1831,7 +2034,7 @@ function frame(si, t, fno) {
   } else if (sc === 'toll') {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, ACCENT_BG[0]); g.addColorStop(1, ACCENT_BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // drifting ash / bubbles
-    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (['flood', 'lahar', 'sink', 'ram'].includes(mainFx) ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); for (let i = 0; i < 90; i++) { const sp = 40 + HR(i, 81) * 90, x = (HR(i, 82) * W + Math.sin(t * 0.8 + i) * 20), y = ((HR(i, 83) * H + (['flood', 'lahar', 'sink', 'ram', 'strike'].includes(mainFx) ? -1 : 1) * sp * t) % H + H) % H; ctx.globalAlpha = 0.15 + 0.35 * HR(i, 84); ctx.fillStyle = mainFx === 'fire' || mainFx === 'explosion' ? (HR(i, 85) < 0.3 ? '#ff8a3a' : '#9a8f86') : '#9fb6c2'; ctx.beginPath(); ctx.arc(x, y, 2 + HR(i, 86) * 4, 0, 7); ctx.fill(); } ctx.restore();
     const ctaT = D - CTA;
     if (t < ctaT) {
       const T = SC.toll; const n = Math.round((T.number || 0) * easeOut(clamp((t - 0.2) / 1.0)));

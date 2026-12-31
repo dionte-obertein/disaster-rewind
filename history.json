@@ -439,5 +439,18 @@
   "cover": "TWO VALVES. / WRONG ORDER.",
   "crowd": "watch, modern (20 far down the street, gap 12, no dresses)",
   "sound": "none / gasps"
+ },
+ {
+  "event": "Tasman Bridge disaster, Hobart, Tasmania (1975)",
+  "event_date": "1975-01-05",
+  "slug": "2027-01-05-tasman-bridge",
+  "post_date": "2027-01-05",
+  "status": "scheduled",
+  "theme": "One tiny mistake",
+  "hook_type": "direct address",
+  "ending": "could it happen today (modern tie-in)",
+  "cover": "THE ROAD / JUST ENDED",
+  "crowd": "watch, modern (10 on the east-shore headland)",
+  "sound": "none / gasps"
  }
 ]
