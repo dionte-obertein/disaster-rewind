@@ -4,21 +4,13 @@
  "voice_settings": {},
  "lines": [
   {
-   "id": "4761904e584f9083",
-   "text": "You're driving across this bridge at night."
+   "id": "4c12575d01791ab3",
+   "text": "The crash was only the start."
   },
   {
-   "id": "afdb996e91934270",
-   "text": "Then the road is just... gone."
-  },
-  {
-   "id": "35f91c3bbba6deb7",
-   "text": "It hit two piers. A hundred twenty-seven metres of road fell."
-  },
-  {
-   "id": "f7c80da9c55da80e",
-   "text": "Could it happen today? It did. Baltimore, twenty twenty-four."
+   "id": "fd270c38f0bcb9cd",
+   "text": "Two more stopped, wheels over the edge."
   }
  ],
- "requested_at": 1798714996.120032
+ "requested_at": 1798715048.154939
 }
