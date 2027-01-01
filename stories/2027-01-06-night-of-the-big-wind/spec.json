@@ -1,0 +1,217 @@
+{
+  "slug": "2027-01-06-night-of-the-big-wind",
+  "event": "The Night of the Big Wind, Ireland",
+  "event_date": "1839-01-06",
+  "theme": "One tiny mistake (off-theme pick)",
+  "hook_type": "open loop",
+  "ending": "seamless loop",
+  "hook_label": "IRELAND, 1839",
+  "pin": {
+    "place": "IRELAND",
+    "date": "JAN 6, 1839"
+  },
+  "date_label": "SUNDAY, JAN 6, 1839",
+  "cover": {
+    "text": "THE STORM THAT / *PROVED YOUR AGE*",
+    "sub": "IRELAND, 1839",
+    "line": 0,
+    "offset": 1.4,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "night",
+    "ground": "cobble",
+    "water": "none",
+    "rain": true
+  },
+  "hero": {
+    "type": "building",
+    "w": 12,
+    "d": 8,
+    "h": 5.5,
+    "color": "#9a968c",
+    "style": "stone"
+  },
+  "effects": [
+    {
+      "type": "cyclone",
+      "at": 0,
+      "pre": 0.3,
+      "walls": 0.35,
+      "roof": "slate",
+      "flora": "bare",
+      "uproot": 0.4
+    }
+  ],
+  "hook_s0": 0.9,
+  "impact_s0": 0.6,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 22,
+    "mode": "flee",
+    "era": "old",
+    "gap": 2,
+    "hide_dist": 7.5
+  },
+  "sound": {
+    "calm": "none",
+    "panic": "screams"
+  },
+  "hook_cam": {
+    "dist": 1.5,
+    "look": 2.2,
+    "height": 2.4
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "One night of wind became proof of your age."
+      },
+      {
+        "say": "The strangest part came seventy years later.",
+        "cap": "THE STRANGEST PART / CAME *70 YEARS* LATER"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does a storm become a birth certificate?",
+        "cap": "HOW DOES A STORM BECOME / A *BIRTH CERTIFICATE*?"
+      }
+    ],
+    "setup": {
+      "title": "THE NIGHT OF THE *BIG WIND*",
+      "lines": [
+        {
+          "say": "Ireland, January sixth, eighteen thirty-nine.",
+          "cap": "*IRELAND* / JAN 6, 1839"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Folklore said Judgment Day would come on that very day.",
+        "cap": "FOLKLORE SAID / *JUDGMENT DAY*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "MIDNIGHT",
+        "top": "SUNDAY NIGHT"
+      },
+      "lines": [
+        {
+          "say": "By midnight, the wind was hurricane force.",
+          "cap": "*HURRICANE* FORCE"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Roofs tore off. Thousands of trees came down.",
+        "cap": "ROOFS TORE OFF. / *TREES CAME DOWN*"
+      },
+      {
+        "say": "Ships were wrecked. Scores of people died.",
+        "cap": "SHIPS *WRECKED*"
+      }
+    ],
+    "toll": {
+      "number": 70,
+      "label": "YEARS LATER",
+      "sub": "A PENSION FOR THE OVER-70s",
+      "lines": [
+        {
+          "say": "Seventy years later, with few birth records, pension officials asked:",
+          "cap": "NO BIRTH RECORDS? / *PENSION* OFFICIALS ASKED:"
+        },
+        {
+          "say": "Do you remember the Night of the Big Wind?",
+          "cap": "DO YOU REMEMBER THE / *NIGHT OF THE BIG WIND*?"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Night of the Big Wind, January 6, 1839: a day after snow, Ireland woke to an eerily warm, still Sunday, the Feast of the Epiphany, the day Irish folklore said Judgment Day would come. That evening the wind rose, and by around midnight it was blowing at hurricane force until dawn, tearing off roofs, knocking down houses and chimneys, uprooting thousands of trees and wrecking dozens of ships. Estimates of the dead range from around a hundred to several hundred, many of them at sea. Seventy years later, when Britain's new old-age pension reached Ireland in 1909, many applicants had no birth record, so officials asked whether they remembered the Night of the Big Wind. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #ireland #storm"
+  },
+  "fact_check": [
+    {
+      "claim": "The storm struck Ireland on Sunday night, 6 January 1839 (into the 7th)",
+      "sources": [
+        "Wikipedia, Night of the Big Wind (began afternoon of 6 January 1839)",
+        "Atlas Obscura, 'The Night of the Big Wind' (Sunday, January 6, 1839)",
+        "Irish Times, 'The calm before the Big Wind of 1839 was particularly eerie' (6-7 January 1839, rain from 3pm on the Sunday)",
+        "RTE Brainstorm 2025, Irish storms history (January 6th and 7th, 1839)"
+      ]
+    },
+    {
+      "claim": "Snow fell the night before; the morning of the 6th was unusually warm and still/calm",
+      "sources": [
+        "Wikipedia (heavy snow night of 5 January; 'complete calm' and warm front on the morning of the 6th)",
+        "Irish Times 'calm before' (previous day brought the first snowfall; Sunday morning unusually warm and still)",
+        "Atlas Obscura (snow fell the night before; temperatures rose)"
+      ]
+    },
+    {
+      "claim": "6 January was the Epiphany; folklore/belief that Judgment Day would come, many thought the end had come",
+      "sources": [
+        "Wikipedia (folklore held Judgment Day would fall on the Feast of the Epiphany, 6 January)",
+        "Atlas Obscura (storm fell on Epiphany, many blamed God)",
+        "Irish Times 'calm before' and 'A night to remember' (many saw it as the Day of Judgment)"
+      ]
+    },
+    {
+      "claim": "Hurricane-force winds by around midnight, lasting till dawn",
+      "sources": [
+        "Wikipedia (hurricane force by midnight)",
+        "Atlas Obscura (hurricane strength by midnight, blew until about 5 a.m.)",
+        "Irish Times (full cyclone by 10pm, lasting until 6am)"
+      ]
+    },
+    {
+      "claim": "Roofs torn off / houses destroyed",
+      "sources": [
+        "Atlas Obscura (roofs torn off, many stone houses blown down)",
+        "Irish Times (thousands of cabins destroyed; 4,846 chimneys)",
+        "Irish Times 'A night to remember' (houses destroyed, Dublin like 'a sacked city')"
+      ]
+    },
+    {
+      "claim": "Thousands of trees came down",
+      "sources": [
+        "Atlas Obscura (thousands of trees uprooted)",
+        "Irish Times 'calm before' (nearly 20,000 trees lost at Ballinasloe, about 60,000 at Seaforde)",
+        "Irish Times 'A night to remember' (Phoenix Park elm avenue levelled)"
+      ]
+    },
+    {
+      "claim": "Dozens of ships wrecked",
+      "sources": [
+        "Wikipedia (42 ships wrecked)",
+        "Atlas Obscura (dozens of ships destroyed)"
+      ]
+    },
+    {
+      "claim": "'Scores of people died' (softened: estimates range from 90-150 up to 300-800)",
+      "sources": [
+        "Atlas Obscura (later estimates 90-150)",
+        "Irish Times 'A night to remember' (more than a hundred)",
+        "Wikipedia (250 to 300)",
+        "Irish Times 'calm before' (300 to 800)"
+      ]
+    },
+    {
+      "claim": "About seventy years later (Act of 1908, pensions paid from January 1909) an old-age pension for people over 70; few Irish births were registered, so applicants were asked if they remembered the Night of the Big Wind",
+      "sources": [
+        "Wikipedia (Old Age Pensions Act 1908, over-70s, no birth registration for many before 1863, question used to prove age)",
+        "Irish Times 'calm before' (Act in force January 1909, 70 years later; births rarely registered before 1865; applicants who remembered the Big Wind accepted)",
+        "Atlas Obscura (1909 pension for over-70s; officials asked them to recall the Night of the Big Wind)"
+      ]
+    },
+    {
+      "claim": "Cut/softened: no death number on screen (sources range 90 to 800); 'over 100 mph' gusts and 918 hPa (Wikipedia only) not used; Dublin 'a fifth to a quarter of houses damaged' (Wikipedia only) not used; 4,846 chimneys (one source) not used; 'Fires raced' cut (only regional reports); pension said 'for people over seventy' (the Act also had income and character conditions)",
+      "sources": []
+    }
+  ]
+}

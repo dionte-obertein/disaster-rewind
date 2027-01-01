@@ -192,15 +192,19 @@ const chimMat = new THREE.MeshStandardMaterial({ color: 0x5a3a2c, roughness: 0.9
 // effect 'cyclone' (added 2026-12-20): every roof gets a corrugated-iron sheet roof that the wind tears off and carries away (+x = downwind)
 const CYC = EFFECTS.find(e => e.type === 'cyclone');
 const tinTex = canvasTex(256, 64, (g, w, h) => { for (let x = 0; x < w; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, '#6d7377'); gr.addColorStop(0.5, '#c4c9cc'); gr.addColorStop(1, '#6d7377'); g.fillStyle = gr; g.fillRect(x, 0, 8, h); } g.fillStyle = 'rgba(120,70,40,0.18)'; for (let i = 0; i < 40; i++) g.fillRect(rnd() * w, rnd() * h, 6 + rnd() * 20, 2 + rnd() * 6); });
-const tinMat = new THREE.MeshStandardMaterial({ map: tinTex, color: 0xb8bcbe, roughness: 0.45, metalness: 0.55, side: THREE.DoubleSide });
-if (TIME === 'night') { tinMat.emissive = new THREE.Color(0x3a4046); tinMat.emissiveMap = tinTex; tinMat.emissiveIntensity = 0.8; }
+// CYC.roof: 'tin' (default, corrugated iron) | 'slate' (added 2027-01-06: 1800s slate roofs; chimneys stay, the wind strips the slates off in pieces)
+const SLATE = CYC?.roof === 'slate';
+const slateTex = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#3c434b'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) for (let x = (y / 8 % 2) * 8; x < w; x += 16) { const v = 52 + rnd() * 26 | 0; g.fillStyle = `rgb(${v},${v + 6},${v + 14})`; g.fillRect(x + 1, y + 1, 14, 6); } });
+const tinMat = SLATE ? new THREE.MeshStandardMaterial({ map: slateTex, color: 0x9aa3ad, roughness: 0.7, metalness: 0.1, side: THREE.DoubleSide })
+  : new THREE.MeshStandardMaterial({ map: tinTex, color: 0xb8bcbe, roughness: 0.45, metalness: 0.55, side: THREE.DoubleSide });
+if (TIME === 'night') { tinMat.emissive = new THREE.Color(SLATE ? 0x5a6470 : 0x3a4046); tinMat.emissiveMap = SLATE ? slateTex : tinTex; tinMat.emissiveIntensity = SLATE ? 1.5 : 0.8; }
 const cycRoofs = []; // { m, x, y, z, rz, delay, r1, r2, r3 }
 function addTinRoof(x, z, w, d, h, delay) {
-  const n = Math.max(1, Math.round(w / 2.2)), sw = (w + 0.4) / n;
-  for (let i = 0; i < n; i++) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(sw * 0.98, 0.07, d + 0.4), tinMat); m.castShadow = true;
-    const xx = x - (w + 0.4) / 2 + sw * (i + 0.5); m.position.set(xx, h + 0.32, z); scene.add(m);
-    cycRoofs.push({ m, x: xx, y: h + 0.32, z, delay: delay + i * (0.12 + rnd() * 0.2), r1: rnd(), r2: rnd(), r3: rnd() });
+  const n = Math.max(1, Math.round(w / (SLATE ? 1.1 : 2.2))), sw = (w + 0.4) / n, nd = SLATE ? 3 : 1, sd = (d + 0.4) / nd;
+  for (let i = 0; i < n; i++) for (let j = 0; j < nd; j++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sw * 0.98, 0.07, sd * 0.98), tinMat); m.castShadow = true;
+    const xx = x - (w + 0.4) / 2 + sw * (i + 0.5), zz = z - (d + 0.4) / 2 + sd * (j + 0.5); m.position.set(xx, h + 0.32, zz); scene.add(m);
+    cycRoofs.push({ m, x: xx, y: h + 0.32, z: zz, delay: delay + i * (0.12 + rnd() * 0.2) + j * rnd() * 0.5, r1: rnd(), r2: rnd(), r3: rnd() });
   }
 }
 function addBuilding(x, z, w, d, h) {
@@ -212,7 +216,7 @@ function addBuilding(x, z, w, d, h) {
   const c = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.3, d + 0.35), corniceMat); c.position.set(x, h + 0.05, z); c.castShadow = true; scene.add(c);
   const c2 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.12, d + 0.18), corniceMat); c2.position.set(x, h - 0.25, z); scene.add(c2);
   const top = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.05, d - 0.1), roofMat); top.position.set(x, h + 0.22, z); scene.add(top);
-  const nc = CYC ? 0 : rnd() < 0.7 ? 1 + (rnd() * 2 | 0) : 0;
+  const nc = CYC && !SLATE ? 0 : rnd() < 0.7 ? 1 + (rnd() * 2 | 0) : 0;
   for (let k = 0; k < nc; k++) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1 + rnd() * 0.8, 0.45), chimMat); ch.position.set(x + (rnd() - 0.5) * (w - 1), h + 0.6, z + (rnd() - 0.5) * (d - 1)); ch.castShadow = true; scene.add(ch); }
   if (!ERA_OLD && rnd() < 0.25 && h > 4 && !CYC) { const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.2, 12), new THREE.MeshStandardMaterial({ color: 0x6b5340, roughness: 0.9 })); tk.position.set(x + (rnd() - 0.5) * (w - 2), h + 1.4, z); tk.castShadow = true; scene.add(tk); }
   if (CYC && Math.hypot(x, z) < 70 && rnd() < 0.85) addTinRoof(x, z, w, d, h, 0.3 + rnd() * 7 + Math.max(0, x + 40) * 0.02);
@@ -1508,10 +1512,23 @@ if (CYC) {
     const fronds = []; for (let k = 0; k < 9; k++) { const a = new THREE.Group(); a.rotation.y = k / 9 * 6.283 + rnd() * 0.3; crown.add(a); const f = new THREE.Mesh(fGeo, frondMat); f.rotation.x = 1.0 + rnd() * 0.3; f.castShadow = true; a.add(f); fronds.push({ a, f, base: f.rotation.x, ay: a.rotation.y }); }
     cyc.palms.push({ root, segs, crown, fronds, ph: rnd() * 6.283 });
   };
+  // CYC.flora: 'palm' (default) | 'bare' (added 2027-01-06: leafless winter trees; CYC.uproot = share blown over downwind after the hit, default 0.35)
+  const barkMat = new THREE.MeshStandardMaterial({ color: 0x3b3129, roughness: 1 });
+  const addBare = (x, z) => {
+    const root = new THREE.Group(); root.position.set(x, 0, z); scene.add(root);
+    const segs = []; let parent = root; const n = 4, L = 1.2 + rnd() * 0.5;
+    for (let i = 0; i < n; i++) { const g = new THREE.Group(); g.position.y = i ? L : 0; parent.add(g); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.2 - i * 0.04, 0.26 - i * 0.04, L, 7), barkMat); m.position.y = L / 2; m.castShadow = true; g.add(m); segs.push(g);
+      if (i >= 1) for (let b = 0; b < 3; b++) { const br = new THREE.Group(); br.position.y = L * (0.3 + rnd() * 0.6); br.rotation.y = rnd() * 6.283; br.rotation.z = 0.6 + rnd() * 0.5; g.add(br); const bl = 0.9 + rnd() * 0.9 - i * 0.15; const bm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.08, bl, 5), barkMat); bm.position.y = bl / 2; bm.castShadow = true; br.add(bm);
+        const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, bl * 0.6, 4), barkMat); tw.position.y = bl * 0.85; tw.rotation.z = -0.5 + rnd(); br.add(tw); }
+      parent = g; }
+    const crown = new THREE.Group(); crown.position.y = L; parent.add(crown);
+    cyc.palms.push({ root, segs, crown, fronds: [], ph: rnd() * 6.283, fall: rnd() < (CYC.uproot ?? 0.35) ? 1.5 + rnd() * 7 : -1, fr: rnd() });
+  };
+  const BARE = CYC.flora === 'bare'; const addTree = BARE ? addBare : addPalm;
   const AVc = hero.R + 4;
-  for (let z = AVc + 1; z < 72; z += 7 + rnd() * 3) for (const sd of [-1, 1]) if (rnd() < 0.8) addPalm(sd * (4.3 + rnd() * 0.3), z + rnd() * 2);
-  for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = hero.R + 6 + rnd() * 34, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > AVc - 2 && Math.abs(x) < 10) continue; addPalm(x, z); }
-  const SN = 150, sheets = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.05, 0.85), tinMat, SN); sheets.castShadow = true; scene.add(sheets);
+  for (let z = AVc + 1; z < 72; z += 7 + rnd() * 3) for (const sd of [-1, 1]) if (rnd() < 0.8) addTree(sd * (4.3 + rnd() * 0.3), z + rnd() * 2);
+  for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = hero.R + 6 + rnd() * 34, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > AVc - 2 && Math.abs(x) < 10) continue; addTree(x, z); }
+  const SN = SLATE ? 220 : 150, sheets = new THREE.InstancedMesh(SLATE ? new THREE.BoxGeometry(0.55, 0.04, 0.32) : new THREE.BoxGeometry(1.5, 0.05, 0.85), tinMat, SN); sheets.castShadow = true; scene.add(sheets);
   const dm = new THREE.Object3D();
   cyc.update = (s) => {
     const se = s - CYC.at, k = smooth(-0.5, 1.5, se), pre = CYC.pre ?? 0.3, wind = Math.max(pre, k);
@@ -1519,6 +1536,7 @@ if (CYC) {
     for (const p of cyc.palms) {
       const bend = 0.06 + wind * (0.45 + 0.2 * gust) + 0.05 * Math.sin(IDLE_T * 3 + p.ph);
       p.segs.forEach((g, i) => { g.rotation.z = -bend / p.segs.length * (0.6 + i * 0.25); });
+      if (p.fall !== undefined) { const ft = p.fall < 0 ? 0 : se - p.fall; const fk = ft <= 0 ? 0 : Math.min(1, ft * ft * 0.9); p.root.rotation.z = -1.42 * fk - (fk >= 1 ? 0 : 0); p.root.rotation.y = fk * (p.fr - 0.5) * 0.6; if (fk >= 1) p.segs.forEach(g => { g.rotation.z *= 0.15; }); }
       for (const f of p.fronds) { const toward = Math.cos(f.ay - Math.PI / 2); // fronds facing upwind fold over the crown, all stream downwind
         f.f.rotation.x = f.base + wind * (0.4 - 0.9 * toward) + 0.12 * Math.sin(IDLE_T * 9 + f.ay * 3 + p.ph) * (0.3 + wind); }
     }

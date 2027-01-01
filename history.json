@@ -452,5 +452,18 @@
   "cover": "THE ROAD / JUST ENDED",
   "crowd": "watch, modern (10 on the east-shore headland)",
   "sound": "none / gasps"
+ },
+ {
+  "event": "The Night of the Big Wind, Ireland (1839)",
+  "event_date": "1839-01-06",
+  "slug": "2027-01-06-night-of-the-big-wind",
+  "post_date": "2027-01-06",
+  "status": "scheduled",
+  "theme": "One tiny mistake (off-theme pick: Nature's fury)",
+  "hook_type": "open loop",
+  "ending": "seamless loop",
+  "cover": "THE STORM THAT / PROVED YOUR AGE",
+  "crowd": "flee, old (22 on a cobbled night street)",
+  "sound": "none / screams + storm wind and rain"
  }
 ]
