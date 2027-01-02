@@ -1175,6 +1175,33 @@ if (HS.type === 'tank' && HS.sphere) {
     awning = new THREE.Mesh(new THREE.BoxGeometry(sw * 0.9, 0.25, 1.4), new THREE.MeshStandardMaterial({ color: 0x3a1d16, roughness: 0.7 }));
     awning.position.set(0, sign.position.y - 1.0, d / 2 + 0.7); awning.castShadow = true; scene.add(awning);
   }
+  // hero.mine (added 2027-01-07): 1890s coal mine. The building is the wooden shaft house; a tall timber headframe
+  // (four raked legs, cross braces, back-brace legs, sheave wheels, hoist ropes) rises out of its roof over the shaft,
+  // with a black coal tipple heap beside it. Pair with an `explosion` + `dust: true` (the blast comes up the shaft).
+  if (HS.mine) {
+    const timber = new THREE.MeshStandardMaterial({ color: HS.frame_color || 0x4a3626, roughness: 0.95 });
+    const fh = HS.frame_h || ht + 11, top = 1.0, base = 2.4;
+    const beam = (a, b, t) => { const v = new THREE.Vector3().subVectors(b, a), L = v.length(); const m = new THREE.Mesh(new THREE.BoxGeometry(t, L, t), timber);
+      m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); m.castShadow = true; scene.add(m); return m; };
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    for (const [sx, sz] of corners) beam(V(sx * base, ht - 0.3, sz * base), V(sx * top, fh, sz * top), 0.42);
+    for (let k = 0; k <= 4; k++) { const y = ht + 0.8 + (fh - ht - 0.8) * k / 4, r = lerp(base, top, (y - ht + 0.3) / (fh - ht + 0.3));
+      for (let i = 0; i < 4; i++) { const [ax, az] = corners[i], [bx, bz] = corners[(i + 1) % 4]; beam(V(ax * r, y, az * r), V(bx * r, y, bz * r), 0.26); }
+      if (k < 4) { const y2 = ht + 0.8 + (fh - ht - 0.8) * (k + 1) / 4, r2 = lerp(base, top, (y2 - ht + 0.3) / (fh - ht + 0.3));
+        beam(V(-r, y, r + 0.02), V(r2, y2, r2 + 0.02), 0.18); beam(V(r, y, -r - 0.02), V(-r2, y2, -r2 - 0.02), 0.18); } }
+    // back-brace legs down to the ground behind the shaft house (toward the hoist engine)
+    for (const sx of [-1, 1]) beam(V(sx * top, fh - 0.4, -top), V(sx * 2.2, 0, -d / 2 - 7), 0.4);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(top * 2 + 1.2, 0.5, top * 2 + 1.2), timber); cap.position.set(0, fh + 0.2, 0); cap.castShadow = true; scene.add(cap);
+    const iron = new THREE.MeshStandardMaterial({ color: 0x2a2b2d, roughness: 0.5, metalness: 0.6 });
+    for (const sx of [-0.55, 0.55]) { const wh = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.16, 8, 32), iron); wh.position.set(sx, fh + 1.6, 0); wh.rotation.y = Math.PI / 2; scene.add(wh);
+      for (let j = 0; j < 3; j++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3.3, 0.09), iron); sp.position.copy(wh.position); sp.rotation.set(j * Math.PI / 3, Math.PI / 2, 0); scene.add(sp); }
+      beam(V(sx, fh + 1.6, 1.7), V(sx, ht - 0.2, 1.7), 0.06); beam(V(sx, fh + 3.2, -0.2), V(sx * 3, 1.2, -d / 2 - 12), 0.06); }
+    // coal tipple heap beside the shaft house
+    const coal = new THREE.Mesh(new THREE.ConeGeometry(HS.heap_r || 5.5, HS.heap_h || 4.2, 9), new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.75, flatShading: true }));
+    coal.position.set(w / 2 + (HS.heap_r || 5.5) + 1.5, (HS.heap_h || 4.2) / 2 - 0.1, -d / 2 + 1); coal.castShadow = coal.receiveShadow = true; scene.add(coal);
+    hero.shaftTop = V(0, ht + 0.5, 0); hero.frameTop = fh;
+  }
   Object.assign(hero, { R: Math.max(w, d) / 2, Hh: ht, center: new THREE.Vector3(0, ht / 2, 0), w, d });
   // fire emitters: window spots on visible faces + roof
   for (let ix = 0; ix < nx * 2; ix++) for (let iy = 0; iy < ny * 2; iy++) {
@@ -1615,10 +1642,13 @@ function setWorld(s) {
         FLAME.add(x, y, z, 0.12 + HR(i, 19) * 0.12, 1, 0.55 + 0.3 * HR(i, 20), 0.2, k * (1 - u) * (0.6 + 0.4 * Math.sin(se * 20 + i)));
       }
       lightI = Math.max(lightI, Ff * 60 * dark); lightPos.push(hero.center);
-    } else if (fx.type === 'explosion' && fx.steam) {
+    } else if (fx.type === 'explosion' && (fx.steam || fx.dust)) {
       // steam: true (added 2027-01-03): a blast INSIDE the hero: blue-white flash, hard shake, a white steam column
       // venting from the roof, no fireball and no flying debris (the shell stays put; pair with hero.intact).
-      const c = fx.center ? new THREE.Vector3(...fx.center) : new THREE.Vector3(0, hero.Hh + 0.6, 0);
+      // dust: true (added 2027-01-07): the same vented blast as a coal-dust explosion coming up a mine shaft:
+      // orange flash, then a black-brown dust and smoke column (with hero.mine it vents from the shaft under the headframe).
+      const D = !!fx.dust;
+      const c = fx.center ? new THREE.Vector3(...fx.center) : (hero.shaftTop ? hero.shaftTop.clone() : new THREE.Vector3(0, hero.Hh + 0.6, 0));
       const Rb = (fx.size || 1) * Math.max(hero.R * 0.8, 4);
       if (se >= 0) {
         flash = Math.max(flash, Math.exp(-se * 7)); shake = Math.max(shake, 0.45 * Math.exp(-se * 1.4));
@@ -1627,13 +1657,16 @@ function setWorld(s) {
           const th = HR(i, 22) * 6.283, burst = Math.exp(-born * 0.9);
           const rr = (0.3 + age * 0.9) * HR(i, 23) * Rb * 0.35;
           const y = c.y + age * (9 + 7 * burst) * (0.7 + 0.5 * HR(i, 24)) - age * age * 0.6;
-          const g = 0.62 + 0.3 * HR(i, 25);
-          SMOKE.add(c.x + Math.cos(th) * rr + age * 0.9, y, c.z + Math.sin(th) * rr, Rb * (0.25 + age * 0.28), g * 0.93, g * 0.97, g, 0.75 * (1 - u) * smooth(0, 0.15, age) * (0.5 + 0.5 * burst));
+          const g = D ? 0.07 + 0.09 * HR(i, 25) + 0.35 * Math.exp(-age * 2.5) : 0.62 + 0.3 * HR(i, 25);
+          if (D) SMOKE.add(c.x + Math.cos(th) * rr + age * 0.9, y, c.z + Math.sin(th) * rr, Rb * (0.25 + age * 0.28), g * 1.15, g * 0.95, g * 0.8, 0.8 * (1 - u) * smooth(0, 0.12, age) * (0.5 + 0.5 * burst));
+          else SMOKE.add(c.x + Math.cos(th) * rr + age * 0.9, y, c.z + Math.sin(th) * rr, Rb * (0.25 + age * 0.28), g * 0.93, g * 0.97, g, 0.75 * (1 - u) * smooth(0, 0.15, age) * (0.5 + 0.5 * burst));
         }
-        for (let i = 0; i < 120; i++) { // the first instant: a hot blue-white burst out of the roof
-          const age = se - HR(i, 26) * 0.1; if (age < 0 || age > 0.9) continue; const u = age / 0.9;
+        const FL = D ? 1.7 : 0.9;
+        for (let i = 0; i < (D ? 220 : 120); i++) { // the first instant: a hot blue-white burst out of the roof (dust: an orange fireball up the headframe)
+          const age = se - HR(i, 26) * (D ? 0.35 : 0.1); if (age < 0 || age > FL) continue; const u = age / FL;
           const th = HR(i, 27) * 6.283, ph = Math.acos(lerp(0.1, 1, HR(i, 28))), dist = Rb * 0.6 * (1 - Math.exp(-age * 6)) * (0.4 + HR(i, 29));
-          FLAME.add(c.x + Math.sin(ph) * Math.cos(th) * dist, c.y + Math.cos(ph) * dist, c.z + Math.sin(ph) * Math.sin(th) * dist, Rb * 0.35 * (0.5 + u), 0.85, 0.93, 1, 0.8 * Math.pow(1 - u, 1.6));
+          if (D) { const col = u < 0.1 ? [1, 0.95, 0.8] : fireColor(clamp(u * 1.2)); FLAME.add(c.x + Math.sin(ph) * Math.cos(th) * dist * 0.7, c.y + Math.cos(ph) * dist * 1.6, c.z + Math.sin(ph) * Math.sin(th) * dist * 0.7, Rb * 0.35 * (0.5 + u), col[0], col[1], col[2], 0.85 * Math.pow(1 - u, 1.4)); }
+          else FLAME.add(c.x + Math.sin(ph) * Math.cos(th) * dist, c.y + Math.cos(ph) * dist, c.z + Math.sin(ph) * Math.sin(th) * dist, Rb * 0.35 * (0.5 + u), 0.85, 0.93, 1, 0.8 * Math.pow(1 - u, 1.6));
         }
         lightI = Math.max(lightI, 300 * Math.exp(-se * 3) * dark + 10); lightPos.push(c);
       }

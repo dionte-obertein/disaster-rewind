@@ -1,0 +1,234 @@
+{
+  "slug": "2027-01-07-krebs-mine",
+  "event": "Krebs mine explosion, Osage No. 11, Indian Territory (1892)",
+  "event_date": "1892-01-07",
+  "theme": "One tiny mistake",
+  "hook_type": "contradiction",
+  "ending": "haunting final fact",
+  "hook_label": "KREBS, 1892",
+  "pin": {
+    "place": "KREBS, INDIAN TERRITORY",
+    "date": "JAN 7, 1892"
+  },
+  "date_label": "JANUARY 7, 1892",
+  "cover": {
+    "text": "ONE BAD / *SHOT*",
+    "sub": "UP TO 100 MINERS DEAD",
+    "line": 0,
+    "offset": 0.15,
+    "hold": 0.6
+  },
+  "world": {
+    "time": "dusk",
+    "ground": "dirt",
+    "water": "none"
+  },
+  "hero": {
+    "type": "building",
+    "mine": true,
+    "w": 10,
+    "d": 8,
+    "h": 6,
+    "color": "#6a5138",
+    "style": "wood"
+  },
+  "effects": [
+    {
+      "type": "explosion",
+      "at": 0,
+      "dust": true,
+      "size": 1.7
+    }
+  ],
+  "hook_s0": -0.5,
+  "impact_s0": -0.8,
+  "impact_speed": 1.0,
+  "crowd": {
+    "count": 24,
+    "mode": "watch",
+    "era": "old",
+    "gap": 8
+  },
+  "sound": {
+    "calm": "murmur",
+    "panic": "gasps"
+  },
+  "hook_cam": {
+    "dist": 1.7,
+    "look": 3.8,
+    "height": 1.1
+  },
+  "impact_cam": {
+    "dist": 2.2,
+    "height": 1.2
+  },
+  "scenes": {
+    "hook": [
+      {
+        "say": "The blast was only meant to break loose coal."
+      },
+      {
+        "say": "Instead, it killed as many as a hundred miners.",
+        "cap": "IT KILLED UP TO / *100* MINERS"
+      }
+    ],
+    "rewind": [
+      {
+        "say": "How does one shot kill a whole mine?",
+        "cap": "HOW DOES *ONE SHOT* / KILL A MINE?"
+      }
+    ],
+    "setup": {
+      "title": "THE *KREBS* MINE EXPLOSION",
+      "lines": [
+        {
+          "say": "The Krebs mine, Indian Territory. Today, Oklahoma.",
+          "cap": "INDIAN TERRITORY / NOW *OKLAHOMA*"
+        }
+      ]
+    },
+    "detail": [
+      {
+        "say": "Hundreds of men were underground in Mine Number Eleven.",
+        "cap": "*HUNDREDS* OF MEN / UNDERGROUND"
+      },
+      {
+        "say": "But the real killer wasn't the powder.",
+        "cap": "THE REAL KILLER? / *NOT THE POWDER*"
+      }
+    ],
+    "buildup": {
+      "big": {
+        "text": "5 PM",
+        "top": "END OF THE SHIFT"
+      },
+      "lines": [
+        {
+          "say": "Around five p.m., a black powder shot blew out.",
+          "cap": "A POWDER SHOT / *BLEW OUT*"
+        }
+      ]
+    },
+    "impact": [
+      {
+        "say": "Its flame lit the fine coal dust in the air.",
+        "cap": "THE REAL KILLER: / *COAL DUST*"
+      },
+      {
+        "say": "The explosion swept through the whole mine.",
+        "cap": "THROUGH THE / *WHOLE MINE*"
+      }
+    ],
+    "toll": {
+      "number": 100,
+      "label": "DEAD, BY MOST COUNTS",
+      "sub": "THE EXACT TOLL WAS NEVER SETTLED",
+      "lines": [
+        {
+          "say": "A mine inspector law had passed a year earlier.",
+          "cap": "AN INSPECTOR LAW / *A YEAR EARLIER*"
+        },
+        {
+          "say": "Indian Territory still had no inspector.",
+          "cap": "STILL *NO* / INSPECTOR"
+        }
+      ]
+    }
+  },
+  "post": {
+    "caption": "The Krebs mine explosion, January 7, 1892: in Krebs, Indian Territory (today Oklahoma), hundreds of men were at work underground in the Osage Coal and Mining Company's Mine No. 11. Around 5 p.m., a badly placed shot of black powder blew out instead of breaking the coal, and its flame set off the fine coal dust, sending an explosion through the mine. By most counts about 100 men were killed and many more were injured, though the exact toll was never settled, and it was one of the worst US mine disasters up to that time. A federal law protecting miners in the territories had passed in 1891, but Indian Territory had no mine inspector, and weeks after the blast President Benjamin Harrison sent Congress the miners' plea for one. Theme week: One tiny mistake.",
+    "hashtags": "#history #onthisday #disaster #oklahoma #coalmining"
+  },
+  "fact_check": [
+    {
+      "claim": "January 7, 1892, Osage Coal and Mining Company Mine No. 11, Krebs, Indian Territory (now Oklahoma)",
+      "sources": [
+        "okhistory.org Encyclopedia of Oklahoma History, Coal entry CO004",
+        "history.com This Day in History Jan 7: Mine explodes in Oklahoma",
+        "usdeadlyevents.com/?p=8999",
+        "onlyinyourstate.com 1892 mine explosion"
+      ]
+    },
+    {
+      "claim": "Hundreds of men were underground",
+      "sources": [
+        "history.com (hundreds of workers / several hundred)",
+        "usminedisasters.miningquiz.com mine11 contemporary report (about 400 at work)",
+        "usdeadlyevents.com (about 350 per Hutchinson News; 400 or more per Goshen Daily News)"
+      ]
+    },
+    {
+      "claim": "Coal was shot (blasted) with black powder; the cause was a 'windy' / blown-out shot (too much powder or badly placed/tamped)",
+      "sources": [
+        "okhistory.org CO004 (windy shot = too much black powder or improperly tamped)",
+        "miningquiz mine11 (committee: shots badly located and blew out, firing the dust)",
+        "history.com (worker accidentally set off explosives)",
+        "usdeadlyevents.com (shot ignited gas and coal dust)"
+      ]
+    },
+    {
+      "claim": "The blown-out shot ignited coal dust, which carried the explosion through the mine",
+      "sources": [
+        "miningquiz mine11 (fine dust carried the explosion to the shaft)",
+        "usdeadlyevents.com (blasting explodes gas and dust)",
+        "okhistory.org CO004 (explosion quickly swept through the entire mine)"
+      ]
+    },
+    {
+      "claim": "Around 5 p.m., as hoisting at the end of the shift had begun",
+      "sources": [
+        "miningquiz mine11 (shots fired at 5:04 p.m.; shortly after 5 o'clock)",
+        "usdeadlyevents.com (hoisting began about 5 p.m.; times reported 5:04, 5:07, 5:10 p.m.)",
+        "history.com (early evening)"
+      ]
+    },
+    {
+      "claim": "About 100 killed by most counts; the exact toll was never settled",
+      "sources": [
+        "okhistory.org CO004 (one hundred men)",
+        "history.com (nearly 100)",
+        "onlyinyourstate.com (approximately 100)",
+        "usdeadlyevents.com (estimates 63 to 130+; NIOSH about 100; memorial 75 names plus unidentified others)",
+        "presidency.ucsb.edu Harrison message Feb 16, 1892 (sixty-seven)"
+      ]
+    },
+    {
+      "claim": "One of the worst US mine disasters up to that time (third worst)",
+      "sources": [
+        "okhistory.org CO004 (third worst in the United States at that time)",
+        "onlyinyourstate.com (third worst in America at that time)"
+      ]
+    },
+    {
+      "claim": "A federal law of March 3, 1891 protected miners in the territories and provided for inspectors",
+      "sources": [
+        "presidency.ucsb.edu Harrison message requesting appropriation for mine inspectors under the 1891 law",
+        "digitalcommons.law.ou.edu indianserialset/5425 (House Exec. Doc. 132, 1892: miners' petition for an inspector under the act of March 3, 1891; 'For Indian Territory; disaster at Krebs')",
+        "msha.gov/about/history (1891 law for mines in US territories)"
+      ]
+    },
+    {
+      "claim": "Indian Territory had no mine inspector at the time",
+      "sources": [
+        "miningquiz mine11 contemporary report (no inspector was appointed for Indian Territory, so a committee investigated)",
+        "okhistory.org CO004 (after the tragedy the federal government established a mine inspector position for Indian Territory)",
+        "digitalcommons.law.ou.edu indianserialset/5425 (petition asking for an inspector to be appointed)"
+      ]
+    },
+    {
+      "claim": "Weeks later President Harrison sent Congress the miners' petition for an inspector",
+      "sources": [
+        "presidency.ucsb.edu (message dated Feb 16, 1892, cites the recent disaster at Krebs)",
+        "digitalcommons.law.ou.edu indianserialset/5425 (House Exec. Doc. 132, Feb 17, 1892, presidential message transmitting the petition)"
+      ]
+    }
+  ],
+  "cut_or_softened": [
+    "Death toll softened to 'as many as a hundred' / 'about 100 by most counts': sources range from 63-67 (early telegram, President Harrison) to 100 (OHS, History.com, NIOSH) and 130 (Goshen Daily News)",
+    "Injury counts (100 to 200) left out of narration; caption says only 'many more were injured'",
+    "Cut: flames shooting 100 feet from the shaft and the cage blown 50 feet into the air (one contemporary report; another paper said no fire followed)",
+    "Cut: shot fired before the 5:30 firing time, the named shot-firer, six boys killed at the fans (single sources)",
+    "Cut: 'Oklahoma's deadliest mine disaster' (only History.com-derived pages)",
+    "Visual: the mine is shown from the surface only (shaft house, timber headframe, coal heap); the blast is shown venting from the shaft. No miners are shown; a small 1890s crowd watches from the street"
+  ]
+}
